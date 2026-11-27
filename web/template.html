@@ -35,6 +35,7 @@ html:lang(pa) body { font-family: -apple-system, "Gurmukhi MN", "Nirmala UI", "R
 html:lang(gu) body { font-family: -apple-system, "Kohinoor Gujarati", "Gujarati Sangam MN", "Nirmala UI", "Shruti", sans-serif; }
 html:lang(kn) body { font-family: -apple-system, "Kannada Sangam MN", "Nirmala UI", "Tunga", sans-serif; }
 html:lang(ml) body { font-family: -apple-system, "Malayalam Sangam MN", "Nirmala UI", "Kartika", sans-serif; }
+html:lang(or) body { font-family: -apple-system, "Oriya Sangam MN", "Nirmala UI", "Kalinga", "Noto Sans Oriya", sans-serif; }
 html:lang(si) body { font-family: -apple-system, "Sinhala Sangam MN", "Nirmala UI", "Iskoola Pota", sans-serif; }
 html:lang(km) body { font-family: -apple-system, "Khmer Sangam MN", "Leelawadee UI", "Khmer UI", "Noto Sans Khmer", sans-serif; }
 html:lang(my) body { font-family: -apple-system, "Myanmar Sangam MN", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
@@ -246,6 +247,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
 // Generated from i18n/*.json by web/build_web.py
 const LANGS = /*__LANGS__*/;                   // [{code, name, rtl}]
 const STR = /*__STRINGS__*/;                   // id -> {code: text}
+const FALLBACK = /*__FALLBACK__*/;             // untranslated language -> supported code (tools/gen_strings.py)
 // Effect sounds taken unchanged from the original 1.010 exe (src/sounds/*.wav), base64 WAV
 const SFX = { correct: "/*__SFX_correct__*/", wrong: "/*__SFX_wrong__*/" };
 const VERSION = "2.1";
@@ -259,9 +261,21 @@ let langSetting = store.get("langCode", "");    // "" = automatic, otherwise a c
 if (!LANGS.some(l => l.code === langSetting)) langSetting = "";
 let lang = "en";
 // Map a browser locale such as "zh-TW", "pt-BR" or "de-DE" to one of our languages.
+// Untranslated languages map through FALLBACK to one their readers can read (e.g. be -> ru), so a
+// fallback for a higher-ranked browser language beats an exact match further down (["be", "en"] -> ru).
 function matchLocale(tag) {
   const t = (tag || "en").toLowerCase();
-  if (t.startsWith("zh")) return /hant|-tw|-hk|-mo/.test(t) ? "zh-Hant" : "zh-Hans";
+  const p0 = t.split(/[-_]/)[0];
+  if (["zh", "yue", "wuu", "hak", "nan", "gan", "hsn", "cdo", "cjy", "lzh"].includes(p0)) {   // written in standard Chinese
+    const hantDefault = (p0 === "yue" || p0 === "lzh") && !/hans|-cn/.test(t);
+    return hantDefault || /hant|-tw|-hk|-mo/.test(t) ? "zh-Hant" : "zh-Hans";
+  }
+  const arab = /arab/.test(t);
+  if (p0 === "pa" && (arab || /-pk/.test(t))) return "ur";        // Shahmukhi Punjabi
+  if (p0 === "az" && (arab || /-ir/.test(t))) return "fa";        // Iranian Azerbaijani
+  if (p0 === "uz" && (arab || /-af/.test(t))) return "fa-AF";     // Afghan Uzbek
+  if (p0 === "mn" && /mong|-cn/.test(t)) return "zh-Hans";        // Inner Mongolia
+  if ((p0 === "sd" || p0 === "ks") && /deva/.test(t)) return "hi";
   if (t.startsWith("kk") && /arab|-cn/.test(t)) return "kk-Arab";
   if (t.startsWith("ky") && /arab|-cn/.test(t)) return "ky-Arab";
   if ((t.startsWith("fa") && /-af/.test(t)) || t.startsWith("prs")) return "fa-AF";
@@ -269,9 +283,10 @@ function matchLocale(tag) {
   if (t.startsWith("ckb") || (t.startsWith("ku") && /arab/.test(t))) return "ckb";
   if (t.startsWith("kmr") || t.startsWith("ku")) return "kmr";
   let prim = t.split(/[-_]/)[0];
-  prim = { no: "nb", nn: "nb", iw: "he", in: "id", tl: "fil" }[prim] || prim;
+  prim = { no: "nb", nn: "nb", iw: "he", in: "id", tl: "fil", ory: "or", gaz: "om" }[prim] || prim;
   const hit = LANGS.find(l => l.code.toLowerCase() === prim);
-  return hit ? hit.code : null;
+  if (hit) return hit.code;
+  return FALLBACK[prim] || null;
 }
 function resolveLang(s) {
   if (s) return s;

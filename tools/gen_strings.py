@@ -13,15 +13,49 @@ LANGS = [
     "en", "zh-Hans", "zh-Hant", "ja", "ko",
     # Europe
     "de", "fr", "es", "ca", "pt", "pt-PT", "it", "nl", "sv", "nb", "da", "fi",
-    "et", "lv", "lt", "pl", "cs", "sk", "hr", "hu", "ro", "el", "ru", "uk", "bg", "tr", "az", "kmr", "ka", "hy",
+    "et", "lv", "lt", "pl", "cs", "sk", "hr", "sl", "hu", "ro", "el", "ru", "uk", "bg", "tr", "az", "kmr", "ka", "hy",
     # Africa
-    "sw", "ha", "am",
+    "sw", "ha", "yo", "ig", "am", "om", "so",
     # Asia
-    "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
-    "hi", "mr", "ne", "pa", "gu", "bn", "as", "ta", "te", "kn", "ml", "si",
+    "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
+    "hi", "mr", "ne", "pa", "gu", "bn", "as", "or", "ta", "te", "kn", "ml", "si",
     # right-to-left
     "ar", "he", "fa", "fa-AF", "ps", "ckb", "ur",
 ]
+
+# Languages we don't translate, mapped to a supported language most of their readers can read.
+# Used only when no system / browser language matches LANGS exactly; anything else falls back to English.
+# Script / region variants (pa-Arab -> ur, az-IR -> fa, mn-CN -> zh-Hans, ...) are handled in the matchers.
+FALLBACK = {
+    # Russian: former Soviet Union and the Russian Federation's republics
+    **dict.fromkeys(["be", "tg", "tk", "tt", "ba", "cv", "sah", "os", "ce", "av", "lez", "kbd", "ady",
+                     "udm", "kv", "myv", "mhr", "bua", "tyv", "xal", "gag"], "ru"),
+    **dict.fromkeys(["sr", "bs", "cnr", "sh"], "hr"),
+    "mk": "bg", "rue": "uk", "mo": "ro", "kaa": "uz",
+    **dict.fromkeys(["szl", "csb"], "pl"),
+    **dict.fromkeys(["lb", "gsw", "bar", "nds", "rm", "hsb", "dsb"], "de"),
+    **dict.fromkeys(["fy", "li"], "nl"),
+    **dict.fromkeys(["fo", "kl"], "da"),
+    **dict.fromkeys(["sc", "scn", "vec", "nap", "fur", "lij", "lmo", "pms"], "it"),
+    **dict.fromkeys(["gl", "eu", "ast", "an", "lad", "gn", "qu", "quz", "ay"], "es"),
+    "kea": "pt-PT",
+    **dict.fromkeys(["br", "oc", "co", "wa", "ht", "mg", "rn", "ln", "kg", "lua", "wo", "bm", "ff", "sg", "kab", "mfe"], "fr"),
+    **dict.fromkeys(["ary", "arz", "arq", "ars", "apc", "acm", "ajp", "aeb", "afb", "ayl", "apd",
+                     "ber", "zgh", "tzm", "shi", "rif"], "ar"),
+    "yi": "he", "swc": "sw",
+    **dict.fromkeys(["lrc", "glk", "mzn", "bqi"], "fa"), "haz": "fa-AF",
+    **dict.fromkeys(["pnb", "skr", "hno", "bal", "brh", "sd", "ks"], "ur"),
+    **dict.fromkeys(["bho", "mai", "awa", "mag", "hne", "raj", "mwr", "bgc", "doi", "kok", "sa", "brx", "sat"], "hi"),
+    "new": "ne", "tcy": "kn",
+    **dict.fromkeys(["syl", "bpy"], "bn"),
+    **dict.fromkeys(["lo", "nod", "tts"], "th"),
+    **dict.fromkeys(["shn", "kac", "ksw", "mnw"], "my"),
+    **dict.fromkeys(["jv", "su", "mad", "min", "ban", "ace", "bjn", "bug"], "id"),
+    **dict.fromkeys(["ceb", "ilo", "hil", "war", "pam", "bik", "pag"], "fil"),
+    "za": "zh-Hans",
+}
+assert all(v in LANGS for v in FALLBACK.values()), "FALLBACK target missing from LANGS"
+assert not set(FALLBACK) & set(LANGS), "FALLBACK source is itself in LANGS"
 
 
 def load(code):
@@ -54,6 +88,9 @@ def main():
         d = data[c]
         name = d.get("_name", c) if d is not en or c == "en" else c
         out.append(f"    {{{cstr(c)}, {cstr(name)}, {'true' if d.get('_rtl') else 'false'}}},")
+    out += ["};", "", "// Untranslated language -> supported language its readers can read (tools/gen_strings.py FALLBACK)",
+            "static const wchar_t* const g_fallback[][2] = {"]
+    out += [f"    {{{cstr(k)}, {cstr(v)}}}," for k, v in FALLBACK.items()]
     out += ["};", "", "enum StrId {"]
     out += [f"    {k}," for k in keys]
     out += ["    S_COUNT", "};", "", "static const wchar_t* const g_str[S_COUNT][LANG_COUNT] = {"]

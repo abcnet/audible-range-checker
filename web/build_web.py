@@ -11,7 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from gen_strings import LANGS  # noqa: E402  (same language order as the exe)
+from gen_strings import FALLBACK, LANGS  # noqa: E402  (same language order and fallbacks as the exe)
 
 
 def main():
@@ -28,6 +28,7 @@ def main():
     with open(os.path.join(HERE, "template.html"), encoding="utf-8") as f:
         html = f.read()
     html = html.replace("/*__LANGS__*/", dump(langs)).replace("/*__STRINGS__*/", dump(strings))
+    html = html.replace("/*__FALLBACK__*/", dump(FALLBACK))
     for name in ("correct", "wrong"):
         with open(os.path.join(ROOT, "src", "sounds", name + ".wav"), "rb") as f:
             html = html.replace(f"/*__SFX_{name}__*/", base64.b64encode(f.read()).decode("ascii"))

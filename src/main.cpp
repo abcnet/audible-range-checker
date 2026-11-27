@@ -94,24 +94,39 @@ static void SaveSettings() {
 }
 
 // Map a locale name such as "zh-TW", "pt-BR" or "de-DE" to one of our languages.
+// Exact matches win; otherwise g_fallback picks a language the user can probably read; then English.
 static int MatchLocale(const wchar_t* n) {
-    if (_wcsnicmp(n, L"zh", 2) == 0) {
-        bool hant = wcsstr(n, L"Hant") || wcsstr(n, L"TW") || wcsstr(n, L"HK") || wcsstr(n, L"MO");
-        return LangIndex(hant ? L"zh-Hant" : L"zh-Hans");
-    }
+    wchar_t prim[16] = L"";
+    for (int i = 0; i < 15 && n[i] && n[i] != L'-' && n[i] != L'_'; i++) prim[i] = n[i];
+    // Chinese and the other Sinitic languages are written in standard Chinese
+    static const wchar_t* const sinitic[] = {L"zh", L"yue", L"wuu", L"hak", L"nan", L"gan", L"hsn", L"cdo", L"cjy", L"lzh"};
+    for (auto s : sinitic)
+        if (!_wcsicmp(prim, s)) {
+            bool hantDefault = (!_wcsicmp(prim, L"yue") || !_wcsicmp(prim, L"lzh")) && !wcsstr(n, L"Hans") && !wcsstr(n, L"CN");
+            bool hant = hantDefault || wcsstr(n, L"Hant") || wcsstr(n, L"TW") || wcsstr(n, L"HK") || wcsstr(n, L"MO");
+            return LangIndex(hant ? L"zh-Hant" : L"zh-Hans");
+        }
+    // Script / region variants whose readers use a different supported language
+    bool arab = wcsstr(n, L"Arab") != nullptr;
+    if (!_wcsicmp(prim, L"pa") && (arab || wcsstr(n, L"PK"))) return LangIndex(L"ur");      // Shahmukhi Punjabi
+    if (!_wcsicmp(prim, L"az") && (arab || wcsstr(n, L"IR"))) return LangIndex(L"fa");      // Iranian Azerbaijani
+    if (!_wcsicmp(prim, L"uz") && (arab || wcsstr(n, L"AF"))) return LangIndex(L"fa-AF");   // Afghan Uzbek
+    if (!_wcsicmp(prim, L"mn") && (wcsstr(n, L"Mong") || wcsstr(n, L"CN"))) return LangIndex(L"zh-Hans");  // Inner Mongolia
+    if ((!_wcsicmp(prim, L"sd") || !_wcsicmp(prim, L"ks")) && wcsstr(n, L"Deva")) return LangIndex(L"hi");
     if (_wcsnicmp(n, L"kk", 2) == 0 && (wcsstr(n, L"Arab") || wcsstr(n, L"CN"))) return LangIndex(L"kk-Arab");
     if (_wcsnicmp(n, L"ckb", 3) == 0 || (_wcsnicmp(n, L"ku", 2) == 0 && wcsstr(n, L"Arab"))) return LangIndex(L"ckb");
     if (_wcsnicmp(n, L"kmr", 3) == 0 || _wcsnicmp(n, L"ku", 2) == 0) return LangIndex(L"kmr");
     if (_wcsnicmp(n, L"pt-PT", 5) == 0) return LangIndex(L"pt-PT");  // other pt-* -> Brazilian "pt"
     if ((_wcsnicmp(n, L"fa", 2) == 0 && wcsstr(n, L"AF")) || _wcsnicmp(n, L"prs", 3) == 0) return LangIndex(L"fa-AF");
     if (_wcsnicmp(n, L"ky", 2) == 0 && (wcsstr(n, L"Arab") || wcsstr(n, L"CN"))) return LangIndex(L"ky-Arab");
-    wchar_t prim[16] = L"";
-    for (int i = 0; i < 15 && n[i] && n[i] != L'-' && n[i] != L'_'; i++) prim[i] = n[i];
-    static const wchar_t* const alias[][2] = {{L"no", L"nb"}, {L"nn", L"nb"}, {L"iw", L"he"}, {L"in", L"id"}, {L"tl", L"fil"}};
+    static const wchar_t* const alias[][2] = {{L"no", L"nb"}, {L"nn", L"nb"}, {L"iw", L"he"}, {L"in", L"id"}, {L"tl", L"fil"}, {L"ory", L"or"}, {L"gaz", L"om"}};
     for (auto& a : alias)
         if (!_wcsicmp(prim, a[0])) StringCchCopyW(prim, 16, a[1]);
     int i = LangIndex(prim);
-    return i >= 0 ? i : LangIndex(L"en");
+    if (i >= 0) return i;
+    for (auto& f : g_fallback)
+        if (!_wcsicmp(prim, f[0])) return LangIndex(f[1]);
+    return LangIndex(L"en");
 }
 static int ResolveLang(int setting) {
     if (setting >= 0 && setting < LANG_COUNT) return setting;
@@ -213,6 +228,7 @@ static void CreateFonts() {
     static const wchar_t* const indic[] = {L"hi", L"mr", L"ne", L"pa", L"gu", L"bn", L"as", L"ta", L"te", L"kn", L"ml"};
     for (auto ic : indic)
         if (!wcscmp(c, ic)) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Mangal";
+    if (!wcscmp(c, L"or")) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Kalinga";
     if (!wcscmp(c, L"si")) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Iskoola Pota";
     if (!wcscmp(c, L"am")) face = FontExists(L"Ebrima") ? L"Ebrima" : L"Nyala";
     if (!wcscmp(c, L"my")) face = L"Myanmar Text";
