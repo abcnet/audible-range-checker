@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audible Frequency Range Checker</title>
+<style>
+:root {
+  --bg: #f3f3f3; --panel: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
+  --btn: #ffffff; --btn-hover: #f0f0f5; --accent: #0a66d8; --warn: #c80000; --ok: #1a7f37;
+  --menu: #fbfbfd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e; --panel: #2a2a2c; --text: #f2f2f7; --muted: #a1a1a6; --line: #48484a;
+    --btn: #3a3a3c; --btn-hover: #48484a; --accent: #4c9dff; --warn: #ff6b6b; --ok: #4cd07d;
+    --menu: #2c2c2e;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 15px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+html:lang(zh-Hans) body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+html:lang(zh-Hant) body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif; }
+html:lang(ja) body { font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI", sans-serif; }
+html:lang(ko) body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+html:lang(th) body { font-family: -apple-system, Thonburi, "Leelawadee UI", Tahoma, sans-serif; }
+html:lang(ar) body, html:lang(ckb) body, html:lang(fa) body, html:lang(fa-AF) body, html:lang(ps) body, html:lang(ug) body, html:lang(kk-Arab) body, html:lang(ky-Arab) body { font-family: -apple-system, "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
+html:lang(ur) body { font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", "Geeza Pro", "Segoe UI", sans-serif; }
+html:lang(he) body { font-family: -apple-system, "Arial Hebrew", "Segoe UI", sans-serif; }
+html:lang(hi) body, html:lang(mr) body, html:lang(ne) body { font-family: -apple-system, "Kohinoor Devanagari", "Nirmala UI", "Mangal", sans-serif; }
+html:lang(bn) body, html:lang(as) body { font-family: -apple-system, "Kohinoor Bangla", "Nirmala UI", "Vrinda", sans-serif; }
+html:lang(pa) body { font-family: -apple-system, "Gurmukhi MN", "Nirmala UI", "Raavi", sans-serif; }
+html:lang(gu) body { font-family: -apple-system, "Kohinoor Gujarati", "Gujarati Sangam MN", "Nirmala UI", "Shruti", sans-serif; }
+html:lang(kn) body { font-family: -apple-system, "Kannada Sangam MN", "Nirmala UI", "Tunga", sans-serif; }
+html:lang(ml) body { font-family: -apple-system, "Malayalam Sangam MN", "Nirmala UI", "Kartika", sans-serif; }
+html:lang(si) body { font-family: -apple-system, "Sinhala Sangam MN", "Nirmala UI", "Iskoola Pota", sans-serif; }
+html:lang(km) body { font-family: -apple-system, "Khmer Sangam MN", "Leelawadee UI", "Khmer UI", "Noto Sans Khmer", sans-serif; }
+html:lang(my) body { font-family: -apple-system, "Myanmar Sangam MN", "Myanmar Text", "Noto Sans Myanmar", sans-serif; }
+html:lang(am) body { font-family: -apple-system, "Kefa", "Ebrima", "Nyala", "Noto Sans Ethiopic", sans-serif; }
+html:lang(te) body { font-family: -apple-system, "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", "Gautami", sans-serif; }
+html:lang(ta) body { font-family: -apple-system, "Tamil Sangam MN", "Nirmala UI", "Latha", sans-serif; }
+html:lang(bo) body { font-family: "Kailasa", "Microsoft Himalaya", "Noto Serif Tibetan", sans-serif; }
+html:lang(bo) { font-size: 19px; }
+html:lang(ii) body { font-family: "Microsoft Yi Baiti", "Noto Sans Yi", "SimSun-ExtB", sans-serif; }
+html:lang(ii) { font-size: 17px; }   /* Tibetan fonts draw small glyphs */
+button, input, select { font: inherit; color: inherit; }
+
+/* menu bar */
+.menubar { display: flex; gap: 2px; padding: 4px 8px; background: var(--menu); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+.menu { position: relative; }
+.menu > summary { list-style: none; cursor: default; padding: 4px 10px; border-radius: 6px; user-select: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary, .menu > summary:hover { background: var(--btn-hover); }
+.menu .items { position: absolute; inset-inline-start: 0; top: calc(100% + 2px); min-width: 260px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.menu .items button { display: flex; width: 100%; text-align: start; background: none; border: 0; padding-block: 6px; padding-inline: 28px 10px;
+  border-radius: 5px; position: relative; white-space: nowrap; }
+.menu .items button:hover { background: var(--accent); color: #fff; }
+.menu .items button[aria-checked="true"]::before { content: "✓"; position: absolute; inset-inline-start: 9px; }
+#langItems { display: grid; grid-template-columns: repeat(3, minmax(9.5em, 1fr)); }
+.menu .items:has(#langItems) { min-width: 0; width: max-content; max-width: calc(100vw - 16px); max-height: 75vh; overflow-y: auto; }
+@media (max-width: 560px) { #langItems { grid-template-columns: repeat(2, minmax(8em, 1fr)); } }
+.menu .items hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; }
+.langsw { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; padding: 0 4px; }
+.langsw select { background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+
+/* main */
+main { max-width: 520px; margin: 0 auto; padding: 14px 16px 20px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px 12px; background: var(--panel); min-width: 0; }
+legend { padding: 0 4px; color: var(--muted); font-size: .93rem; }
+.row { display: grid; gap: 10px; margin-bottom: 10px; }
+.row.top { grid-template-columns: 1fr 1.3fr; }
+.row.res { grid-template-columns: 1fr 1fr; }
+.big, .mid, .pattern { direction: ltr; unicode-bidi: isolate; }
+.big { font: 700 2.2rem/1.2 Arial, Helvetica, sans-serif; text-align: center; padding: 10px 0 4px; font-variant-numeric: tabular-nums; }
+.mid { font: 700 1.55rem/1.2 Arial, Helvetica, sans-serif; text-align: center; padding: 6px 0 0; font-variant-numeric: tabular-nums; }
+.small { text-align: center; color: var(--muted); min-height: 1.3em; font-size: .9rem; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; }
+.btn { background: var(--btn); border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px; cursor: pointer; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--btn-hover); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { border-color: var(--accent); }
+.wide { width: 100%; padding: 10px; font-size: 1.05rem; }
+.answers { display: grid; grid-template-columns: repeat(5, 1fr) 2.4fr; gap: 6px; }
+.answers .btn { padding: 10px 4px; }
+#status { min-height: 1.4em; margin: 4px 2px 10px; }
+#status.ok { color: var(--ok); } #status.ng { color: var(--warn); }
+.bottom { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* dialogs */
+dialog { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--panel); color: var(--text);
+  max-width: min(480px, calc(100vw - 32px)); box-shadow: 0 16px 48px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog h2 { font-size: 1.05rem; margin: 0 0 12px; }
+dialog .actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.warn { color: var(--warn); }
+.volrow { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
+.volrow input[type=range] { flex: 1; accent-color: var(--accent); }
+.volrow input[type=number] { width: 4.5em; text-align: end; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin-inline-end: 4.8em; }
+.pattern { border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; text-align: center; letter-spacing: .45em;
+  font-size: 1.15rem; background: var(--bg); white-space: nowrap; overflow: hidden; }
+@media (max-width: 440px) { .pattern { font-size: 1rem; letter-spacing: .3em; } }
+.answer-msg { border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; margin-bottom: 12px; }
+.legend { text-align: end; color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.form { display: grid; grid-template-columns: auto 1fr; gap: 10px 10px; align-items: center; }
+.form input[type=text] { width: 8em; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; overflow: auto; }
+@media (max-width: 440px) {
+  .row.top, .row.res { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: repeat(5, 1fr); }
+  .answers #dk { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<nav class="menubar" id="menubar">
+  <details class="menu"><summary data-s="M_FILE"></summary><div class="items">
+    <button data-s="M_MKWAV" data-cmd="wave"></button>
+  </div></details>
+  <details class="menu"><summary data-s="M_SOUND"></summary><div class="items">
+    <button data-s="M_VOLUME" data-cmd="volume"></button><hr>
+    <button data-s="M_AUTO" data-cmd="auto" id="mAuto" role="menuitemcheckbox"></button>
+    <button data-s="M_CONT" data-cmd="cont" id="mCont" role="menuitemcheckbox"></button><hr>
+    <button data-s="M_NOISE" data-cmd="noise"></button>
+  </div></details>
+  <details class="menu"><summary data-s="M_LANG"></summary><div class="items">
+    <button data-s="M_LANG_AUTO" data-cmd="lang" data-lang="" role="menuitemradio"></button><hr>
+    <div id="langItems"></div>
+  </div></details>
+  <details class="menu"><summary data-s="M_HELP"></summary><div class="items">
+    <button data-s="M_USAGE" data-cmd="usage"></button><hr>
+    <button data-s="M_ABOUT" data-cmd="about"></button>
+  </div></details>
+  <label class="langsw" title="Language">
+    <span aria-hidden="true">🌐</span>
+    <select id="langSel" aria-label="Language">
+      <option value="" data-s="M_LANG_AUTO"></option>
+    </select>
+  </label>
+</nav>
+
+<main>
+  <div class="row top">
+    <fieldset><legend data-s="G_CUR"></legend><div class="big" id="freq"></div></fieldset>
+    <fieldset><legend data-s="G_MANUAL"></legend>
+      <div class="grid4">
+        <button class="btn f" data-f="set:8000" data-tip="setf:8000">8kHz</button>
+        <button class="btn f" data-f="+1000" data-tip="up:1000:Page Up">+1kHz</button>
+        <button class="btn f" data-f="+100" data-tip="up:100:↑">+100Hz</button>
+        <button class="btn f" data-f="+10" data-tip="up:10:→">+10Hz</button>
+        <button class="btn f" data-f="set:16000" data-tip="setf:16000">16kHz</button>
+        <button class="btn f" data-f="-1000" data-tip="dn:1000:Page Down">-1kHz</button>
+        <button class="btn f" data-f="-100" data-tip="dn:100:↓">-100Hz</button>
+        <button class="btn f" data-f="-10" data-tip="dn:10:←">-10Hz</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <fieldset class="row" style="display:block"><legend data-s="G_CHECK"></legend>
+    <button class="btn primary wide" id="start" data-s="B_START" data-tip="start"></button>
+    <fieldset style="margin-top:10px"><legend data-s="G_COUNT"></legend>
+      <div class="answers">
+        <button class="btn a" data-a="1" data-tip="ans:1">1</button>
+        <button class="btn a" data-a="2" data-tip="ans:2">2</button>
+        <button class="btn a" data-a="3" data-tip="ans:3">3</button>
+        <button class="btn a" data-a="4" data-tip="ans:4">4</button>
+        <button class="btn a" data-a="5" data-tip="ans:5">5</button>
+        <button class="btn a" data-a="0" id="dk" data-s="B_DK" data-tip="dk"></button>
+      </div>
+    </fieldset>
+  </fieldset>
+
+  <div class="row res">
+    <fieldset><legend data-s="G_MAX"></legend><div class="mid" id="maxval"></div><div class="small">&nbsp;</div></fieldset>
+    <fieldset><legend data-s="G_RATE"></legend><div class="mid" id="rateval"></div><div class="small" id="ratecnt"></div></fieldset>
+  </div>
+
+  <div id="status" aria-live="polite"></div>
+  <div class="bottom">
+    <button class="btn" id="reset" data-s="B_RESET" data-tip="reset"></button>
+  </div>
+</main>
+
+<dialog id="dlgVolume">
+  <h2 data-s="V_GRP"></h2>
+  <p data-s="V_INFO" style="margin:0 0 6px"></p>
+  <div data-s="V_CUR"></div>
+  <div class="volrow">
+    <input type="range" id="volRange" min="0" max="100" step="1">
+    <input type="number" id="volNum" min="0" max="100" step="1"> %
+  </div>
+  <div class="ticks"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+  <p class="warn" data-s="V_WARN"></p>
+  <div class="actions">
+    <button class="btn" id="volPlay" data-s="V_PLAY"></button>
+    <button class="btn primary" id="volDone" data-s="V_DONE"></button>
+  </div>
+</dialog>
+
+<dialog id="dlgAnswer">
+  <h2 data-s="A_TITLE"></h2>
+  <div class="answer-msg" id="ansMsg"></div>
+  <fieldset><legend data-s="A_GRP"></legend>
+    <div class="pattern" id="ansPattern"></div>
+    <div class="legend" data-s="A_LEGEND"></div>
+  </fieldset>
+  <div class="actions">
+    <button class="btn" id="ansReplay" data-s="A_REPLAY"></button>
+    <button class="btn primary" id="ansOk" data-s="S_OKBTN"></button>
+  </div>
+</dialog>
+
+<dialog id="dlgWave">
+  <h2 data-s="W_TITLE"></h2>
+  <div class="form">
+    <label for="wFreq" data-s="W_FREQ"></label>
+    <span><input type="text" id="wFreq" inputmode="decimal"> Hz</span>
+    <span></span>
+    <label><input type="checkbox" id="wFade" checked> <span data-s="W_FADE"></span></label>
+  </div>
+  <div class="actions">
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="wPreview" data-s="W_PREVIEW"></button>
+      <button class="btn" id="wCreate" data-s="W_CREATE"></button>
+    </span>
+    <button class="btn primary" id="wClose" data-s="W_CLOSE"></button>
+  </div>
+</dialog>
+
+<dialog id="dlgText">
+  <pre class="help" id="textBody"></pre>
+  <div class="actions" style="justify-content:flex-end">
+    <button class="btn primary" id="textOk" data-s="S_OKBTN"></button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+// Generated from i18n/*.json by web/build_web.py
+const LANGS = /*__LANGS__*/;                   // [{code, name, rtl}]
+const STR = /*__STRINGS__*/;                   // id -> {code: text}
+// Effect sounds taken unchanged from the original 1.010 exe (src/sounds/*.wav), base64 WAV
+const SFX = { correct: "/*__SFX_correct__*/", wrong: "/*__SFX_wrong__*/" };
+const VERSION = "2.1";
+
+// ------------------------------------------------------------ settings
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("arc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("arc." + k, JSON.stringify(v)); } catch {} },
+};
+let langSetting = store.get("langCode", "");    // "" = automatic, otherwise a code from LANGS
+if (!LANGS.some(l => l.code === langSetting)) langSetting = "";
+let lang = "en";
+// Map a browser locale such as "zh-TW", "pt-BR" or "de-DE" to one of our languages.
+function matchLocale(tag) {
+  const t = (tag || "en").toLowerCase();
+  if (t.startsWith("zh")) return /hant|-tw|-hk|-mo/.test(t) ? "zh-Hant" : "zh-Hans";
+  if (t.startsWith("kk") && /arab|-cn/.test(t)) return "kk-Arab";
+  if (t.startsWith("ky") && /arab|-cn/.test(t)) return "ky-Arab";
+  if ((t.startsWith("fa") && /-af/.test(t)) || t.startsWith("prs")) return "fa-AF";
+  if (t.startsWith("pt-pt")) return "pt-PT";
+  if (t.startsWith("ckb") || (t.startsWith("ku") && /arab/.test(t))) return "ckb";
+  if (t.startsWith("kmr") || t.startsWith("ku")) return "kmr";
+  let prim = t.split(/[-_]/)[0];
+  prim = { no: "nb", nn: "nb", iw: "he", in: "id", tl: "fil", ii: "zh-Hans" }[prim] || prim;  // Yi readers use Chinese
+  const hit = LANGS.find(l => l.code.toLowerCase() === prim);
+  return hit ? hit.code : null;
+}
+function resolveLang(s) {
+  if (s) return s;
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  for (const p of prefs) { const c = matchLocale(p); if (c) return c; }
+  return "en";
+}
+const T = id => { const e = STR[id]; return (e && (e[lang] || e.en)) || ""; };
+const langInfo = () => LANGS.find(l => l.code === lang) || LANGS[0];
+
+// language menu items and selector options
+for (const l of LANGS) {
+  const b = document.createElement("button");
+  b.dataset.cmd = "lang"; b.dataset.lang = l.code; b.setAttribute("role", "menuitemradio");
+  b.lang = l.code; b.dir = l.rtl ? "rtl" : "ltr"; b.textContent = l.name;
+  document.getElementById("langItems").appendChild(b);
+  document.getElementById("langSel").appendChild(new Option(l.name, l.code));
+}
+const plain = s => s.replace(/\s*\(&.\)/, "").replace(/&(.)/, "$1");
+function fmt(s, ...a) {
+  let i = 0;
+  return s.replace(/%(%|ls|d|\.1f)/g, (m, t) => t === "%" ? "%" : t === ".1f" ? a[i++].toFixed(1) : String(a[i++]));
+}
+const $ = id => document.getElementById(id);
+
+// ------------------------------------------------------------ state
+const SLOTS = 13, SLOT_MS = 200, FMIN = 10, START_FREQ = 8000;
+let FMAX = 23990;
+let freq = START_FREQ, step = 1000, total = 0, correct = 0, maxHeard = -1;
+let volume = Math.max(0, Math.min(100, store.get("volume", 50)));
+let autoChange = store.get("auto", true), cont = false, waiting = false;
+let answerCount = 0, pattern = [], patternBuf = null;
+let status = { id: "ST_READY", a: [] , cls: "" };
+let playTimer = 0, noiseTimer = 0;
+
+// ------------------------------------------------------------ audio
+let ctx = null, src = null;
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    FMAX = Math.min(23990, Math.floor((ctx.sampleRate / 2 - 10) / 10) * 10);
+  }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+const amp = v => (32000 / 32768) * v / 100;
+// raised-cosine fade in/out avoids clicks, whose broadband energy would be audible even when the tone is not
+function writeTone(out, off, f, n, a, ramp, sr) {
+  for (let i = 0; i < n; i++) {
+    let env = 1;
+    if (ramp > 0) {
+      if (i < ramp) env = 0.5 - 0.5 * Math.cos(Math.PI * i / ramp);
+      else if (i >= n - ramp) env = 0.5 - 0.5 * Math.cos(Math.PI * (n - 1 - i) / ramp);
+    }
+    out[off + i] = a * env * Math.sin(2 * Math.PI * f * i / sr);
+  }
+}
+function bufferFrom(samples) {
+  const c = audio(), b = c.createBuffer(1, samples.length, c.sampleRate);
+  b.getChannelData(0).set(samples);
+  return b;
+}
+const sfxBuf = {};
+function decodeSfx() {
+  for (const k in SFX) {
+    if (sfxBuf[k]) continue;
+    const bin = atob(SFX[k]), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    sfxBuf[k] = new Promise((ok, ng) => ctx.decodeAudioData(u8.buffer, ok, ng));
+  }
+}
+function playEffect(name) {
+  audio(); decodeSfx();
+  stopSound();
+  const token = {}; effectToken = token;
+  sfxBuf[name].then(b => { if (effectToken === token) playBuffer(b); }).catch(() => {});
+}
+let effectToken = null;
+function stopSound() { effectToken = null; if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; } }
+function playBuffer(b, loop = false) {
+  if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; }
+  const c = audio();
+  src = c.createBufferSource(); src.buffer = b; src.loop = loop; src.connect(c.destination); src.start();
+}
+function toneBuffer(f, seconds, vol, rampSec) {
+  const sr = audio().sampleRate, n = Math.round(sr * seconds), s = new Float32Array(n);
+  writeTone(s, 0, f, n, amp(vol), Math.round(sr * rampSec), sr);
+  return bufferFrom(s);
+}
+function playContinuous() { playBuffer(toneBuffer(freq, 1, volume, 0), true); }  // integer Hz * 1 s -> seamless loop
+
+// ------------------------------------------------------------ UI
+function setStatus(id, a = [], cls = "") { status = { id, a, cls }; renderStatus(); }
+function renderStatus() { const el = $("status"); el.textContent = status.id ? fmt(T(status.id), ...status.a) : ""; el.className = status.cls; }
+
+function update() {
+  $("freq").textContent = freq + " Hz";
+  $("maxval").textContent = maxHeard < 0 ? "----- Hz" : maxHeard + " Hz";
+  $("rateval").textContent = total ? fmt("%.1f %%", 100 * correct / total) : "---.- %";
+  $("ratecnt").textContent = total ? correct + " / " + total : "";
+  document.querySelectorAll(".btn.f").forEach(b => b.disabled = waiting);
+  document.querySelectorAll(".btn.a").forEach(b => b.disabled = !waiting);
+  $("start").disabled = waiting;
+  $("mAuto").setAttribute("aria-checked", autoChange);
+  $("mCont").setAttribute("aria-checked", cont);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === langSetting));
+  $("langSel").value = langSetting;
+}
+
+function tipText(spec) {
+  const [k, x, y] = spec.split(":");
+  switch (k) {
+    case "setf": return fmt(T("T_SETF"), +x);
+    case "up": return fmt(T("T_UP"), +x, y);
+    case "dn": return fmt(T("T_DN"), +x, y);
+    case "start": return T("T_START");
+    case "ans": return x === "1" ? T("T_ANS1") : fmt(T("T_ANSN"), +x, +x);
+    case "dk": return T("T_DK");
+    case "reset": return T("T_RESET");
+  }
+  return "";
+}
+
+function applyLanguage() {
+  lang = resolveLang(langSetting);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = langInfo().rtl ? "rtl" : "ltr";
+  document.title = T("S_APPNAME");
+  document.querySelectorAll("[data-s]").forEach(el => { el.textContent = plain(T(el.dataset.s)); });
+  document.querySelectorAll("[data-tip]").forEach(el => { el.title = tipText(el.dataset.tip).replace(/\r\n/g, "\n"); });
+  renderStatus();
+  update();
+}
+
+// ------------------------------------------------------------ test logic
+function setFreq(f) {
+  if (waiting) return;
+  freq = Math.max(FMIN, Math.min(FMAX, f));
+  step = 1000;
+  if (cont) { playContinuous(); setStatus("ST_CONT", [freq]); }
+  update();
+}
+
+function startCheck() {
+  if (waiting) return;
+  const c = audio();
+  clearTimeout(noiseTimer);
+  cont = false;
+  freq = Math.min(freq, FMAX);
+  const k = 1 + Math.floor(Math.random() * 5);
+  for (;;) {                                   // k non-adjacent tone slots; first and last slot silent
+    const pos = Array.from({ length: SLOTS - 2 }, (_, i) => i + 1);
+    for (let i = pos.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pos[i], pos[j]] = [pos[j], pos[i]]; }
+    pattern = Array(SLOTS).fill(false);
+    pos.slice(0, k).forEach(p => pattern[p] = true);
+    if (pattern.every((v, i) => !(v && pattern[i - 1]))) break;
+  }
+  const sr = c.sampleRate, slot = Math.round(sr * SLOT_MS / 1000), ramp = Math.round(sr / 100);
+  const s = new Float32Array(slot * SLOTS);
+  pattern.forEach((on, i) => { if (on) writeTone(s, i * slot, freq, slot, amp(volume), ramp, sr); });
+  patternBuf = bufferFrom(s);
+  answerCount = k;
+  waiting = true;
+  playBuffer(patternBuf);
+  clearTimeout(playTimer);
+  playTimer = setTimeout(() => { if (waiting) setStatus("ST_ASK"); }, SLOTS * SLOT_MS + 100);
+  setStatus("ST_PLAYING", [freq]);
+  update();
+  $("start").blur();
+}
+
+function answer(n) {
+  if (!waiting) return;
+  stopSound(); clearTimeout(playTimer);
+  waiting = false; total++;
+  const f = freq;
+  if (n === answerCount) {
+    correct++;
+    if (f > maxHeard) maxHeard = f;
+    setStatus("ST_CORRECT", [f], "ok");
+    playEffect("correct");
+    if (autoChange) freq = Math.min(FMAX, f + step);
+  } else {
+    setStatus("ST_WRONG", [f, answerCount], "ng");
+    if (autoChange) { freq = Math.max(FMIN, f - step); if (step > 10) step /= 10; }
+    $("ansMsg").textContent = fmt(T("A_MSG"), answerCount);
+    $("ansPattern").textContent = pattern.map(on => on ? "○" : "＿").join("");
+    playEffect("wrong");
+    $("dlgAnswer").showModal();
+  }
+  update();
+}
+
+function resetAll() {
+  stopSound(); clearTimeout(playTimer); clearTimeout(noiseTimer);
+  waiting = false; cont = false; freq = START_FREQ; step = 1000; total = correct = 0; maxHeard = -1;
+  setStatus("ST_READY");
+  update();
+}
+
+// ------------------------------------------------------------ WAVE file (48 kHz, mono, 16-bit, 2 s)
+function readWaveFreq() {
+  const t = $("wFreq").value.trim();
+  const f = Number(t);
+  if (!t || !isFinite(f) || f < 1 || f > 23999) { alert(T("W_ERRFREQ").replace(/\r\n/g, "\n")); return null; }
+  return f;
+}
+function makeWav(f, fade) {
+  const SR = 48000, n = SR * 2, s = new Float32Array(n);
+  writeTone(s, 0, f, n, amp(volume), fade ? SR / 10 : 0, SR);
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, str) => [...str].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(s[i] * 32768), true);
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+// ------------------------------------------------------------ dialogs
+function openVolume() {
+  $("volRange").value = $("volNum").value = volume;
+  $("dlgVolume").showModal();
+}
+$("volRange").addEventListener("input", e => { $("volNum").value = e.target.value; });
+$("volNum").addEventListener("input", e => { const v = parseInt(e.target.value, 10); if (v >= 0 && v <= 100) $("volRange").value = v; });
+$("volPlay").onclick = () => playBuffer(toneBuffer(1000, 1, +$("volRange").value, 0.02));
+$("dlgVolume").addEventListener("close", () => {
+  volume = +$("volRange").value; store.set("volume", volume); stopSound();
+  audio();                                     // the click that closed the dialog unlocks audio (Safari)
+  if (cont) playContinuous();
+});
+$("volDone").onclick = () => $("dlgVolume").close();
+
+$("ansReplay").onclick = () => patternBuf && playBuffer(patternBuf);
+$("ansOk").onclick = () => $("dlgAnswer").close();
+$("dlgAnswer").addEventListener("close", update);
+
+$("wPreview").onclick = () => { const f = readWaveFreq(); if (f !== null) playBuffer(toneBuffer(f, 2, volume, $("wFade").checked ? 0.1 : 0)); };
+$("wCreate").onclick = () => {
+  const f = readWaveFreq(); if (f === null) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(makeWav(f, $("wFade").checked));
+  a.download = (Number.isInteger(f) ? f : f.toFixed(1)) + "Hz.wav";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$("wClose").onclick = () => $("dlgWave").close();
+$("dlgWave").addEventListener("close", stopSound);
+
+function showText(s) { $("textBody").textContent = s.replace(/\r\n/g, "\n"); $("dlgText").showModal(); }
+$("textOk").onclick = () => $("dlgText").close();
+
+// ------------------------------------------------------------ wiring
+document.querySelectorAll(".btn.f").forEach(b => b.onclick = () => {
+  const d = b.dataset.f;
+  setFreq(d.startsWith("set:") ? +d.slice(4) : freq + +d);
+});
+document.querySelectorAll(".btn.a").forEach(b => b.onclick = () => answer(+b.dataset.a));
+$("start").onclick = startCheck;
+$("langSel").addEventListener("change", e => { langSetting = e.target.value; store.set("langCode", langSetting); applyLanguage(); e.target.blur(); });
+$("reset").onclick = resetAll;
+
+const menus = [...document.querySelectorAll(".menu")];
+menus.forEach(m => m.addEventListener("toggle", () => { if (m.open) menus.forEach(o => o !== m && (o.open = false)); }));
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) menus.forEach(m => m.open = false); });
+document.querySelectorAll(".menu .items button").forEach(b => b.addEventListener("click", () => {
+  menus.forEach(m => m.open = false);
+  switch (b.dataset.cmd) {
+    case "wave":
+      if (waiting) return;
+      if (cont) { cont = false; stopSound(); setStatus("ST_READY"); update(); }
+      $("wFreq").value = freq.toFixed(1);
+      $("dlgWave").showModal();
+      break;
+    case "volume": openVolume(); break;
+    case "auto": autoChange = !autoChange; step = 1000; store.set("auto", autoChange); update(); break;
+    case "cont":
+      if (waiting) return;
+      cont = !cont; clearTimeout(noiseTimer);
+      if (cont) { playContinuous(); setStatus("ST_CONT", [freq]); } else { stopSound(); setStatus("ST_READY"); }
+      update();
+      break;
+    case "noise":
+      if (waiting) return;
+      cont = false; update();
+      playBuffer(bufferFrom(new Float32Array(audio().sampleRate * 3)));
+      setStatus("ST_NOISE");
+      clearTimeout(noiseTimer); noiseTimer = setTimeout(() => setStatus("ST_READY"), 3100);
+      break;
+    case "lang": langSetting = b.dataset.lang; store.set("langCode", langSetting); applyLanguage(); break;
+    case "usage": showText(T("H_USAGE") + T("W_MACKEYS")); break;
+    case "about": showText(fmt(T("H_ABOUT"), T("S_APPNAME"), VERSION) + "\n\n" + T("S_TRANSLATION") + T("W_WEBNOTE")); break;
+  }
+}));
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+  const k = e.key;
+  const act = {
+    PageUp: () => setFreq(freq + 1000), PageDown: () => setFreq(freq - 1000),
+    ArrowUp: () => setFreq(freq + 100), ArrowDown: () => setFreq(freq - 100),
+    ArrowRight: () => setFreq(freq + 10), ArrowLeft: () => setFreq(freq - 10),
+    "+": startCheck, "=": startCheck, Enter: startCheck, " ": startCheck,
+    "0": () => answer(0), "-": () => answer(0),
+    Home: resetAll, Escape: () => { stopSound(); if (cont) { cont = false; setStatus("ST_READY"); update(); } },
+  }[k] || (/^[1-5]$/.test(k) ? () => answer(+k) : null);
+  if (act) { e.preventDefault(); act(); }
+});
+addEventListener("languagechange", () => { if (!langSetting) applyLanguage(); });
+
+applyLanguage();
+setStatus("ST_READY");
+openVolume();
+</script>
+</body>
+</html>

@@ -1,0 +1,942 @@
+// Audible Frequency Range Checker - Unicode, multilingual (see i18n/*.json)
+// Unofficial reimplementation of "可聴周波数域チェッカ ver 1.010" (C) 2006 MASUDA Yoshihiro.
+#ifndef UNICODE
+#define UNICODE
+#endif
+#ifndef _UNICODE
+#define _UNICODE
+#endif
+#define _USE_MATH_DEFINES
+#include <windows.h>
+#include <commctrl.h>
+#include <commdlg.h>
+#include <mmsystem.h>
+#define __STRSAFE__NO_INLINE
+#include <strsafe.h>
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <cwchar>
+#include <random>
+#include <string>
+#include <vector>
+#include "resource.h"
+#include "strings_gen.h"  // generated from i18n/*.json by tools/gen_strings.py
+
+#define APP_VERSION L"2.1"
+
+// ---------------------------------------------------------------- strings
+static int g_lang = 0;           // index into g_langs
+static int g_langSetting = -1;   // -1 = automatic, otherwise index into g_langs
+static inline const wchar_t* T(int id) { return g_str[id][g_lang]; }
+static inline bool IsRtl() { return g_langs[g_lang].rtl; }
+static int LangIndex(const wchar_t* code) {
+    for (int i = 0; i < LANG_COUNT; i++)
+        if (_wcsicmp(g_langs[i].code, code) == 0) return i;
+    return -1;
+}
+static bool g_inInit = false;
+
+// ---------------------------------------------------------------- state
+static const int SR = 48000;
+static const int FMIN = 10, FMAX = 23990, START_FREQ = 8000;
+static const int SLOTS = 13, SLOT_MS = 200;
+static const UINT_PTR TIMER_PLAY = 1, TIMER_NOISE = 2;
+static const UINT WM_APP_STARTUP = WM_APP + 1;
+
+static HINSTANCE g_hInst;
+static HWND g_hMain, g_hTip;
+static HFONT g_fUI, g_fBig, g_fMid;
+static HICON g_iconBig, g_iconSmall;
+
+static int g_freq = START_FREQ, g_step = 1000;
+static int g_total = 0, g_correct = 0, g_maxHeard = -1;
+static int g_volume = 50;
+static bool g_auto = true, g_cont = false, g_waiting = false;
+static int g_answerCount = 0;
+static bool g_pattern[SLOTS];
+static std::vector<short> g_patternPcm;
+static int g_stId = -1, g_stA = 0, g_stB = 0;
+static std::mt19937 g_rng;
+
+// ---------------------------------------------------------------- settings
+static const wchar_t* REG_KEY = L"Software\\AudibleRangeChecker";
+
+static DWORD RegGet(HKEY k, const wchar_t* name, DWORD def) {
+    DWORD v = 0, sz = sizeof(v), type = 0;
+    if (RegQueryValueExW(k, name, NULL, &type, (BYTE*)&v, &sz) == ERROR_SUCCESS && type == REG_DWORD) return v;
+    return def;
+}
+static void LoadSettings() {
+    HKEY k;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, REG_KEY, 0, KEY_READ, &k) != ERROR_SUCCESS) return;
+    wchar_t code[32] = L"";
+    DWORD sz = sizeof(code) - sizeof(wchar_t), type = 0;
+    if (RegQueryValueExW(k, L"LanguageCode", NULL, &type, (BYTE*)code, &sz) == ERROR_SUCCESS && type == REG_SZ)
+        g_langSetting = LangIndex(code);
+    g_volume = (int)std::min<DWORD>(RegGet(k, L"Volume", 50), 100);
+    g_auto = RegGet(k, L"AutoChange", 1) != 0;
+    RegCloseKey(k);
+}
+static void SaveSettings() {
+    HKEY k;
+    if (RegCreateKeyExW(HKEY_CURRENT_USER, REG_KEY, 0, NULL, 0, KEY_WRITE, NULL, &k, NULL) != ERROR_SUCCESS) return;
+    DWORD v;
+    const wchar_t* code = g_langSetting >= 0 ? g_langs[g_langSetting].code : L"";
+    RegSetValueExW(k, L"LanguageCode", 0, REG_SZ, (const BYTE*)code, (DWORD)((wcslen(code) + 1) * sizeof(wchar_t)));
+    RegDeleteValueW(k, L"Language");  // setting used by version 2.0
+    v = g_volume;      RegSetValueExW(k, L"Volume", 0, REG_DWORD, (BYTE*)&v, sizeof(v));
+    v = g_auto;        RegSetValueExW(k, L"AutoChange", 0, REG_DWORD, (BYTE*)&v, sizeof(v));
+    RegCloseKey(k);
+}
+
+// Map a locale name such as "zh-TW", "pt-BR" or "de-DE" to one of our languages.
+static int MatchLocale(const wchar_t* n) {
+    if (_wcsnicmp(n, L"zh", 2) == 0) {
+        bool hant = wcsstr(n, L"Hant") || wcsstr(n, L"TW") || wcsstr(n, L"HK") || wcsstr(n, L"MO");
+        return LangIndex(hant ? L"zh-Hant" : L"zh-Hans");
+    }
+    if (_wcsnicmp(n, L"kk", 2) == 0 && (wcsstr(n, L"Arab") || wcsstr(n, L"CN"))) return LangIndex(L"kk-Arab");
+    if (_wcsnicmp(n, L"ckb", 3) == 0 || (_wcsnicmp(n, L"ku", 2) == 0 && wcsstr(n, L"Arab"))) return LangIndex(L"ckb");
+    if (_wcsnicmp(n, L"kmr", 3) == 0 || _wcsnicmp(n, L"ku", 2) == 0) return LangIndex(L"kmr");
+    if (_wcsnicmp(n, L"pt-PT", 5) == 0) return LangIndex(L"pt-PT");  // other pt-* -> Brazilian "pt"
+    if ((_wcsnicmp(n, L"fa", 2) == 0 && wcsstr(n, L"AF")) || _wcsnicmp(n, L"prs", 3) == 0) return LangIndex(L"fa-AF");
+    if (_wcsnicmp(n, L"ky", 2) == 0 && (wcsstr(n, L"Arab") || wcsstr(n, L"CN"))) return LangIndex(L"ky-Arab");
+    wchar_t prim[16] = L"";
+    for (int i = 0; i < 15 && n[i] && n[i] != L'-' && n[i] != L'_'; i++) prim[i] = n[i];
+    static const wchar_t* const alias[][2] = {{L"no", L"nb"}, {L"nn", L"nb"}, {L"iw", L"he"}, {L"in", L"id"}, {L"tl", L"fil"}, {L"ii", L"zh-Hans"}};  // Yi readers use Chinese
+    for (auto& a : alias)
+        if (!_wcsicmp(prim, a[0])) StringCchCopyW(prim, 16, a[1]);
+    int i = LangIndex(prim);
+    return i >= 0 ? i : LangIndex(L"en");
+}
+static int ResolveLang(int setting) {
+    if (setting >= 0 && setting < LANG_COUNT) return setting;
+    wchar_t name[LOCALE_NAME_MAX_LENGTH] = L"";
+    LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT), name, LOCALE_NAME_MAX_LENGTH, 0);
+    return MatchLocale(name);
+}
+
+// ---------------------------------------------------------------- audio
+static std::vector<BYTE> g_wav;  // buffer currently handed to PlaySound
+
+static void BuildWav(std::vector<BYTE>& out, const std::vector<short>& pcm) {
+    DWORD dataBytes = (DWORD)(pcm.size() * sizeof(short));
+    out.assign(44 + dataBytes, 0);
+    BYTE* p = out.data();
+    auto w32 = [&](int off, DWORD v) { memcpy(p + off, &v, 4); };
+    auto w16 = [&](int off, WORD v) { memcpy(p + off, &v, 2); };
+    memcpy(p, "RIFF", 4); w32(4, 36 + dataBytes);
+    memcpy(p + 8, "WAVEfmt ", 8); w32(16, 16);
+    w16(20, 1); w16(22, 1); w32(24, SR); w32(28, SR * 2); w16(32, 2); w16(34, 16);
+    memcpy(p + 36, "data", 4); w32(40, dataBytes);
+    if (dataBytes) memcpy(p + 44, pcm.data(), dataBytes);
+}
+
+static double Amp(int vol) { return 32000.0 * vol / 100.0; }
+
+// Sine tone with raised-cosine fade in/out of `ramp` samples (avoids clicks,
+// whose broadband energy would otherwise be audible even when the tone is not).
+static void AppendTone(std::vector<short>& pcm, double freq, int samples, double amp, int ramp) {
+    size_t base = pcm.size();
+    pcm.resize(base + samples);
+    for (int i = 0; i < samples; i++) {
+        double env = 1.0;
+        if (ramp > 0) {
+            if (i < ramp) env = 0.5 - 0.5 * cos(M_PI * i / ramp);
+            else if (i >= samples - ramp) env = 0.5 - 0.5 * cos(M_PI * (samples - 1 - i) / ramp);
+        }
+        pcm[base + i] = (short)lround(amp * env * sin(2.0 * M_PI * freq * i / SR));
+    }
+}
+static void AppendSilence(std::vector<short>& pcm, int samples) { pcm.resize(pcm.size() + samples, 0); }
+
+static void StopSound() { PlaySoundW(NULL, NULL, 0); }
+static void PlayPcm(const std::vector<short>& pcm, bool loop) {
+    StopSound();
+    BuildWav(g_wav, pcm);
+    PlaySoundW((LPCWSTR)g_wav.data(), NULL, SND_MEMORY | SND_ASYNC | SND_NODEFAULT | (loop ? SND_LOOP : 0));
+}
+
+// Effect sounds (correct "ding-dong" / wrong buzzer), taken unchanged from the original program.
+static void PlayEffect(int resId) {
+    StopSound();
+    PlaySoundW(MAKEINTRESOURCEW(resId), g_hInst, SND_RESOURCE | SND_ASYNC | SND_NODEFAULT);
+}
+
+static void PlayContinuous() {
+    // 1 s of an integer frequency is an integer number of cycles -> seamless loop
+    std::vector<short> pcm;
+    AppendTone(pcm, g_freq, SR, Amp(g_volume), 0);
+    PlayPcm(pcm, true);
+}
+
+// ---------------------------------------------------------------- fonts
+static int CALLBACK EnumFontProc(const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM lp) {
+    *(bool*)lp = true;
+    return 0;
+}
+static bool FontExists(const wchar_t* face) {
+    LOGFONTW lf{};
+    lf.lfCharSet = DEFAULT_CHARSET;
+    StringCchCopyW(lf.lfFaceName, LF_FACESIZE, face);
+    bool found = false;
+    HDC dc = GetDC(NULL);
+    EnumFontFamiliesExW(dc, &lf, EnumFontProc, (LPARAM)&found, 0);
+    ReleaseDC(NULL, dc);
+    return found;
+}
+static HFONT MakeFont(const wchar_t* face, int pt, int weight) {
+    HDC dc = GetDC(NULL);
+    int dpi = GetDeviceCaps(dc, LOGPIXELSY);
+    ReleaseDC(NULL, dc);
+    LOGFONTW lf{};
+    lf.lfHeight = -MulDiv(pt, dpi, 72);
+    lf.lfWeight = weight;
+    lf.lfCharSet = DEFAULT_CHARSET;
+    lf.lfQuality = CLEARTYPE_QUALITY;
+    StringCchCopyW(lf.lfFaceName, LF_FACESIZE, face);
+    return CreateFontIndirectW(&lf);
+}
+static void CreateFonts() {
+    const wchar_t* c = g_langs[g_lang].code;
+    const wchar_t* face = L"Segoe UI";  // Latin, Cyrillic, Vietnamese, Arabic
+    if (!wcscmp(c, L"zh-Hans")) face = FontExists(L"Microsoft YaHei UI") ? L"Microsoft YaHei UI" : L"Microsoft YaHei";
+    if (!wcscmp(c, L"zh-Hant")) face = FontExists(L"Microsoft JhengHei UI") ? L"Microsoft JhengHei UI" : L"Microsoft JhengHei";
+    if (!wcscmp(c, L"ja")) face = FontExists(L"Yu Gothic UI") ? L"Yu Gothic UI" : L"Meiryo UI";
+    if (!wcscmp(c, L"ko")) face = L"Malgun Gothic";
+    if (!wcscmp(c, L"th")) face = FontExists(L"Leelawadee UI") ? L"Leelawadee UI" : L"Tahoma";
+    // Indic scripts: Devanagari, Gurmukhi, Gujarati, Bengali-Assamese, Tamil, Telugu, Kannada, Malayalam
+    static const wchar_t* const indic[] = {L"hi", L"mr", L"ne", L"pa", L"gu", L"bn", L"as", L"ta", L"te", L"kn", L"ml"};
+    for (auto ic : indic)
+        if (!wcscmp(c, ic)) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Mangal";
+    if (!wcscmp(c, L"si")) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Iskoola Pota";
+    if (!wcscmp(c, L"am")) face = FontExists(L"Ebrima") ? L"Ebrima" : L"Nyala";
+    if (!wcscmp(c, L"my")) face = L"Myanmar Text";
+    if (!wcscmp(c, L"km")) face = FontExists(L"Leelawadee UI") ? L"Leelawadee UI" : L"Khmer UI";
+    if (false)
+        face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Mangal";
+    int pt = 9;
+    if (!wcscmp(c, L"bo")) { face = L"Microsoft Himalaya"; pt = 14; }
+    if (!wcscmp(c, L"ii")) { face = L"Microsoft Yi Baiti"; pt = 11; }  // Himalaya's glyphs are small for their size
+    g_fUI = MakeFont(face, pt, FW_NORMAL);
+    g_fBig = MakeFont(L"Arial", 20, FW_BOLD);
+    g_fMid = MakeFont(L"Arial", 14, FW_BOLD);
+}
+static BOOL CALLBACK SetFontProc(HWND h, LPARAM lp) {
+    SendMessageW(h, WM_SETFONT, (WPARAM)lp, TRUE);
+    return TRUE;
+}
+static void ApplyFont(HWND dlg) {
+    SendMessageW(dlg, WM_SETFONT, (WPARAM)g_fUI, FALSE);
+    EnumChildWindows(dlg, SetFontProc, (LPARAM)g_fUI);
+}
+
+static int Msg(HWND h, const wchar_t* text, UINT flags) {
+    if (IsRtl()) flags |= MB_RTLREADING | MB_RIGHT;
+    return MessageBoxW(h, text, T(S_APPNAME), flags);
+}
+
+static void SetItem(HWND d, int id, int sid) { SetDlgItemTextW(d, id, T(sid)); }
+
+// GDI's DT_WORDBREAK sometimes splits the last word of Cyrillic / Arabic text in the middle,
+// so for languages that separate words with spaces, wrap the label ourselves at spaces.
+static void SetWrappedText(HWND dlg, int id, const wchar_t* text) {
+    HWND c = GetDlgItem(dlg, id);
+    const wchar_t* code = g_langs[g_lang].code;
+    bool ownBreaking = !wcsncmp(code, L"zh", 2) || !wcscmp(code, L"ja") || !wcscmp(code, L"ko") || !wcscmp(code, L"th") ||
+                       !wcscmp(code, L"bo") || !wcscmp(code, L"ii") || !wcscmp(code, L"my") ||
+                       !wcscmp(code, L"km");
+    if (ownBreaking) { SetWindowTextW(c, text); return; }
+    RECT r;
+    GetClientRect(c, &r);
+    HDC dc = GetDC(c);
+    HGDIOBJ old = SelectObject(dc, (HFONT)SendMessageW(c, WM_GETFONT, 0, 0));
+    std::wstring out, line, src(text);
+    size_t i = 0;
+    while (i <= src.size()) {
+        size_t j = src.find(L' ', i);
+        if (j == std::wstring::npos) j = src.size();
+        std::wstring word = src.substr(i, j - i);
+        std::wstring cand = line.empty() ? word : line + L" " + word;
+        SIZE sz;
+        GetTextExtentPoint32W(dc, cand.c_str(), (int)cand.size(), &sz);
+        if (sz.cx > r.right - 2 && !line.empty()) { out += line + L"\r\n"; line = word; }
+        else line = cand;
+        i = j + 1;
+    }
+    out += line;
+    SelectObject(dc, old);
+    ReleaseDC(c, dc);
+    SetWindowTextW(c, out.c_str());
+}
+
+// Dialogs take their layout direction from the template, not from SetProcessDefaultLayout,
+// so copy the DIALOGEX template and set / clear WS_EX_LAYOUTRTL (child controls inherit it).
+static LPCDLGTEMPLATEW DialogTemplate(int id, std::vector<BYTE>& buf) {
+    HRSRC r = FindResourceW(g_hInst, MAKEINTRESOURCEW(id), (LPCWSTR)RT_DIALOG);
+    const BYTE* p = (const BYTE*)LockResource(LoadResource(g_hInst, r));
+    buf.assign(p, p + SizeofResource(g_hInst, r));
+    DWORD ex;
+    memcpy(&ex, buf.data() + 8, 4);  // DLGTEMPLATEEX: dlgVer, signature, helpID, exStyle
+    ex = IsRtl() ? (ex | WS_EX_LAYOUTRTL) : (ex & ~(DWORD)WS_EX_LAYOUTRTL);
+    memcpy(buf.data() + 8, &ex, 4);
+    return (LPCDLGTEMPLATEW)buf.data();
+}
+static INT_PTR ModalDialog(int id, DLGPROC proc) {
+    std::vector<BYTE> buf;
+    return DialogBoxIndirectParamW(g_hInst, DialogTemplate(id, buf), g_hMain, proc, 0);
+}
+
+static void CenterOnOwnerOrScreen(HWND h) {
+    RECT r, area;
+    GetWindowRect(h, &r);
+    HWND owner = GetWindow(h, GW_OWNER);
+    if (owner && IsWindowVisible(owner) && !IsIconic(owner)) GetWindowRect(owner, &area);
+    else SystemParametersInfoW(SPI_GETWORKAREA, 0, &area, 0);
+    int w = r.right - r.left, hgt = r.bottom - r.top;
+    int x = area.left + (area.right - area.left - w) / 2;
+    int y = area.top + (area.bottom - area.top - hgt) / 2;
+    SetWindowPos(h, NULL, std::max<int>(x, 0), std::max<int>(y, 0), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+}
+
+// ---------------------------------------------------------------- main UI
+static void RenderStatus() {
+    wchar_t b[256] = L"";
+    if (g_stId >= 0) StringCchPrintfW(b, 256, T(g_stId), g_stA, g_stB);
+    SetDlgItemTextW(g_hMain, IDC_STATUS, b);
+}
+static void SetStatus(int id, int a = 0, int b = 0) {
+    g_stId = id; g_stA = a; g_stB = b;
+    RenderStatus();
+}
+
+static void UpdateMain() {
+    wchar_t b[64];
+    StringCchPrintfW(b, 64, L"%d Hz", g_freq);
+    SetDlgItemTextW(g_hMain, IDC_FREQ, b);
+    if (g_maxHeard < 0) StringCchCopyW(b, 64, L"----- Hz");
+    else StringCchPrintfW(b, 64, L"%d Hz", g_maxHeard);
+    SetDlgItemTextW(g_hMain, IDC_MAXVAL, b);
+    if (g_total == 0) StringCchCopyW(b, 64, L"---.- %");
+    else StringCchPrintfW(b, 64, L"%.1f %%", 100.0 * g_correct / g_total);
+    SetDlgItemTextW(g_hMain, IDC_RATEVAL, b);
+    if (g_total == 0) b[0] = 0;
+    else StringCchPrintfW(b, 64, L"%d / %d", g_correct, g_total);
+    SetDlgItemTextW(g_hMain, IDC_RATECNT, b);
+
+    static const int freqBtns[] = {IDC_8K, IDC_16K, IDC_UP1K, IDC_DN1K, IDC_UP100, IDC_DN100, IDC_UP10, IDC_DN10};
+    static const int ansBtns[] = {IDC_A1, IDC_A2, IDC_A3, IDC_A4, IDC_A5, IDC_DK};
+    for (int id : freqBtns) EnableWindow(GetDlgItem(g_hMain, id), !g_waiting);
+    for (int id : ansBtns) EnableWindow(GetDlgItem(g_hMain, id), g_waiting);
+    EnableWindow(GetDlgItem(g_hMain, IDC_START), !g_waiting);
+    HWND f = GetFocus();
+    if (!f || !IsWindowEnabled(f))
+        SendMessageW(g_hMain, WM_NEXTDLGCTL, (WPARAM)GetDlgItem(g_hMain, g_waiting ? IDC_A1 : IDC_START), TRUE);
+}
+
+static void UpdateMenuChecks() {
+    HMENU m = GetMenu(g_hMain);
+    if (!m) return;
+    CheckMenuItem(m, IDM_AUTO, MF_BYCOMMAND | (g_auto ? MF_CHECKED : MF_UNCHECKED));
+    CheckMenuItem(m, IDM_CONT, MF_BYCOMMAND | (g_cont ? MF_CHECKED : MF_UNCHECKED));
+    CheckMenuItem(m, IDM_LANG_AUTO, MF_BYCOMMAND | (g_langSetting < 0 ? MF_CHECKED : MF_UNCHECKED));
+    for (int i = 0; i < LANG_COUNT; i++)
+        CheckMenuItem(m, IDM_LANG_FIRST + i, MF_BYCOMMAND | (g_langSetting == i ? MF_CHECKED : MF_UNCHECKED));
+}
+
+static void BuildMenu() {
+    HMENU bar = CreateMenu();
+    HMENU file = CreatePopupMenu();
+    AppendMenuW(file, MF_STRING, IDM_MKWAV, T(M_MKWAV));
+    AppendMenuW(file, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(file, MF_STRING, IDM_EXIT, T(M_EXIT));
+    AppendMenuW(bar, MF_POPUP, (UINT_PTR)file, T(M_FILE));
+
+    HMENU snd = CreatePopupMenu();
+    AppendMenuW(snd, MF_STRING, IDM_VOLUME, T(M_VOLUME));
+    AppendMenuW(snd, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(snd, MF_STRING, IDM_AUTO, T(M_AUTO));
+    AppendMenuW(snd, MF_STRING, IDM_CONT, T(M_CONT));
+    AppendMenuW(snd, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(snd, MF_STRING, IDM_NOISE, T(M_NOISE));
+    AppendMenuW(bar, MF_POPUP, (UINT_PTR)snd, T(M_SOUND));
+
+    HMENU lang = CreatePopupMenu();
+    AppendMenuW(lang, MF_STRING, IDM_LANG_AUTO, T(M_LANG_AUTO));
+    AppendMenuW(lang, MF_SEPARATOR, 0, NULL);
+    for (int i = 0; i < LANG_COUNT; i++)  // several columns, so the list never runs off the screen
+        AppendMenuW(lang, MF_STRING | (i > 0 && i % 15 == 0 ? MF_MENUBARBREAK : 0), IDM_LANG_FIRST + i, g_langs[i].name);
+    AppendMenuW(bar, MF_POPUP, (UINT_PTR)lang, T(M_LANG));
+
+    HMENU help = CreatePopupMenu();
+    AppendMenuW(help, MF_STRING, IDM_USAGE, T(M_USAGE));
+    AppendMenuW(help, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(help, MF_STRING, IDM_ABOUT, T(M_ABOUT));
+    AppendMenuW(bar, MF_POPUP, (UINT_PTR)help, T(M_HELP));
+
+    HMENU old = GetMenu(g_hMain);
+    SetMenu(g_hMain, bar);
+    if (old) DestroyMenu(old);
+    UpdateMenuChecks();
+    DrawMenuBar(g_hMain);
+}
+
+static void RecreateMain();
+
+static void ApplyLanguage() {
+    g_lang = ResolveLang(g_langSetting);
+    bool isRtl = (GetWindowLongW(g_hMain, GWL_EXSTYLE) & WS_EX_LAYOUTRTL) != 0;
+    if (IsRtl() != isRtl && !g_inInit) {  // mirroring can only be set when a window is created
+        RecreateMain();
+        return;
+    }
+    HFONT oUI = g_fUI, oBig = g_fBig, oMid = g_fMid;
+    CreateFonts();
+    ApplyFont(g_hMain);
+    SendDlgItemMessageW(g_hMain, IDC_FREQ, WM_SETFONT, (WPARAM)g_fBig, TRUE);
+    SendDlgItemMessageW(g_hMain, IDC_MAXVAL, WM_SETFONT, (WPARAM)g_fMid, TRUE);
+    SendDlgItemMessageW(g_hMain, IDC_RATEVAL, WM_SETFONT, (WPARAM)g_fMid, TRUE);
+    if (g_hTip) SendMessageW(g_hTip, WM_SETFONT, (WPARAM)g_fUI, TRUE);
+    if (oUI) DeleteObject(oUI);
+    if (oBig) DeleteObject(oBig);
+    if (oMid) DeleteObject(oMid);
+
+    wchar_t title[128];
+    StringCchPrintfW(title, 128, L"%ls  ver %ls", T(S_APPNAME), APP_VERSION);
+    SetWindowTextW(g_hMain, title);
+    SetItem(g_hMain, IDC_G_CUR, G_CUR);
+    SetItem(g_hMain, IDC_G_MANUAL, G_MANUAL);
+    SetItem(g_hMain, IDC_G_CHECK, G_CHECK);
+    SetItem(g_hMain, IDC_START, B_START);
+    SetItem(g_hMain, IDC_G_COUNT, G_COUNT);
+    SetItem(g_hMain, IDC_DK, B_DK);
+    SetItem(g_hMain, IDC_G_MAX, G_MAX);
+    SetItem(g_hMain, IDC_G_RATE, G_RATE);
+    SetItem(g_hMain, IDC_RESET, B_RESET);
+    SetItem(g_hMain, IDC_EXIT, B_EXIT);
+    BuildMenu();
+    RenderStatus();
+    UpdateMain();
+    InvalidateRect(g_hMain, NULL, TRUE);
+}
+
+static void TipText(int id, wchar_t* b, size_t n) {
+    b[0] = 0;
+    switch (id) {
+    case IDC_8K:    StringCchPrintfW(b, n, T(T_SETF), 8000); break;
+    case IDC_16K:   StringCchPrintfW(b, n, T(T_SETF), 16000); break;
+    case IDC_UP1K:  StringCchPrintfW(b, n, T(T_UP), 1000, L"Page Up"); break;
+    case IDC_DN1K:  StringCchPrintfW(b, n, T(T_DN), 1000, L"Page Down"); break;
+    case IDC_UP100: StringCchPrintfW(b, n, T(T_UP), 100, L"↑"); break;
+    case IDC_DN100: StringCchPrintfW(b, n, T(T_DN), 100, L"↓"); break;
+    case IDC_UP10:  StringCchPrintfW(b, n, T(T_UP), 10, L"→"); break;
+    case IDC_DN10:  StringCchPrintfW(b, n, T(T_DN), 10, L"←"); break;
+    case IDC_START: StringCchCopyW(b, n, T(T_START)); break;
+    case IDC_A1:    StringCchCopyW(b, n, T(T_ANS1)); break;
+    case IDC_A2: case IDC_A3: case IDC_A4: case IDC_A5: {
+        int k = id - IDC_A1 + 1;
+        StringCchPrintfW(b, n, T(T_ANSN), k, k);
+        break;
+    }
+    case IDC_DK:    StringCchCopyW(b, n, T(T_DK)); break;
+    case IDC_RESET: StringCchCopyW(b, n, T(T_RESET)); break;
+    case IDC_EXIT:  StringCchPrintfW(b, n, T(T_EXIT), T(S_APPNAME)); break;
+    }
+}
+
+static void CreateTooltips(HWND dlg) {
+    g_hTip = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, NULL, WS_POPUP | TTS_ALWAYSTIP | TTS_NOPREFIX,
+                             CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, dlg, NULL, g_hInst, NULL);
+    static const int ids[] = {IDC_8K, IDC_16K, IDC_UP1K, IDC_DN1K, IDC_UP100, IDC_DN100, IDC_UP10, IDC_DN10,
+                              IDC_START, IDC_A1, IDC_A2, IDC_A3, IDC_A4, IDC_A5, IDC_DK, IDC_RESET, IDC_EXIT};
+    for (int id : ids) {
+        TOOLINFOW ti{};
+        ti.cbSize = sizeof(ti);
+        ti.uFlags = TTF_IDISHWND | TTF_SUBCLASS;
+        ti.hwnd = dlg;
+        ti.uId = (UINT_PTR)GetDlgItem(dlg, id);
+        ti.lpszText = LPSTR_TEXTCALLBACKW;
+        SendMessageW(g_hTip, TTM_ADDTOOLW, 0, (LPARAM)&ti);
+    }
+    HDC dc = GetDC(NULL);
+    SendMessageW(g_hTip, TTM_SETMAXTIPWIDTH, 0, MulDiv(380, GetDeviceCaps(dc, LOGPIXELSX), 96));
+    ReleaseDC(NULL, dc);
+    SendMessageW(g_hTip, TTM_SETDELAYTIME, TTDT_AUTOPOP, 20000);
+}
+
+// ---------------------------------------------------------------- dialogs
+static INT_PTR CALLBACK VolumeProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
+    static bool syncing = false;
+    switch (msg) {
+    case WM_INITDIALOG: {
+        ApplyFont(h);
+        wchar_t t[128];
+        StringCchPrintfW(t, 128, L"%ls [%ls]", T(V_TITLE), T(S_APPNAME));
+        SetWindowTextW(h, t);
+        SetItem(h, IDC_V_GRP, V_GRP);
+        SetWrappedText(h, IDC_V_INFO, T(V_INFO));
+        SetItem(h, IDC_V_CUR, V_CUR);
+        SetWrappedText(h, IDC_V_WARN, T(V_WARN));
+        SetItem(h, IDC_V_PLAY, V_PLAY);
+        SetItem(h, IDOK, V_DONE);
+        HWND s = GetDlgItem(h, IDC_V_SLIDER);
+        SendMessageW(s, TBM_SETRANGE, TRUE, MAKELPARAM(0, 100));
+        SendMessageW(s, TBM_SETTICFREQ, 10, 0);
+        SendMessageW(s, TBM_SETPAGESIZE, 0, 10);
+        SendMessageW(s, TBM_SETPOS, TRUE, g_volume);
+        SendDlgItemMessageW(h, IDC_V_EDIT, EM_LIMITTEXT, 3, 0);
+        syncing = true;
+        SetDlgItemInt(h, IDC_V_EDIT, g_volume, FALSE);
+        syncing = false;
+        CenterOnOwnerOrScreen(h);
+        return TRUE;
+    }
+    case WM_HSCROLL:
+        if ((HWND)lp == GetDlgItem(h, IDC_V_SLIDER)) {
+            syncing = true;
+            SetDlgItemInt(h, IDC_V_EDIT, (UINT)SendMessageW((HWND)lp, TBM_GETPOS, 0, 0), FALSE);
+            syncing = false;
+        }
+        return TRUE;
+    case WM_CTLCOLORSTATIC:
+        if (GetDlgCtrlID((HWND)lp) == IDC_V_WARN) {
+            HDC dc = (HDC)wp;
+            SetTextColor(dc, RGB(200, 0, 0));
+            SetBkMode(dc, TRANSPARENT);
+            return (INT_PTR)GetSysColorBrush(COLOR_BTNFACE);
+        }
+        return FALSE;
+    case WM_COMMAND:
+        switch (LOWORD(wp)) {
+        case IDC_V_EDIT:
+            if (HIWORD(wp) == EN_CHANGE && !syncing) {
+                BOOL ok;
+                UINT v = GetDlgItemInt(h, IDC_V_EDIT, &ok, FALSE);
+                if (ok) SendDlgItemMessageW(h, IDC_V_SLIDER, TBM_SETPOS, TRUE, std::min<UINT>(v, 100));
+            }
+            return TRUE;
+        case IDC_V_PLAY: {
+            int v = (int)SendDlgItemMessageW(h, IDC_V_SLIDER, TBM_GETPOS, 0, 0);
+            std::vector<short> pcm;
+            AppendTone(pcm, 1000, SR, Amp(v), SR / 50);
+            PlayPcm(pcm, false);
+            return TRUE;
+        }
+        case IDOK:
+        case IDCANCEL:
+            g_volume = (int)SendDlgItemMessageW(h, IDC_V_SLIDER, TBM_GETPOS, 0, 0);
+            StopSound();
+            EndDialog(h, IDOK);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+static INT_PTR CALLBACK AnswerProc(HWND h, UINT msg, WPARAM wp, LPARAM) {
+    switch (msg) {
+    case WM_INITDIALOG: {
+        ApplyFont(h);
+        SetWindowTextW(h, T(A_TITLE));
+        wchar_t b[256];
+        StringCchPrintfW(b, 256, T(A_MSG), g_answerCount);
+        SetDlgItemTextW(h, IDC_A_MSG, b);
+        SetItem(h, IDC_A_GRP, A_GRP);
+        SetItem(h, IDC_A_LEGEND, A_LEGEND);
+        SetItem(h, IDC_A_REPLAY, A_REPLAY);
+        SetItem(h, IDOK, S_OKBTN);
+        b[0] = 0;
+        for (int i = 0; i < SLOTS; i++) StringCchCatW(b, 256, g_pattern[i] ? L"○　" : L"＿　");
+        SetDlgItemTextW(h, IDC_A_PATTERN, b);
+        CenterOnOwnerOrScreen(h);
+        return TRUE;
+    }
+    case WM_COMMAND:
+        switch (LOWORD(wp)) {
+        case IDC_A_REPLAY: PlayPcm(g_patternPcm, false); return TRUE;
+        case IDOK:
+        case IDCANCEL: EndDialog(h, IDOK); return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+static bool ReadWaveFreq(HWND h, double* out) {
+    wchar_t b[64];
+    GetDlgItemTextW(h, IDC_W_FREQ, b, 64);
+    wchar_t* end = nullptr;
+    double f = wcstod(b, &end);
+    while (end && *end == L' ') end++;
+    if (end == b || (end && *end) || !(f >= 1.0 && f <= 23999.0)) {
+        Msg(h, T(W_ERRFREQ), MB_ICONWARNING);
+        return false;
+    }
+    *out = f;
+    return true;
+}
+static void MakeWavePcm(std::vector<short>& pcm, double f, bool fade) {
+    pcm.clear();
+    AppendTone(pcm, f, SR * 2, Amp(g_volume), fade ? SR / 10 : 0);
+}
+
+static INT_PTR CALLBACK WaveProc(HWND h, UINT msg, WPARAM wp, LPARAM) {
+    switch (msg) {
+    case WM_INITDIALOG:
+        ApplyFont(h);
+        SetWindowTextW(h, T(W_TITLE));
+        SetItem(h, IDC_W_FREQL, W_FREQ);
+        SetItem(h, IDC_W_FADE, W_FADE);
+        SetItem(h, IDC_W_PREVIEW, W_PREVIEW);
+        SetItem(h, IDC_W_CREATE, W_CREATE);
+        SetItem(h, IDC_W_CLOSE, W_CLOSE);
+        {
+            wchar_t b[32];
+            StringCchPrintfW(b, 32, L"%d.0", g_freq);
+            SetDlgItemTextW(h, IDC_W_FREQ, b);
+        }
+        CheckDlgButton(h, IDC_W_FADE, BST_CHECKED);
+        CenterOnOwnerOrScreen(h);
+        return TRUE;
+    case WM_COMMAND:
+        switch (LOWORD(wp)) {
+        case IDC_W_PREVIEW: {
+            double f;
+            if (!ReadWaveFreq(h, &f)) return TRUE;
+            std::vector<short> pcm;
+            MakeWavePcm(pcm, f, IsDlgButtonChecked(h, IDC_W_FADE) == BST_CHECKED);
+            PlayPcm(pcm, false);
+            return TRUE;
+        }
+        case IDC_W_CREATE: {
+            double f;
+            if (!ReadWaveFreq(h, &f)) return TRUE;
+            wchar_t filter[256];
+            StringCchCopyW(filter, 256, T(W_FILTER));
+            for (wchar_t* p = filter; *p; p++) if (*p == L'|') *p = 0;
+            wchar_t path[MAX_PATH];
+            if (f == floor(f)) StringCchPrintfW(path, MAX_PATH, L"%.0fHz.wav", f);
+            else StringCchPrintfW(path, MAX_PATH, L"%.1fHz.wav", f);
+            OPENFILENAMEW ofn{};
+            ofn.lStructSize = sizeof(ofn);
+            ofn.hwndOwner = h;
+            ofn.lpstrFilter = filter;
+            ofn.lpstrFile = path;
+            ofn.nMaxFile = MAX_PATH;
+            ofn.lpstrDefExt = L"wav";
+            ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+            if (!GetSaveFileNameW(&ofn)) return TRUE;
+            std::vector<short> pcm;
+            std::vector<BYTE> wav;
+            MakeWavePcm(pcm, f, IsDlgButtonChecked(h, IDC_W_FADE) == BST_CHECKED);
+            BuildWav(wav, pcm);
+            HANDLE fh = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+            DWORD written = 0;
+            bool ok = fh != INVALID_HANDLE_VALUE && WriteFile(fh, wav.data(), (DWORD)wav.size(), &written, NULL) &&
+                      written == wav.size();
+            if (fh != INVALID_HANDLE_VALUE) CloseHandle(fh);
+            if (!ok) {
+                Msg(h, T(W_ERROPEN), MB_ICONERROR);
+            } else {
+                wchar_t m[MAX_PATH + 64];
+                StringCchPrintfW(m, MAX_PATH + 64, T(W_SAVED), path);
+                Msg(h, m, MB_ICONINFORMATION);
+            }
+            return TRUE;
+        }
+        case IDC_W_CLOSE:
+        case IDCANCEL: StopSound(); EndDialog(h, IDOK); return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
+// ---------------------------------------------------------------- test logic
+static void SetFreq(int f) {
+    if (g_waiting) return;
+    g_freq = std::max(FMIN, std::min(FMAX, f));
+    g_step = 1000;
+    if (g_cont) {
+        PlayContinuous();
+        SetStatus(ST_CONT, g_freq);
+    }
+    UpdateMain();
+}
+
+static void StartCheck() {
+    if (g_waiting) return;
+    KillTimer(g_hMain, TIMER_NOISE);
+    if (g_cont) { g_cont = false; UpdateMenuChecks(); }
+
+    int k = std::uniform_int_distribution<int>(1, 5)(g_rng);
+    std::vector<int> pos;
+    for (int i = 1; i <= SLOTS - 2; i++) pos.push_back(i);  // first & last slot always silent
+    for (;;) {
+        std::shuffle(pos.begin(), pos.end(), g_rng);
+        memset(g_pattern, 0, sizeof(g_pattern));
+        for (int i = 0; i < k; i++) g_pattern[pos[i]] = true;
+        bool ok = true;
+        for (int i = 1; i < SLOTS; i++) if (g_pattern[i] && g_pattern[i - 1]) ok = false;
+        if (ok) break;
+    }
+    const int slot = SR * SLOT_MS / 1000, ramp = SR / 100;  // 10 ms ramps
+    g_patternPcm.clear();
+    for (int i = 0; i < SLOTS; i++) {
+        if (g_pattern[i]) AppendTone(g_patternPcm, g_freq, slot, Amp(g_volume), ramp);
+        else AppendSilence(g_patternPcm, slot);
+    }
+    g_answerCount = k;
+    g_waiting = true;
+    PlayPcm(g_patternPcm, false);
+    SetTimer(g_hMain, TIMER_PLAY, SLOTS * SLOT_MS + 100, NULL);
+    SetStatus(ST_PLAYING, g_freq);
+    UpdateMain();
+}
+
+static void Answer(int n) {
+    if (!g_waiting) return;
+    StopSound();
+    KillTimer(g_hMain, TIMER_PLAY);
+    g_waiting = false;
+    g_total++;
+    int f = g_freq;
+    if (n == g_answerCount) {
+        g_correct++;
+        if (f > g_maxHeard) g_maxHeard = f;
+        SetStatus(ST_CORRECT, f);
+        PlayEffect(IDW_CORRECT);
+        if (g_auto) g_freq = std::min(FMAX, f + g_step);
+        UpdateMain();
+    } else {
+        SetStatus(ST_WRONG, f, g_answerCount);
+        UpdateMain();
+        PlayEffect(IDW_WRONG);
+        ModalDialog(IDD_ANSWER, AnswerProc);
+        if (g_auto) {
+            g_freq = std::max(FMIN, f - g_step);
+            if (g_step > 10) g_step /= 10;
+        }
+        UpdateMain();
+    }
+}
+
+static void ResetAll() {
+    StopSound();
+    KillTimer(g_hMain, TIMER_PLAY);
+    KillTimer(g_hMain, TIMER_NOISE);
+    g_waiting = false;
+    g_cont = false;
+    g_freq = START_FREQ;
+    g_step = 1000;
+    g_total = g_correct = 0;
+    g_maxHeard = -1;
+    UpdateMenuChecks();
+    SetStatus(ST_READY);
+    UpdateMain();
+}
+
+static bool HandleKey(WPARAM vk) {
+    if (GetKeyState(VK_CONTROL) < 0) return false;
+    switch (vk) {
+    case VK_PRIOR: SetFreq(g_freq + 1000); return true;
+    case VK_NEXT:  SetFreq(g_freq - 1000); return true;
+    case VK_UP:    SetFreq(g_freq + 100); return true;
+    case VK_DOWN:  SetFreq(g_freq - 100); return true;
+    case VK_RIGHT: SetFreq(g_freq + 10); return true;
+    case VK_LEFT:  SetFreq(g_freq - 10); return true;
+    case VK_ADD: case VK_OEM_PLUS: case VK_RETURN: case VK_SPACE: StartCheck(); return true;
+    case '0': case VK_NUMPAD0: case VK_SUBTRACT: case VK_OEM_MINUS: Answer(0); return true;
+    case VK_HOME:  ResetAll(); return true;
+    case VK_ESCAPE: PostMessageW(g_hMain, WM_CLOSE, 0, 0); return true;
+    }
+    if (vk >= '1' && vk <= '5') { Answer((int)(vk - '0')); return true; }
+    if (vk >= VK_NUMPAD1 && vk <= VK_NUMPAD5) { Answer((int)(vk - VK_NUMPAD0)); return true; }
+    if (vk >= 'A' && vk <= 'Z') return true;  // no accidental mnemonics without Alt
+    return false;
+}
+
+static INT_PTR CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
+    switch (msg) {
+    case WM_INITDIALOG: {
+        g_hMain = h;
+        SendMessageW(h, WM_SETICON, ICON_BIG, (LPARAM)g_iconBig);
+        SendMessageW(h, WM_SETICON, ICON_SMALL, (LPARAM)g_iconSmall);
+        RECT rc;
+        GetClientRect(h, &rc);
+        CreateTooltips(h);
+        if (g_stId < 0) SetStatus(ST_READY);
+        g_inInit = true;
+        ApplyLanguage();  // also builds the menu
+        g_inInit = false;
+        AdjustWindowRectEx(&rc, (DWORD)GetWindowLongW(h, GWL_STYLE), TRUE, (DWORD)GetWindowLongW(h, GWL_EXSTYLE));
+        SetWindowPos(h, NULL, 0, 0, rc.right - rc.left, rc.bottom - rc.top, SWP_NOMOVE | SWP_NOZORDER);
+        if (lp == 0) {  // first creation (lp == 1 when re-created for a layout-direction change)
+            CenterOnOwnerOrScreen(h);
+            PostMessageW(h, WM_APP_STARTUP, 0, 0);
+        }
+        return TRUE;
+    }
+    case WM_APP_STARTUP:
+        ModalDialog(IDD_VOLUME, VolumeProc);
+        return TRUE;
+    case WM_NOTIFY: {
+        NMHDR* nh = (NMHDR*)lp;
+        if (nh->code == TTN_GETDISPINFOW) {
+            static wchar_t tip[512];
+            NMTTDISPINFOW* di = (NMTTDISPINFOW*)lp;
+            TipText(GetDlgCtrlID((HWND)di->hdr.idFrom), tip, 512);
+            di->lpszText = tip;
+            return TRUE;
+        }
+        break;
+    }
+    case WM_TIMER:
+        KillTimer(h, wp);
+        if (wp == TIMER_PLAY && g_waiting) SetStatus(ST_ASK);
+        if (wp == TIMER_NOISE) SetStatus(ST_READY);
+        return TRUE;
+    case WM_COMMAND: {
+        int id = LOWORD(wp);
+        switch (id) {
+        case IDC_8K:    SetFreq(8000); break;
+        case IDC_16K:   SetFreq(16000); break;
+        case IDC_UP1K:  SetFreq(g_freq + 1000); break;
+        case IDC_DN1K:  SetFreq(g_freq - 1000); break;
+        case IDC_UP100: SetFreq(g_freq + 100); break;
+        case IDC_DN100: SetFreq(g_freq - 100); break;
+        case IDC_UP10:  SetFreq(g_freq + 10); break;
+        case IDC_DN10:  SetFreq(g_freq - 10); break;
+        case IDC_START: StartCheck(); break;
+        case IDC_A1: case IDC_A2: case IDC_A3: case IDC_A4: case IDC_A5: Answer(id - IDC_A1 + 1); break;
+        case IDC_DK:    Answer(0); break;
+        case IDC_RESET: ResetAll(); break;
+        case IDC_EXIT: case IDM_EXIT: case IDCANCEL: DestroyWindow(h); break;
+        case IDM_MKWAV:
+            if (!g_waiting) {
+                if (g_cont) { g_cont = false; StopSound(); UpdateMenuChecks(); SetStatus(ST_READY); }
+                ModalDialog(IDD_WAVE, WaveProc);
+            }
+            break;
+        case IDM_VOLUME:
+            ModalDialog(IDD_VOLUME, VolumeProc);
+            if (g_cont) PlayContinuous();
+            break;
+        case IDM_AUTO:
+            g_auto = !g_auto;
+            g_step = 1000;
+            UpdateMenuChecks();
+            break;
+        case IDM_CONT:
+            if (g_waiting) break;
+            g_cont = !g_cont;
+            KillTimer(h, TIMER_NOISE);
+            if (g_cont) { PlayContinuous(); SetStatus(ST_CONT, g_freq); }
+            else { StopSound(); SetStatus(ST_READY); }
+            UpdateMenuChecks();
+            break;
+        case IDM_NOISE: {
+            if (g_waiting) break;
+            g_cont = false;
+            UpdateMenuChecks();
+            std::vector<short> pcm;
+            AppendSilence(pcm, SR * 3);
+            PlayPcm(pcm, false);
+            SetStatus(ST_NOISE);
+            SetTimer(h, TIMER_NOISE, 3100, NULL);
+            break;
+        }
+        case IDM_LANG_AUTO:
+            g_langSetting = -1;
+            SaveSettings();
+            ApplyLanguage();
+            break;
+        default:
+            if (id >= IDM_LANG_FIRST && id < IDM_LANG_FIRST + LANG_COUNT) {
+                g_langSetting = id - IDM_LANG_FIRST;
+                SaveSettings();
+                ApplyLanguage();
+            }
+            break;
+        case IDM_USAGE:
+            Msg(h, T(H_USAGE), MB_ICONINFORMATION);
+            break;
+        case IDM_ABOUT: {
+            wchar_t b[1024];
+            StringCchPrintfW(b, 1024, T(H_ABOUT), T(S_APPNAME), APP_VERSION);
+            StringCchCatW(b, 1024, L"\r\n\r\n");
+            StringCchCatW(b, 1024, T(S_TRANSLATION));
+            Msg(h, b, MB_ICONINFORMATION);
+            break;
+        }
+        }
+        return TRUE;
+    }
+    case WM_CLOSE:
+        DestroyWindow(h);
+        return TRUE;
+    case WM_DESTROY:
+        if (h != g_hMain) return TRUE;  // old window replaced by RecreateMain
+        StopSound();
+        SaveSettings();
+        g_hMain = NULL;
+        PostQuitMessage(0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Arabic needs a mirrored (right-to-left) layout, which Windows applies only when a
+// window is created: build a new main window with the right direction and drop the old one.
+static void RecreateMain() {
+    HWND old = g_hMain;
+    RECT r;
+    GetWindowRect(old, &r);
+    SetProcessDefaultLayout(IsRtl() ? LAYOUT_RTL : 0);  // message boxes, file dialog
+    g_hTip = NULL;  // the old tooltip window is destroyed together with its owner
+    std::vector<BYTE> tpl;
+    HWND nw = CreateDialogIndirectParamW(g_hInst, DialogTemplate(IDD_MAIN, tpl), NULL, MainProc, 1);
+    if (!nw) { g_hMain = old; return; }
+    SetWindowPos(nw, NULL, r.left, r.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+    ShowWindow(nw, SW_SHOW);
+    SetForegroundWindow(nw);
+    DestroyWindow(old);
+    if (g_waiting) SetTimer(nw, TIMER_PLAY, 300, NULL);
+}
+
+int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nShow) {
+    g_hInst = hInst;
+    INITCOMMONCONTROLSEX icc{sizeof(icc), ICC_WIN95_CLASSES | ICC_BAR_CLASSES | ICC_STANDARD_CLASSES};
+    InitCommonControlsEx(&icc);
+    LARGE_INTEGER qpc;
+    QueryPerformanceCounter(&qpc);
+    g_rng.seed((unsigned)(qpc.QuadPart ^ GetCurrentProcessId()));
+    g_iconBig = (HICON)LoadImageW(hInst, MAKEINTRESOURCEW(IDI_APP), IMAGE_ICON, GetSystemMetrics(SM_CXICON),
+                                  GetSystemMetrics(SM_CYICON), 0);
+    g_iconSmall = (HICON)LoadImageW(hInst, MAKEINTRESOURCEW(IDI_APP), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
+                                    GetSystemMetrics(SM_CYSMICON), 0);
+    LoadSettings();
+    g_lang = ResolveLang(g_langSetting);
+    SetProcessDefaultLayout(IsRtl() ? LAYOUT_RTL : 0);
+
+    std::vector<BYTE> tpl;
+    if (!CreateDialogIndirectParamW(hInst, DialogTemplate(IDD_MAIN, tpl), NULL, MainProc, 0)) return 1;
+    ShowWindow(g_hMain, nShow);
+
+    MSG m;
+    while (GetMessageW(&m, NULL, 0, 0) > 0) {
+        if (m.message == WM_KEYDOWN && g_hMain && (m.hwnd == g_hMain || IsChild(g_hMain, m.hwnd)) &&
+            HandleKey(m.wParam))
+            continue;
+        if (!g_hMain || !IsDialogMessageW(g_hMain, &m)) {
+            TranslateMessage(&m);
+            DispatchMessageW(&m);
+        }
+    }
+    if (g_fUI) DeleteObject(g_fUI);
+    if (g_fBig) DeleteObject(g_fBig);
+    if (g_fMid) DeleteObject(g_fMid);
+    return 0;
+}

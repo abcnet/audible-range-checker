@@ -1,0 +1,8 @@
+# build intermediates
+*.o
+*.res
+
+# Windows build output: attach to a GitHub Release instead of committing
+*.exe
+
+__pycache__/

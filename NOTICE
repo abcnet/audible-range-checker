@@ -1,0 +1,41 @@
+Audible Frequency Range Checker - third-party notice
+====================================================
+
+This project is an unofficial reimplementation of
+
+    可聴周波数域チェッカ (Audible Frequency Range Checker) ver 1.010
+    Copyright (C) 2006 MASUDA Yoshihiro
+    http://masudayoshihiro.jp/
+
+It is not affiliated with or endorsed by the original author. No program code
+from the original software is included.
+
+Japanese UI text
+----------------
+
+i18n/ja.json is based on the user-interface text of the original program.
+Copyright (C) 2006 MASUDA Yoshihiro. It is NOT licensed under this project's MIT
+License.
+
+Other languages
+---------------
+
+All other language files in i18n/ were translated by Claude (Anthropic's AI) and
+are covered by the MIT License together with the source code.
+
+Sound effects
+-------------
+
+The following files were extracted unchanged from the original program, which
+synthesizes them in memory at start-up. They are also embedded as resources in
+AudibleRangeChecker.exe and as base64 data in AudibleRangeChecker.html:
+
+    src/sounds/correct.wav   - "correct answer" chime (0.5 s, 48 kHz, 16-bit mono)
+    src/sounds/wrong.wav     - "wrong answer" buzzer  (0.67 s, 48 kHz, 16-bit mono)
+
+Copyright (C) 2006 MASUDA Yoshihiro. All rights reserved by the original author.
+
+These files are NOT licensed under this project's MIT License. They are included
+only so that the reimplementation sounds like the original. If you redistribute
+this project, keep this notice. If the copyright holder objects to their use,
+they will be removed or replaced.
