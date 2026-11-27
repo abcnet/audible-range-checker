@@ -53,6 +53,7 @@
   "V_INFO": "Bago ang pagsusuri ng pandinig, i-adjust ang volume ayon sa iyong speaker o headphones.",
   "V_CUR": "Volume ngayon",
   "V_WARN": "Mag-ingat na huwag masyadong lakasan ang volume.",
+  "V_HEADPHONES": "Binabaluktot ng built-in na speaker ng phone, tablet at laptop ang matataas na frequency. Gumamit ng headphones para sa maaasahang resulta.",
   "V_PLAY": "I-&play ang sample na tunog",
   "V_DONE": "&Tapos na",
   "W_TITLE": "I-save ang tono bilang WAVE file",

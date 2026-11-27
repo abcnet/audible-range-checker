@@ -53,6 +53,7 @@
   "V_INFO": "Stellen Sie vor dem Hörtest die Lautstärke passend zu Ihren Lautsprechern oder Kopfhörern ein.",
   "V_CUR": "Lautstärke",
   "V_WARN": "Stellen Sie die Lautstärke nicht zu hoch ein.",
+  "V_HEADPHONES": "Eingebaute Lautsprecher von Handys, Tablets und Laptops verzerren hohe Frequenzen. Für zuverlässige Ergebnisse Kopfhörer verwenden.",
   "V_PLAY": "&Testton abspielen",
   "V_DONE": "&Fertig",
   "W_TITLE": "Ton als WAVE-Datei speichern",

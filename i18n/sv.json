@@ -53,6 +53,7 @@
   "V_INFO": "Justera volymen efter dina högtalare eller hörlurar innan du gör hörseltestet.",
   "V_CUR": "Aktuell volym",
   "V_WARN": "Var försiktig så att du inte ställer in volymen för högt.",
+  "V_HEADPHONES": "Inbyggda högtalare i telefoner, surfplattor och bärbara datorer förvränger höga frekvenser. Använd hörlurar för tillförlitliga resultat.",
   "V_PLAY": "&Spela exempelljud",
   "V_DONE": "&Klar",
   "W_TITLE": "Spara en ton som WAVE-fil",

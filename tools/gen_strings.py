@@ -17,7 +17,7 @@ LANGS = [
     # Africa
     "sw", "ha", "am",
     # Asia
-    "mn", "bo", "ug", "kk", "kk-Arab", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
+    "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
     "hi", "mr", "ne", "pa", "gu", "bn", "as", "ta", "te", "kn", "ml", "si",
     # right-to-left
     "ar", "he", "fa", "fa-AF", "ps", "ckb", "ur",

@@ -53,6 +53,7 @@
   "V_INFO": "Før hørselstesten bør du justere volumet etter høyttalerne eller hodetelefonene dine.",
   "V_CUR": "Gjeldende volum",
   "V_WARN": "Pass på at volumet ikke er for høyt.",
+  "V_HEADPHONES": "Innebygde høyttalere i telefoner, nettbrett og bærbare PC-er forvrenger høye frekvenser. Bruk hodetelefoner for pålitelige resultater.",
   "V_PLAY": "&Spill av eksempellyd",
   "V_DONE": "&Ferdig",
   "W_TITLE": "Lagre en tone som WAVE-fil",

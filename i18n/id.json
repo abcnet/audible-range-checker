@@ -53,6 +53,7 @@
   "V_INFO": "Sebelum tes pendengaran, atur volume agar sesuai dengan speaker atau headphone Anda.",
   "V_CUR": "Volume saat ini",
   "V_WARN": "Berhati-hatilah agar volume tidak terlalu keras.",
+  "V_HEADPHONES": "Speaker bawaan ponsel, tablet, dan laptop mendistorsi frekuensi tinggi. Gunakan headphone untuk hasil yang andal.",
   "V_PLAY": "&Putar suara contoh",
   "V_DONE": "&Selesai",
   "W_TITLE": "Simpan nada sebagai berkas WAVE",

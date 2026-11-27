@@ -53,6 +53,7 @@
   "V_INFO": "Enne kuulmiskontrolli reguleerige helitugevus oma kõlarite või kõrvaklappide järgi sobivaks.",
   "V_CUR": "Helitugevus",
   "V_WARN": "Ärge seadke helitugevust liiga suureks.",
+  "V_HEADPHONES": "Telefonide, tahvelarvutite ja sülearvutite sisseehitatud kõlarid moonutavad kõrgeid sagedusi. Usaldusväärsete tulemuste saamiseks kasutage kõrvaklappe.",
   "V_PLAY": "&Mängi näidisheli",
   "V_DONE": "&Valmis",
   "W_TITLE": "Salvesta toon WAVE-failina",

@@ -53,6 +53,7 @@
   "V_INFO": "Eşitmə yoxlamasından əvvəl səs həcmini dinamiklərinizə və ya qulaqlığınıza uyğun tənzimləyin.",
   "V_CUR": "Cari səs həcmi",
   "V_WARN": "Səs həcmini çox yüksək qoymamağa diqqət edin.",
+  "V_HEADPHONES": "Telefon, planşet və noutbukların daxili dinamikləri yüksək tezlikləri təhrif edir. Etibarlı nəticə üçün qulaqlıq istifadə edin.",
   "V_PLAY": "&Nümunə səsi çal",
   "V_DONE": "&Hazır",
   "W_TITLE": "Tonu WAVE faylı kimi saxla",

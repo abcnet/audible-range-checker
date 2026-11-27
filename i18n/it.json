@@ -53,6 +53,7 @@
   "V_INFO": "Prima della verifica dell'udito, regola il volume in base ai tuoi altoparlanti o alle cuffie.",
   "V_CUR": "Volume attuale",
   "V_WARN": "Attenzione a non impostare un volume troppo alto.",
+  "V_HEADPHONES": "Gli altoparlanti integrati di telefoni, tablet e portatili distorcono le alte frequenze. Usa le cuffie per risultati affidabili.",
   "V_PLAY": "&Riproduci suono di prova",
   "V_DONE": "&Fatto",
   "W_TITLE": "Salva un tono come file WAVE",

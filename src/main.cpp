@@ -104,7 +104,7 @@ static int MatchLocale(const wchar_t* n) {
     if (_wcsnicmp(n, L"ky", 2) == 0 && (wcsstr(n, L"Arab") || wcsstr(n, L"CN"))) return LangIndex(L"ky-Arab");
     wchar_t prim[16] = L"";
     for (int i = 0; i < 15 && n[i] && n[i] != L'-' && n[i] != L'_'; i++) prim[i] = n[i];
-    static const wchar_t* const alias[][2] = {{L"no", L"nb"}, {L"nn", L"nb"}, {L"iw", L"he"}, {L"in", L"id"}, {L"tl", L"fil"}, {L"ii", L"zh-Hans"}};  // Yi readers use Chinese
+    static const wchar_t* const alias[][2] = {{L"no", L"nb"}, {L"nn", L"nb"}, {L"iw", L"he"}, {L"in", L"id"}, {L"tl", L"fil"}};
     for (auto& a : alias)
         if (!_wcsicmp(prim, a[0])) StringCchCopyW(prim, 16, a[1]);
     int i = LangIndex(prim);
@@ -478,6 +478,7 @@ static INT_PTR CALLBACK VolumeProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         SetWrappedText(h, IDC_V_INFO, T(V_INFO));
         SetItem(h, IDC_V_CUR, V_CUR);
         SetWrappedText(h, IDC_V_WARN, T(V_WARN));
+        SetWrappedText(h, IDC_V_PHONES, T(V_HEADPHONES));
         SetItem(h, IDC_V_PLAY, V_PLAY);
         SetItem(h, IDOK, V_DONE);
         HWND s = GetDlgItem(h, IDC_V_SLIDER);
@@ -682,7 +683,7 @@ static void StartCheck() {
         for (int i = 1; i < SLOTS; i++) if (g_pattern[i] && g_pattern[i - 1]) ok = false;
         if (ok) break;
     }
-    const int slot = SR * SLOT_MS / 1000, ramp = SR / 100;  // 10 ms ramps
+    const int slot = SR * SLOT_MS / 1000, ramp = SR / 25;  // 40 ms fades: shorter ones "thump" audibly on small/phone speakers
     g_patternPcm.clear();
     for (int i = 0; i < SLOTS; i++) {
         if (g_pattern[i]) AppendTone(g_patternPcm, g_freq, slot, Amp(g_volume), ramp);

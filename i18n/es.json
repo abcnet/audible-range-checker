@@ -53,6 +53,7 @@
   "V_INFO": "Antes de la prueba de audición, ajuste el volumen según sus altavoces o auriculares.",
   "V_CUR": "Volumen actual",
   "V_WARN": "Tenga cuidado de no subir demasiado el volumen.",
+  "V_HEADPHONES": "Los altavoces integrados de móviles, tabletas y portátiles distorsionan las frecuencias altas. Use auriculares para obtener resultados fiables.",
   "V_PLAY": "&Reproducir muestra",
   "V_DONE": "&Listo",
   "W_TITLE": "Guardar un tono como archivo WAVE",

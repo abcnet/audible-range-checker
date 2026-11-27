@@ -53,6 +53,7 @@
   "V_INFO": "Before the hearing check, adjust the volume to suit your speakers or headphones.",
   "V_CUR": "Current volume",
   "V_WARN": "Be careful not to set the volume too high.",
+  "V_HEADPHONES": "Built-in speakers of phones, tablets and laptops distort high frequencies. Use headphones for reliable results.",
   "V_PLAY": "&Play sample sound",
   "V_DONE": "&Done",
   "W_TITLE": "Save a tone as a WAVE file",

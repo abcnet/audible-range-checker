@@ -53,6 +53,7 @@
   "V_INFO": "Prieš klausos patikrą sureguliuokite garsumą pagal savo garsiakalbius ar ausines.",
   "V_CUR": "Esamas garsumas",
   "V_WARN": "Nenustatykite per didelio garsumo.",
+  "V_HEADPHONES": "Telefonų, planšečių ir nešiojamųjų kompiuterių įmontuoti garsiakalbiai iškraipo aukštus dažnius. Patikimiems rezultatams naudokite ausines.",
   "V_PLAY": "&Groti pavyzdį",
   "V_DONE": "&Baigta",
   "W_TITLE": "Įrašyti toną kaip WAVE failą",

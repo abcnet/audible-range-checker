@@ -49,6 +49,7 @@
 #define IDC_V_SLIDER    1105
 #define IDC_V_WARN      1106
 #define IDC_V_PLAY      1107
+#define IDC_V_PHONES    1108
 
 /* answer dialog */
 #define IDC_A_MSG       1201

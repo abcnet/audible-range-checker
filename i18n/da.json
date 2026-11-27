@@ -53,6 +53,7 @@
   "V_INFO": "Juster lydstyrken efter dine højttalere eller hovedtelefoner, før du tager høretesten.",
   "V_CUR": "Aktuel lydstyrke",
   "V_WARN": "Pas på ikke at skrue for højt op for lydstyrken.",
+  "V_HEADPHONES": "Indbyggede højttalere i telefoner, tablets og bærbare computere forvrænger høje frekvenser. Brug hovedtelefoner for pålidelige resultater.",
   "V_PLAY": "&Afspil prøvelyd",
   "V_DONE": "&Færdig",
   "W_TITLE": "Gem en tone som WAVE-fil",

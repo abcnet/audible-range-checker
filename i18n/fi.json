@@ -53,6 +53,7 @@
   "V_INFO": "Säädä ennen kuulotestiä äänenvoimakkuus kaiuttimillesi tai kuulokkeillesi sopivaksi.",
   "V_CUR": "Äänenvoimakkuus",
   "V_WARN": "Varo asettamasta äänenvoimakkuutta liian suureksi.",
+  "V_HEADPHONES": "Puhelinten, tablettien ja kannettavien sisäiset kaiuttimet vääristävät korkeita taajuuksia. Käytä kuulokkeita luotettavien tulosten saamiseksi.",
   "V_PLAY": "&Soita esimerkkiääni",
   "V_DONE": "&Valmis",
   "W_TITLE": "Tallenna ääni WAVE-tiedostoksi",

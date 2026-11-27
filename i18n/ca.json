@@ -53,6 +53,7 @@
   "V_INFO": "Abans de la prova d'audició, ajusteu el volum segons els altaveus o auriculars que feu servir.",
   "V_CUR": "Volum actual",
   "V_WARN": "Aneu amb compte de no posar el volum massa alt.",
+  "V_HEADPHONES": "Els altaveus integrats de mòbils, tauletes i portàtils distorsionen les freqüències altes. Feu servir auriculars per obtenir resultats fiables.",
   "V_PLAY": "&Reprodueix un so de mostra",
   "V_DONE": "&Fet",
   "W_TITLE": "Desa un to com a fitxer WAVE",

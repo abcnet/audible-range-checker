@@ -53,6 +53,7 @@
   "V_INFO": "İşitme testinden önce ses düzeyini hoparlörlerinize veya kulaklığınıza göre ayarlayın.",
   "V_CUR": "Geçerli ses düzeyi",
   "V_WARN": "Ses düzeyini çok yüksek ayarlamamaya dikkat edin.",
+  "V_HEADPHONES": "Telefon, tablet ve dizüstü bilgisayarların dahili hoparlörleri yüksek frekansları bozar. Güvenilir sonuçlar için kulaklık kullanın.",
   "V_PLAY": "Ö&rnek sesi çal",
   "V_DONE": "&Bitti",
   "W_TITLE": "Bir tonu WAVE dosyası olarak kaydet",

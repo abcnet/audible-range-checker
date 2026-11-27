@@ -53,6 +53,7 @@
   "V_INFO": "Pirms dzirdes pārbaudes noregulējiet skaļumu atbilstoši saviem skaļruņiem vai austiņām.",
   "V_CUR": "Skaļums",
   "V_WARN": "Uzmanieties, lai neiestatītu pārāk lielu skaļumu.",
+  "V_HEADPHONES": "Tālruņu, planšetdatoru un klēpjdatoru iebūvētie skaļruņi izkropļo augstās frekvences. Uzticamiem rezultātiem izmantojiet austiņas.",
   "V_PLAY": "&Atskaņot paraugu",
   "V_DONE": "&Gatavs",
   "W_TITLE": "Saglabāt toni kā WAVE failu",

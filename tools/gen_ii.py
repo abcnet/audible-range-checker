@@ -1,11 +1,12 @@
 """EXPERIMENTAL Nuosu (Standard Yi) strings, written as Yi pinyin and converted to Yi syllables.
 
-Machine-made by Claude without a dictionary: technical terms are phonetic Chinese loans and grammar
+EXPERIMENTAL: machine-made by Claude without a dictionary: technical terms are phonetic Chinese loans and grammar
 is unchecked. Native speakers: fix the pinyin below, then run
-    python tools/gen_ii.py i18n/experimental/ii.json
+    python tools/gen_ii.py i18n/ii.json
 
-Yi is currently disabled. To re-enable it after review: move the file to i18n/ii.json and add "ii"
-to LANGS in tools/gen_strings.py (the exe and web version already have the Yi font settings).
+Uncertain terms (mostly phonetic Chinese loans) are followed by their Chinese meaning in
+parentheses, e.g. ꀺꇐ（频率）, the first time they occur in each string (see GLOSS). Remove an
+entry from GLOSS once a native speaker has confirmed or replaced that term.
 """
 import json, re, sys, unicodedata
 
@@ -13,11 +14,50 @@ OUT = sys.argv[1]
 TOK = re.compile(r"<([^>]*)>")
 
 
-def yi(m):
-    return "".join(unicodedata.lookup("YI SYLLABLE " + s.upper()) for s in m.group(1).split())
+# Uncertain terms: pinyin -> Chinese meaning shown after the Yi spelling.
+GLOSS = {
+    "shy yi": "声音", "jie pa": "键盘", "bo fa": "播放", "pi lu": "频率", "jie cha": "检查",
+    "kie shy": "开始", "tuo cu": "退出", "yi lie": "音量", "yi lie tie": "音量调整", "vu jie": "文件",
+    "zy du bie": "自动改变", "zy du": "自动", "lie su": "连续", "wu shy": "无声", "shu ju": "数据",
+    "za yi": "杂音", "xi tuo": "系统", "ba zhu": "帮助", "yo fa": "用法", "sho du": "手动",
+    "xie za": "现在", "cuo xi": "重新", "cuo xi shy xie": "重新实现", "de lu": "正确率",
+    "de li": "正确答案", "sy ga": "升高", "jie di": "降低", "jie guo qi cu": "清除", "xi xi": "仔细",
+    "cuo bo": "重播", "la ba": "喇叭", "e ji": "耳机", "wa che": "完成", "jie ru": "渐入",
+    "jie cu": "渐出", "guo bi": "关闭", "shu ru": "输入", "ba cu": "保存", "fa yi": "翻译",
+    "lu la qi": "浏览器", "zuo ga": "最高", "yuo zuo zhe": "原作者", "yuo bba": "原版",
+    "xie shy": "显示", "qie bu": "全部", "da kie": "打开", "duo hxop": "多语言",
+    # whole phrases, glossed once instead of word by word
+    "cuo xi kie shy": "重新开始", "xie za yi lie": "音量", "shy yi bo fa": "播放声音", "xie za pi lu": "当前频率",
+    "jie cha kie shy": "开始检查", "pi lu zy du bie": "自动改变频率", "lie su shy yi": "连续音",
+    "wu shy shu ju": "无声数据", "go zuo ga pi lu": "最高可听频率", "go pi lu jie cha": "可听频率检查",
+    "cuo xi shy xie": "重新实现",
+}
+_GLOSS = sorted(((k.split(), v) for k, v in GLOSS.items()), key=lambda kv: -len(kv[0]))
+
+
+def syl(s):
+    return unicodedata.lookup("YI SYLLABLE " + s.upper())
 
 
 def c(s):
+    seen = set()
+
+    def yi(m):
+        words, out, i = m.group(1).split(), "", 0
+        while i < len(words):
+            for key, zh in _GLOSS:
+                if words[i:i + len(key)] == key:
+                    out += "".join(map(syl, key))
+                    if zh not in seen:
+                        seen.add(zh)
+                        out += "（" + zh + "）"
+                    i += len(key)
+                    break
+            else:
+                out += syl(words[i])
+                i += 1
+        return out
+
     s = TOK.sub(yi, s)
     return s.replace(" .", "꓿").replace(" ,", "꓾")
 
@@ -77,6 +117,7 @@ R = {
   "V_INFO": "<go jie cha> <kie shy> <cie> , <la ba> <huo> <e ji> <yi lie tie> .",
   "V_CUR": "<xie za yi lie>",
   "V_WARN": "<yi lie> <ga> <ta mu> .",
+  "V_HEADPHONES": "<e ji> <mu> .（手机、平板和笔记本电脑的内置扬声器会使高频失真，请使用耳机。）",
   "V_PLAY": "<shy yi bo fa>(&P)",
   "V_DONE": "<wa che>(&E)",
   "W_TITLE": "<shy yi> WAVE <vu jie mu>",

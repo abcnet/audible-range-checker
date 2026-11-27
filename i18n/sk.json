@@ -53,6 +53,7 @@
   "V_INFO": "Pred testom sluchu nastavte hlasitosť podľa svojich reproduktorov alebo slúchadiel.",
   "V_CUR": "Aktuálna hlasitosť",
   "V_WARN": "Dajte pozor, aby ste nenastavili hlasitosť príliš vysoko.",
+  "V_HEADPHONES": "Vstavané reproduktory telefónov, tabletov a notebookov skresľujú vysoké frekvencie. Pre spoľahlivé výsledky použite slúchadlá.",
   "V_PLAY": "&Prehrať ukážku",
   "V_DONE": "&Hotovo",
   "W_TITLE": "Uložiť tón ako súbor WAVE",

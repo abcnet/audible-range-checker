@@ -14,49 +14,50 @@ The original program stored its Japanese text in Shift-JIS, so it showed garbled
 ## Features
 
 - **Hearing check:** a short 200 ms tone sounds 1–5 times at random positions in a fixed 2.6 s window, and you answer how many times you heard it. Because the window length is fixed, its duration gives nothing away.
-- **Click-free tones:** every tone fades in and out over 10 ms. Without this, the click at the start and end of a tone can be heard even when the tone itself cannot.
+- **Click-free tones:** every tone fades in and out over 40 ms. Abrupt starts and stops produce clicks or low "thumps" (especially on small phone speakers) that can be heard even when the tone itself cannot.
 - **Auto-change frequency:** a correct answer raises the frequency. A wrong answer steps back and makes the step smaller (1000 → 100 → 10 Hz). Highest audible frequency and accuracy are tracked.
 - **Manual frequency:** buttons and keys for 8 kHz, 16 kHz, ±1 kHz, ±100 Hz and ±10 Hz.
 - **Correct / wrong sound effects:** taken unchanged from the original program (see [Copyright](#copyright-and-license)).
 - **Pattern display:** after a wrong answer it shows the pattern that was played (○ tone, ＿ silence), with a replay button.
 - **Speaker volume:** a calibration dialog with a sample tone, plus a continuous-tone mode and a "silent data" mode for checking for hiss or noise.
 - **Save a tone as a WAVE file:** 48 kHz, mono, 16-bit, 2 s, with optional fade in / out.
-- **71 languages:** switched automatically from the system or browser language, or by hand from the *Language* menu (the web version also has a 🌐 selector). The 10 right-to-left languages (ئۇيغۇرچە, قازاق ٴتىلى (توتە جازۋ), قىرعىزچا (اراب جازۇۇسۇ), العربية, עברית, فارسی, دری, پښتو, کوردیی ناوەندی, اردو) use a fully mirrored layout.
+- **72 languages:** switched automatically from the system or browser language, or by hand from the *Language* menu (the web version also has a 🌐 selector). The 10 right-to-left languages (ئۇيغۇرچە, قازاق ٴتىلى (توتە جازۋ), قىرعىزچا (اراب جازۇۇسۇ), العربية, עברית, فارسی, دری, پښتو, کوردیی ناوەندی, اردو) use a fully mirrored layout.
 
 | Code | Language | Code | Language | Code | Language |
 |---|---|---|---|---|---|
-| `en` | English | `hu` | Magyar | `my` | မြန်မာ |
-| `zh-Hans` | 简体中文 | `ro` | Română | `id` | Bahasa Indonesia |
-| `zh-Hant` | 繁體中文 | `el` | Ελληνικά | `ms` | Bahasa Melayu |
-| `ja` | 日本語 | `ru` | Русский | `fil` | Filipino |
-| `ko` | 한국어 | `uk` | Українська | `hi` | हिन्दी |
-| `de` | Deutsch | `bg` | Български | `mr` | मराठी |
-| `fr` | Français | `tr` | Türkçe | `ne` | नेपाली |
-| `es` | Español | `az` | Azərbaycanca | `pa` | ਪੰਜਾਬੀ |
-| `ca` | Català | `kmr` | Kurmancî | `gu` | ગુજરાતી |
-| `pt` | Português (Brasil) | `ka` | ქართული | `bn` | বাংলা |
-| `pt-PT` | Português (Portugal) | `hy` | Հայերեն | `as` | অসমীয়া |
-| `it` | Italiano | `sw` | Kiswahili | `ta` | தமிழ் |
-| `nl` | Nederlands | `ha` | Hausa | `te` | తెలుగు |
-| `sv` | Svenska | `am` | አማርኛ | `kn` | ಕನ್ನಡ |
-| `nb` | Norsk bokmål | `mn` | Монгол | `ml` | മലയാളം |
-| `da` | Dansk | `bo` | བོད་ཡིག | `si` | සිංහල |
-| `fi` | Suomi | `ug` | ئۇيغۇرچە (RTL) | `ar` | العربية (RTL) |
-| `et` | Eesti | `kk` | Қазақ тілі (кирилл) | `he` | עברית (RTL) |
-| `lv` | Latviešu | `kk-Arab` | قازاق ٴتىلى (توتە جازۋ) (RTL) | `fa` | فارسی (RTL) |
-| `lt` | Lietuvių | `ky-Arab` | قىرعىزچا (اراب جازۇۇسۇ) (RTL) | `fa-AF` | دری (RTL) |
-| `pl` | Polski | `uz` | Oʻzbekcha | `ps` | پښتو (RTL) |
-| `cs` | Čeština | `vi` | Tiếng Việt | `ckb` | کوردیی ناوەندی (RTL) |
-| `sk` | Slovenčina | `th` | ไทย | `ur` | اردو (RTL) |
-| `hr` | Hrvatski | `km` | ខ្មែរ |  |  |
+| `en` | English | `hu` | Magyar | `km` | ខ្មែរ |
+| `zh-Hans` | 简体中文 | `ro` | Română | `my` | မြန်မာ |
+| `zh-Hant` | 繁體中文 | `el` | Ελληνικά | `id` | Bahasa Indonesia |
+| `ja` | 日本語 | `ru` | Русский | `ms` | Bahasa Melayu |
+| `ko` | 한국어 | `uk` | Українська | `fil` | Filipino |
+| `de` | Deutsch | `bg` | Български | `hi` | हिन्दी |
+| `fr` | Français | `tr` | Türkçe | `mr` | मराठी |
+| `es` | Español | `az` | Azərbaycanca | `ne` | नेपाली |
+| `ca` | Català | `kmr` | Kurmancî | `pa` | ਪੰਜਾਬੀ |
+| `pt` | Português (Brasil) | `ka` | ქართული | `gu` | ગુજરાતી |
+| `pt-PT` | Português (Portugal) | `hy` | Հայերեն | `bn` | বাংলা |
+| `it` | Italiano | `sw` | Kiswahili | `as` | অসমীয়া |
+| `nl` | Nederlands | `ha` | Hausa | `ta` | தமிழ் |
+| `sv` | Svenska | `am` | አማርኛ | `te` | తెలుగు |
+| `nb` | Norsk bokmål | `mn` | Монгол | `kn` | ಕನ್ನಡ |
+| `da` | Dansk | `bo` | བོད་ཡིག | `ml` | മലയാളം |
+| `fi` | Suomi | `ii` | ꆈꌠꉙ ⚠️ experimental | `si` | සිංහල |
+| `et` | Eesti | `ug` | ئۇيغۇرچە (RTL) | `ar` | العربية (RTL) |
+| `lv` | Latviešu | `kk` | Қазақ тілі (кирилл) | `he` | עברית (RTL) |
+| `lt` | Lietuvių | `kk-Arab` | قازاق ٴتىلى (توتە جازۋ) (RTL) | `fa` | فارسی (RTL) |
+| `pl` | Polski | `ky-Arab` | قىرعىزچا (اراب جازۇۇسۇ) (RTL) | `fa-AF` | دری (RTL) |
+| `cs` | Čeština | `uz` | Oʻzbekcha | `ps` | پښتو (RTL) |
+| `sk` | Slovenčina | `vi` | Tiếng Việt | `ckb` | کوردیی ناوەندی (RTL) |
+| `hr` | Hrvatski | `th` | ไทย | `ur` | اردو (RTL) |
 
-**Yi (Nuosu) is not included:** a draft exists in `i18n/experimental/ii.json`, but it was machine-written without a dictionary (technical terms are phonetic Chinese loans) and is not good enough to ship. Its source is the pinyin in `tools/gen_ii.py`; a native Nuosu speaker who corrects it can re-enable it as described there.
+⚠️ **Yi (`ii`) is experimental:** it was machine-written without a dictionary, so uncertain terms (mostly phonetic Chinese loans) are followed by their Chinese meaning in parentheses, e.g. ꀺꇐ（频率）. A native Nuosu speaker can correct the pinyin in `tools/gen_ii.py` and regenerate `i18n/ii.json`.
 
 Traditional (vertical) Mongolian script is not supported yet: Win32 controls cannot lay out vertical text, so it would need a custom-drawn UI.
 
 ## Usage
 
 1. Adjust the volume first (*Sound → Volume*). **Start low.** High-frequency tones at high volume can damage your hearing and your speakers.
+   **Use headphones**: the built-in speakers of phones, tablets and laptops distort high frequencies, which can make you "hear" tones that you actually cannot (results above about 15 kHz are unreliable on them).
 2. Choose a frequency, then press **Start check** (or Enter / Space / +).
 3. Press the number of tones you heard (1–5), or **Don't know!** (0 / -).
 

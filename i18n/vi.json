@@ -53,6 +53,7 @@
   "V_INFO": "Trước khi kiểm tra thính lực, hãy điều chỉnh âm lượng cho phù hợp với loa hoặc tai nghe của bạn.",
   "V_CUR": "Âm lượng hiện tại",
   "V_WARN": "Cẩn thận, đừng đặt âm lượng quá lớn.",
+  "V_HEADPHONES": "Loa tích hợp của điện thoại, máy tính bảng và laptop làm méo tần số cao. Hãy dùng tai nghe để có kết quả đáng tin cậy.",
   "V_PLAY": "&Phát âm mẫu",
   "V_DONE": "&Xong",
   "W_TITLE": "Lưu âm thành tệp WAVE",

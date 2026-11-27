@@ -53,6 +53,7 @@
   "V_INFO": "Prije provjere sluha podesite glasnoću prema svojim zvučnicima ili slušalicama.",
   "V_CUR": "Trenutna glasnoća",
   "V_WARN": "Pazite da glasnoća ne bude previsoka.",
+  "V_HEADPHONES": "Ugrađeni zvučnici mobitela, tableta i prijenosnika izobličuju visoke frekvencije. Za pouzdane rezultate koristite slušalice.",
   "V_PLAY": "&Reproduciraj uzorak",
   "V_DONE": "&Gotovo",
   "W_TITLE": "Spremi ton kao WAVE datoteku",

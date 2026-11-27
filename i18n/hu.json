@@ -53,6 +53,7 @@
   "V_INFO": "A hallásteszt előtt állítsa be a hangerőt a hangszórójához vagy fejhallgatójához.",
   "V_CUR": "Jelenlegi hangerő",
   "V_WARN": "Ügyeljen arra, hogy ne állítsa túl hangosra.",
+  "V_HEADPHONES": "A telefonok, táblagépek és laptopok beépített hangszórói torzítják a magas frekvenciákat. Megbízható eredményhez használjon fejhallgatót.",
   "V_PLAY": "&Mintahang lejátszása",
   "V_DONE": "&Kész",
   "W_TITLE": "Hang mentése WAVE-fájlként",

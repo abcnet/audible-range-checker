@@ -53,6 +53,7 @@
   "V_INFO": "Avant le test d'audition, réglez le volume en fonction de vos haut-parleurs ou de votre casque.",
   "V_CUR": "Volume actuel",
   "V_WARN": "Attention à ne pas régler le volume trop fort.",
+  "V_HEADPHONES": "Les haut-parleurs intégrés des téléphones, tablettes et portables déforment les hautes fréquences. Utilisez un casque pour des résultats fiables.",
   "V_PLAY": "&Jouer un son d'essai",
   "V_DONE": "&Terminé",
   "W_TITLE": "Enregistrer un son en fichier WAVE",

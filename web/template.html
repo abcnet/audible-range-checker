@@ -98,6 +98,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
 dialog h2 { font-size: 1.05rem; margin: 0 0 12px; }
 dialog .actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .warn { color: var(--warn); }
+.tip { color: var(--muted); font-size: .92rem; border-inline-start: 3px solid var(--accent); padding-inline-start: 8px; }
 .volrow { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
 .volrow input[type=range] { flex: 1; accent-color: var(--accent); }
 .volrow input[type=number] { width: 4.5em; text-align: end; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
@@ -196,6 +197,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
   </div>
   <div class="ticks"><span>0 %</span><span>50 %</span><span>100 %</span></div>
   <p class="warn" data-s="V_WARN"></p>
+  <p class="tip" data-s="V_HEADPHONES"></p>
   <div class="actions">
     <button class="btn" id="volPlay" data-s="V_PLAY"></button>
     <button class="btn primary" id="volDone" data-s="V_DONE"></button>
@@ -267,7 +269,7 @@ function matchLocale(tag) {
   if (t.startsWith("ckb") || (t.startsWith("ku") && /arab/.test(t))) return "ckb";
   if (t.startsWith("kmr") || t.startsWith("ku")) return "kmr";
   let prim = t.split(/[-_]/)[0];
-  prim = { no: "nb", nn: "nb", iw: "he", in: "id", tl: "fil", ii: "zh-Hans" }[prim] || prim;  // Yi readers use Chinese
+  prim = { no: "nb", nn: "nb", iw: "he", in: "id", tl: "fil" }[prim] || prim;
   const hit = LANGS.find(l => l.code.toLowerCase() === prim);
   return hit ? hit.code : null;
 }
@@ -427,7 +429,7 @@ function startCheck() {
     pos.slice(0, k).forEach(p => pattern[p] = true);
     if (pattern.every((v, i) => !(v && pattern[i - 1]))) break;
   }
-  const sr = c.sampleRate, slot = Math.round(sr * SLOT_MS / 1000), ramp = Math.round(sr / 100);
+  const sr = c.sampleRate, slot = Math.round(sr * SLOT_MS / 1000), ramp = Math.round(sr / 25);  // 40 ms fades (shorter ones thump on phone speakers)
   const s = new Float32Array(slot * SLOTS);
   pattern.forEach((on, i) => { if (on) writeTone(s, i * slot, freq, slot, amp(volume), ramp, sr); });
   patternBuf = bufferFrom(s);

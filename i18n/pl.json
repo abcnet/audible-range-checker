@@ -53,6 +53,7 @@
   "V_INFO": "Przed testem słuchu dostosuj głośność do swoich głośników lub słuchawek.",
   "V_CUR": "Bieżąca głośność",
   "V_WARN": "Uważaj, aby nie ustawić zbyt dużej głośności.",
+  "V_HEADPHONES": "Wbudowane głośniki telefonów, tabletów i laptopów zniekształcają wysokie częstotliwości. Aby uzyskać wiarygodne wyniki, używaj słuchawek.",
   "V_PLAY": "&Odtwórz próbkę",
   "V_DONE": "&Gotowe",
   "W_TITLE": "Zapisz ton jako plik WAVE",

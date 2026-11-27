@@ -53,6 +53,7 @@
   "V_INFO": "Înainte de verificarea auzului, reglați volumul potrivit pentru difuzoarele sau căștile dvs.",
   "V_CUR": "Volum curent",
   "V_WARN": "Aveți grijă să nu setați volumul prea tare.",
+  "V_HEADPHONES": "Difuzoarele încorporate ale telefoanelor, tabletelor și laptopurilor distorsionează frecvențele înalte. Folosiți căști pentru rezultate fiabile.",
   "V_PLAY": "&Redă sunet de probă",
   "V_DONE": "&Gata",
   "W_TITLE": "Salvare ton ca fișier WAVE",

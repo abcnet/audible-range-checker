@@ -53,6 +53,7 @@
   "V_INFO": "Antes do teste de audição, ajuste o volume de acordo com seus alto-falantes ou fones de ouvido.",
   "V_CUR": "Volume atual",
   "V_WARN": "Cuidado para não deixar o volume alto demais.",
+  "V_HEADPHONES": "Alto-falantes embutidos de celulares, tablets e notebooks distorcem frequências altas. Use fones de ouvido para resultados confiáveis.",
   "V_PLAY": "&Tocar som de exemplo",
   "V_DONE": "&Concluído",
   "W_TITLE": "Salvar um tom como arquivo WAVE",
