@@ -299,6 +299,9 @@ const $ = id => document.getElementById(id);
 
 // ------------------------------------------------------------ state
 const SLOTS = 13, SLOT_MS = 200, FMIN = 10, START_FREQ = 8000;
+// Each check is ONE continuous clip: LEAD_MS of silence, the tone window, TAIL_MS of silence,
+// so the output is already running steadily before the first tone and after the last one.
+const LEAD_MS = 1000, TAIL_MS = 1000;
 let FMAX = 23990;
 let freq = START_FREQ, step = 1000, total = 0, correct = 0, maxHeard = -1;
 let volume = Math.max(0, Math.min(100, store.get("volume", 50)));
@@ -313,6 +316,11 @@ function audio() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     FMAX = Math.min(23990, Math.floor((ctx.sampleRate / 2 - 10) / 10) * 10);
+    // Keep the output stream running all the time with a silent loop: phones (iOS in particular)
+    // power the speaker amplifier up/down around playback, which can "pop" next to a test tone.
+    const keep = ctx.createBufferSource();
+    keep.buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    keep.loop = true; keep.connect(ctx.destination); keep.start();
   }
   if (ctx.state === "suspended") ctx.resume();
   return ctx;
@@ -350,11 +358,24 @@ function playEffect(name) {
   sfxBuf[name].then(b => { if (effectToken === token) playBuffer(b); }).catch(() => {});
 }
 let effectToken = null;
-function stopSound() { effectToken = null; if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; } }
+// Stop with a 20 ms fade instead of an abrupt cut (which would click).
+function fadeOut(node) {
+  if (!node) return;
+  const t = ctx.currentTime;
+  const g = node._g.gain;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(0, t + 0.02);
+  try { node.stop(t + 0.03); } catch {}
+  setTimeout(() => { try { node.disconnect(); node._g.disconnect(); } catch {} }, 100);
+}
+function stopSound() { effectToken = null; fadeOut(src); src = null; }
 function playBuffer(b, loop = false) {
-  if (src) { try { src.stop(); } catch {} src.disconnect(); src = null; }
+  fadeOut(src);
   const c = audio();
-  src = c.createBufferSource(); src.buffer = b; src.loop = loop; src.connect(c.destination); src.start();
+  const g = c.createGain();
+  src = c.createBufferSource(); src.buffer = b; src.loop = loop; src._g = g;
+  src.connect(g); g.connect(c.destination); src.start();
 }
 function toneBuffer(f, seconds, vol, rampSec) {
   const sr = audio().sampleRate, n = Math.round(sr * seconds), s = new Float32Array(n);
@@ -430,14 +451,15 @@ function startCheck() {
     if (pattern.every((v, i) => !(v && pattern[i - 1]))) break;
   }
   const sr = c.sampleRate, slot = Math.round(sr * SLOT_MS / 1000), ramp = Math.round(sr / 25);  // 40 ms fades (shorter ones thump on phone speakers)
-  const s = new Float32Array(slot * SLOTS);
-  pattern.forEach((on, i) => { if (on) writeTone(s, i * slot, freq, slot, amp(volume), ramp, sr); });
+  const lead = Math.round(sr * LEAD_MS / 1000), tail = Math.round(sr * TAIL_MS / 1000);
+  const s = new Float32Array(lead + slot * SLOTS + tail);
+  pattern.forEach((on, i) => { if (on) writeTone(s, lead + i * slot, freq, slot, amp(volume), ramp, sr); });
   patternBuf = bufferFrom(s);
   answerCount = k;
   waiting = true;
   playBuffer(patternBuf);
   clearTimeout(playTimer);
-  playTimer = setTimeout(() => { if (waiting) setStatus("ST_ASK"); }, SLOTS * SLOT_MS + 100);
+  playTimer = setTimeout(() => { if (waiting) setStatus("ST_ASK"); }, LEAD_MS + SLOTS * SLOT_MS + 100);
   setStatus("ST_PLAYING", [freq]);
   update();
   $("start").blur();

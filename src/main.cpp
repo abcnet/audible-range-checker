@@ -41,6 +41,9 @@ static bool g_inInit = false;
 static const int SR = 48000;
 static const int FMIN = 10, FMAX = 23990, START_FREQ = 8000;
 static const int SLOTS = 13, SLOT_MS = 200;
+// Each check is ONE continuous clip: LEAD_MS of silence, the tone window, TAIL_MS of silence,
+// so the output is already running steadily before the first tone and after the last one.
+static const int LEAD_MS = 1000, TAIL_MS = 1000;
 static const UINT_PTR TIMER_PLAY = 1, TIMER_NOISE = 2;
 static const UINT WM_APP_STARTUP = WM_APP + 1;
 
@@ -685,14 +688,16 @@ static void StartCheck() {
     }
     const int slot = SR * SLOT_MS / 1000, ramp = SR / 25;  // 40 ms fades: shorter ones "thump" audibly on small/phone speakers
     g_patternPcm.clear();
+    AppendSilence(g_patternPcm, SR * LEAD_MS / 1000);
     for (int i = 0; i < SLOTS; i++) {
         if (g_pattern[i]) AppendTone(g_patternPcm, g_freq, slot, Amp(g_volume), ramp);
         else AppendSilence(g_patternPcm, slot);
     }
+    AppendSilence(g_patternPcm, SR * TAIL_MS / 1000);
     g_answerCount = k;
     g_waiting = true;
     PlayPcm(g_patternPcm, false);
-    SetTimer(g_hMain, TIMER_PLAY, SLOTS * SLOT_MS + 100, NULL);
+    SetTimer(g_hMain, TIMER_PLAY, LEAD_MS + SLOTS * SLOT_MS + 100, NULL);
     SetStatus(ST_PLAYING, g_freq);
     UpdateMain();
 }

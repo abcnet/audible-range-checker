@@ -13,7 +13,7 @@ The original program stored its Japanese text in Shift-JIS, so it showed garbled
 
 ## Features
 
-- **Hearing check:** a short 200 ms tone sounds 1–5 times at random positions in a fixed 2.6 s window, and you answer how many times you heard it. Because the window length is fixed, its duration gives nothing away.
+- **Hearing check:** a short 200 ms tone sounds 1–5 times at random positions in a fixed 2.6 s window, and you answer how many times you heard it. Because the window length is fixed, its duration gives nothing away. Each check is played as **one continuous clip** with 1 s of silence before and after the tone window, so the audio output is already running steadily when the first tone starts (the web version also keeps the output stream alive between checks), avoiding start-up pops on phones.
 - **Click-free tones:** every tone fades in and out over 40 ms. Abrupt starts and stops produce clicks or low "thumps" (especially on small phone speakers) that can be heard even when the tone itself cannot.
 - **Auto-change frequency:** a correct answer raises the frequency. A wrong answer steps back and makes the step smaller (1000 → 100 → 10 Hz). Highest audible frequency and accuracy are tracked.
 - **Manual frequency:** buttons and keys for 8 kHz, 16 kHz, ±1 kHz, ±100 Hz and ±10 Hz.
