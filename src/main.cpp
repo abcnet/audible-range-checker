@@ -169,6 +169,21 @@ static void AppendTone(std::vector<short>& pcm, double freq, int samples, double
 }
 static void AppendSilence(std::vector<short>& pcm, int samples) { pcm.resize(pcm.size() + samples, 0); }
 
+// Mix a steady, inaudible "bed" of the same frequency at -80 dBFS under the whole clip (0.5 s fades at both ends).
+// Phone amplifiers (e.g. iPhone) idle on digital silence and "thump" each time a signal starts; the bed keeps
+// them awake. It is constant for the whole clip, so it reveals nothing about the number of tones.
+static void AddBed(std::vector<short>& pcm, double freq) {
+    const double a = 32768.0 * 1e-4;  // -80 dBFS (about 3 LSB); -60 dBFS was audible on an iPhone
+    const int n = (int)pcm.size(), ramp = SR / 2;
+    for (int i = 0; i < n; i++) {
+        double env = 1.0;
+        if (i < ramp) env = 0.5 - 0.5 * cos(M_PI * i / ramp);
+        else if (i >= n - ramp) env = 0.5 - 0.5 * cos(M_PI * (n - 1 - i) / ramp);
+        double v = pcm[i] + a * env * sin(2.0 * M_PI * freq * i / SR);
+        pcm[i] = (short)lround(std::max(-32768.0, std::min(32767.0, v)));
+    }
+}
+
 static void StopSound() { PlaySoundW(NULL, NULL, 0); }
 static void PlayPcm(const std::vector<short>& pcm, bool loop) {
     StopSound();
@@ -710,6 +725,7 @@ static void StartCheck() {
         else AppendSilence(g_patternPcm, slot);
     }
     AppendSilence(g_patternPcm, SR * TAIL_MS / 1000);
+    AddBed(g_patternPcm, g_freq);
     g_answerCount = k;
     g_waiting = true;
     PlayPcm(g_patternPcm, false);

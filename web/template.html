@@ -336,11 +336,35 @@ function audio() {
     const keep = ctx.createBufferSource();
     keep.buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     keep.loop = true; keep.connect(ctx.destination); keep.start();
+    syncBed();
   }
   if (ctx.state === "suspended") ctx.resume();
   return ctx;
 }
 const amp = v => (32000 / 32768) * v / 100;
+// A steady, inaudible "bed" of the current frequency at -80 dBFS plays non-stop
+// once audio has started. Phone amplifiers (e.g. iPhone) go idle on digital silence and "thump" each time
+// a signal starts or stops, even with slow fades; the bed keeps them awake for the whole session.
+// It never changes during a check, so it reveals nothing about the number of tones.
+const BED_AMP = 1e-4;  // -80 dBFS: enough to keep an iPhone amplifier awake (-60 dBFS was audible)
+let bed = null;
+function syncBed() {
+  if (!ctx) return;
+  const f = freq, a = BED_AMP;
+  if (bed && bed.f === f) return;
+  const sr = ctx.sampleRate, b = ctx.createBuffer(1, sr, sr), d = b.getChannelData(0);
+  for (let i = 0; i < sr; i++) d[i] = Math.sin(2 * Math.PI * f * i / sr);  // integer Hz * 1 s -> seamless loop
+  const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+  s.buffer = b; s.loop = true;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(a, t + (bed ? 0.05 : 0.5));  // crossfade with the old bed: never silent
+  s.connect(g); g.connect(ctx.destination); s.start();
+  if (bed) {
+    const o = bed;
+    o.g.gain.setValueAtTime(o.a, t); o.g.gain.linearRampToValueAtTime(0, t + 0.05); o.s.stop(t + 0.06);
+  }
+  bed = { s, g, f, a };
+}
 // raised-cosine fade in/out avoids clicks, whose broadband energy would be audible even when the tone is not
 function writeTone(out, off, f, n, a, ramp, sr) {
   for (let i = 0; i < n; i++) {
@@ -404,6 +428,7 @@ function setStatus(id, a = [], cls = "") { status = { id, a, cls }; renderStatus
 function renderStatus() { const el = $("status"); el.textContent = status.id ? fmt(T(status.id), ...status.a) : ""; el.className = status.cls; }
 
 function update() {
+  syncBed();
   $("freq").textContent = freq + " Hz";
   $("maxval").textContent = maxHeard < 0 ? "----- Hz" : maxHeard + " Hz";
   $("rateval").textContent = total ? fmt("%.1f %%", 100 * correct / total) : "---.- %";
