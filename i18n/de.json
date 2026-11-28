@@ -25,6 +25,8 @@
   "B_DK": "Weiß nicht!",
   "G_MAX": "Höchste hörbare Frequenz",
   "G_RATE": "Richtige Antworten",
+  "G_AGE": "Meist hörbar unter %d Jahren",
+  "G_AGEALL": "Meist in jedem Alter hörbar",
   "B_RESET": "&Neu starten",
   "B_EXIT": "&Beenden",
   "T_SETF": "Frequenz auf %d Hz einstellen.",

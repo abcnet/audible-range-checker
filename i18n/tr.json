@@ -25,6 +25,8 @@
   "B_DK": "Bilmiyorum!",
   "G_MAX": "Duyulabilen en yüksek frekans",
   "G_RATE": "Doğru yanıtlar",
+  "G_AGE": "Genelde %d yaş altında duyulur",
+  "G_AGEALL": "Genelde her yaşta duyulur",
   "B_RESET": "&Yeniden başla",
   "B_EXIT": "Çı&kış",
   "T_SETF": "Frekansı %d Hz olarak ayarla.",

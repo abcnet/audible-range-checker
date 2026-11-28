@@ -25,6 +25,8 @@
   "B_DK": "Ei tea!",
   "G_MAX": "Kõrgeim kuuldav sagedus",
   "G_RATE": "Õiged vastused",
+  "G_AGE": "Kuuldav tavaliselt alla %d-aastastele",
+  "G_AGEALL": "Kuuldav tavaliselt igas vanuses",
   "B_RESET": "&Alusta uuesti",
   "B_EXIT": "&Lõpeta",
   "T_SETF": "Määra sageduseks %d Hz.",

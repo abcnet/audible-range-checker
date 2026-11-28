@@ -25,7 +25,7 @@ GLOSS = {
     "cuo bo": "重播", "la ba": "喇叭", "e ji": "耳机", "wa che": "完成", "jie ru": "渐入",
     "jie cu": "渐出", "guo bi": "关闭", "shu ru": "输入", "ba cu": "保存", "fa yi": "翻译",
     "lu la qi": "浏览器", "zuo ga": "最高", "yuo zuo zhe": "原作者", "yuo bba": "原版",
-    "xie shy": "显示", "qie bu": "全部", "da kie": "打开", "duo hxop": "多语言",
+    "xie shy": "显示", "yi bo": "一般", "kuo": "岁", "yi xie": "以下", "qie bu": "全部", "da kie": "打开", "duo hxop": "多语言",
     # whole phrases, glossed once instead of word by word
     "cuo xi kie shy": "重新开始", "xie za yi lie": "音量", "shy yi bo fa": "播放声音", "xie za pi lu": "当前频率",
     "jie cha kie shy": "开始检查", "pi lu zy du bie": "自动改变频率", "lie su shy yi": "连续音",
@@ -89,6 +89,8 @@ R = {
   "B_DK": "<ap sse>!",
   "G_MAX": "<go zuo ga pi lu>",
   "G_RATE": "<de lu>",
+  "G_AGE": "<yi bo> %d <kuo> <yi xie> <nyi go> .",
+  "G_AGEALL": "<yi bo> <qie bu> <kuo> <nyi go> .",
   "B_RESET": "<cuo xi kie shy>(&C)",
   "B_EXIT": "<tuo cu>(&X)",
   "T_SETF": "<pi lu> %d Hz <di> .",

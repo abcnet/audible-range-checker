@@ -25,6 +25,8 @@
   "B_DK": "Ma garanayo!",
   "G_MAX": "Soo noqnoqod ugu sare ee la maqlo",
   "G_RATE": "Jawaabaha saxda ah",
+  "G_AGE": "Badanaa waxaa maqla ka yar %d sano",
+  "G_AGEALL": "Badanaa da' kasta waa la maqlaa",
   "B_RESET": "&Dib u bilow",
   "B_EXIT": "&Ka bax",
   "T_SETF": "U deji soo noqnoqodka %d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Nu știu!",
   "G_MAX": "Frecvența maximă audibilă",
   "G_RATE": "Răspunsuri corecte",
+  "G_AGE": "De obicei se aude sub %d de ani",
+  "G_AGEALL": "De obicei se aude la orice vârstă",
   "B_RESET": "&De la început",
   "B_EXIT": "&Ieșire",
   "T_SETF": "Setează frecvența la %d Hz.",

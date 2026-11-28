@@ -25,6 +25,8 @@
   "B_DK": "Hin beeku!",
   "G_MAX": "Irra deddeebii ol'aanaa dhagahamu",
   "G_RATE": "Deebii sirrii",
+  "G_AGE": "Yeroo baay'ee waggaa %d gadi ni dhaga'ama",
+  "G_AGEALL": "Yeroo baay'ee umurii hundaan ni dhaga'ama",
   "B_RESET": "&Haaraa jalqabi",
   "B_EXIT": "&Ba'i",
   "T_SETF": "Irra deddeebii gara %d Hz-tti qindeessi.",

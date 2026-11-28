@@ -25,6 +25,8 @@
   "B_DK": "Nem tudom!",
   "G_MAX": "Legmagasabb hallható frekvencia",
   "G_RATE": "Helyes válaszok",
+  "G_AGE": "Általában %d év alatt hallható",
+  "G_AGEALL": "Általában minden korban hallható",
   "B_RESET": "Új&rakezdés",
   "B_EXIT": "&Kilépés",
   "T_SETF": "Frekvencia beállítása: %d Hz.",

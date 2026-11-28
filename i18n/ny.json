@@ -25,6 +25,8 @@
   "B_DK": "Sindikudziwa!",
   "G_MAX": "Mafupipafupi apamwamba omveka",
   "G_RATE": "Mayankho olondola",
+  "G_AGE": "Nthawi zambiri amamva osapitirira zaka %d",
+  "G_AGEALL": "Nthawi zambiri amamva a misinkhu yonse",
   "B_RESET": "&Yambiraninso",
   "B_EXIT": "&Tulukani",
   "T_SETF": "Ikani mafupipafupi pa %d Hz.",

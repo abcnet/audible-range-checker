@@ -25,6 +25,8 @@
   "B_DK": "Nuk e di!",
   "G_MAX": "Frekuenca më e lartë e dëgjueshme",
   "G_RATE": "Përgjigje të sakta",
+  "G_AGE": "Zakonisht dëgjohet nën %d vjeç",
+  "G_AGEALL": "Zakonisht dëgjohet në çdo moshë",
   "B_RESET": "&Fillo nga e para",
   "B_EXIT": "&Dil",
   "T_SETF": "Vendos frekuencën në %d Hz.",

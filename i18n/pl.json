@@ -25,6 +25,8 @@
   "B_DK": "Nie wiem!",
   "G_MAX": "Najwyższa słyszalna częstotliwość",
   "G_RATE": "Poprawne odpowiedzi",
+  "G_AGE": "Zwykle słyszalne poniżej %d lat",
+  "G_AGEALL": "Zwykle słyszalne w każdym wieku",
   "B_RESET": "Zacznij od &nowa",
   "B_EXIT": "Za&kończ",
   "T_SETF": "Ustaw częstotliwość na %d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Weet niet!",
   "G_MAX": "Hoogste hoorbare frequentie",
   "G_RATE": "Goede antwoorden",
+  "G_AGE": "Meestal hoorbaar onder %d jaar",
+  "G_AGEALL": "Meestal hoorbaar op elke leeftijd",
   "B_RESET": "&Opnieuw beginnen",
   "B_EXIT": "&Afsluiten",
   "T_SETF": "Frequentie instellen op %d Hz.",

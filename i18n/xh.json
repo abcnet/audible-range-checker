@@ -25,6 +25,8 @@
   "B_DK": "Andazi!",
   "G_MAX": "Ifrikhwensi ephezulu evakalayo",
   "G_RATE": "Iimpendulo ezichanekileyo",
+  "G_AGE": "Ngokuqhelekileyo kuvakala phantsi kweminyaka eyi-%d",
+  "G_AGEALL": "Ngokuqhelekileyo kuvakala kuyo yonke iminyaka",
   "B_RESET": "&Qala kwakhona",
   "B_EXIT": "&Phuma",
   "T_SETF": "Misela ifrikhwensi ibe yi-%d Hz.",

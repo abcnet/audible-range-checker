@@ -25,6 +25,8 @@
   "B_DK": "Nizanim!",
   "G_MAX": "Frekansa herî bilind a bihîstî",
   "G_RATE": "Bersivên rast",
+  "G_AGE": "Bi gelemperî heta %d salî tê bihîstin",
+  "G_AGEALL": "Bi gelemperî di her temenî de tê bihîstin",
   "B_RESET": "Ji &nû ve dest pê bike",
   "B_EXIT": "De&rkeve",
   "T_SETF": "Frekansê bike %d Hz.",

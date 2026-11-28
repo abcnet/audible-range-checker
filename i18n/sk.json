@@ -25,6 +25,8 @@
   "B_DK": "Neviem!",
   "G_MAX": "Najvyššia počuteľná frekvencia",
   "G_RATE": "Správne odpovede",
+  "G_AGE": "Zvyčajne počuteľné do %d rokov",
+  "G_AGEALL": "Zvyčajne počuteľné v každom veku",
   "B_RESET": "Začať &znova",
   "B_EXIT": "&Koniec",
   "T_SETF": "Nastaviť frekvenciu na %d Hz.",

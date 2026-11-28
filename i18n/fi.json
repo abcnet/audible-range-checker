@@ -25,6 +25,8 @@
   "B_DK": "En tiedä!",
   "G_MAX": "Korkein kuultava taajuus",
   "G_RATE": "Oikeat vastaukset",
+  "G_AGE": "Kuuluu yleensä alle %d-vuotiaille",
+  "G_AGEALL": "Kuuluu yleensä kaikenikäisille",
   "B_RESET": "&Aloita alusta",
   "B_EXIT": "&Lopeta",
   "T_SETF": "Aseta taajuudeksi %d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Tsy haiko!",
   "G_MAX": "Frekansa avo indrindra henoina",
   "G_RATE": "Valiny marina",
+  "G_AGE": "Matetika re latsaky ny %d taona",
+  "G_AGEALL": "Matetika re amin'ny taona rehetra",
   "B_RESET": "&Averina indray",
   "B_EXIT": "&Hivoaka",
   "T_SETF": "Apetraho ho %d Hz ny frekansa.",

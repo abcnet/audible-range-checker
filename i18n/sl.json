@@ -25,6 +25,8 @@
   "B_DK": "Ne vem!",
   "G_MAX": "Najvišja slišna frekvenca",
   "G_RATE": "Pravilni odgovori",
+  "G_AGE": "Običajno slišno do %d. leta",
+  "G_AGEALL": "Običajno slišno v vsaki starosti",
   "B_RESET": "Začni &znova",
   "B_EXIT": "&Izhod",
   "T_SETF": "Nastavi frekvenco na %d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Simbizi!",
   "G_MAX": "Frekanse ndende yumvikana",
   "G_RATE": "Ibisubizo by'ukuri",
+  "G_AGE": "Akenshi cyumvwa n'abatarageza ku myaka %d",
+  "G_AGEALL": "Akenshi cyumvwa ku myaka yose",
   "B_RESET": "&Ongera utangire",
   "B_EXIT": "&Sohoka",
   "T_SETF": "Shyira frekanse kuri %d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Bilmayman!",
   "G_MAX": "Eng yuqori eshitilgan chastota",
   "G_RATE": "Toʻgʻri javoblar",
+  "G_AGE": "Odatda %d yoshgacha eshitiladi",
+  "G_AGEALL": "Odatda har qanday yoshda eshitiladi",
   "B_RESET": "&Qaytadan boshlash",
   "B_EXIT": "&Chiqish",
   "T_SETF": "Chastotani oʻrnatish: %d Hz.",

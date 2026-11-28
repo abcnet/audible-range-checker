@@ -25,6 +25,8 @@
   "B_DK": "Não sei!",
   "G_MAX": "Frequência audível máxima",
   "G_RATE": "Respostas corretas",
+  "G_AGE": "Normalmente audível abaixo dos %d anos",
+  "G_AGEALL": "Normalmente audível em qualquer idade",
   "B_RESET": "&Recomeçar",
   "B_EXIT": "&Sair",
   "T_SETF": "Definir a frequência para %d Hz.",

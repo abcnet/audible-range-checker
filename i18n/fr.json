@@ -25,6 +25,8 @@
   "B_DK": "Aucune idée !",
   "G_MAX": "Fréquence audible maximale",
   "G_RATE": "Bonnes réponses",
+  "G_AGE": "Audible en général avant %d ans",
+  "G_AGEALL": "Audible en général à tout âge",
   "B_RESET": "&Recommencer",
   "B_EXIT": "&Quitter",
   "T_SETF": "Régler la fréquence sur %d Hz.",

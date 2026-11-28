@@ -25,6 +25,8 @@
   "B_DK": "Handizivi!",
   "G_MAX": "Frikwensi yepamusoro inonzwika",
   "G_RATE": "Mhinduro dzakarurama",
+  "G_AGE": "Kazhinji kunonzwika pasi pemakore %d",
+  "G_AGEALL": "Kazhinji kunonzwika pazera ripi neripi",
   "B_RESET": "&Tangazve",
   "B_EXIT": "&Buda",
   "T_SETF": "Isa frikwensi pa-%d Hz.",

@@ -25,6 +25,8 @@
   "B_DK": "Không biết!",
   "G_MAX": "Tần số cao nhất nghe được",
   "G_RATE": "Tỷ lệ trả lời đúng",
+  "G_AGE": "Thường nghe được dưới %d tuổi",
+  "G_AGEALL": "Thường mọi lứa tuổi đều nghe được",
   "B_RESET": "&Làm lại từ đầu",
   "B_EXIT": "&Thoát",
   "T_SETF": "Đặt tần số thành %d Hz.",

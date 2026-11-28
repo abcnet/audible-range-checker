@@ -25,6 +25,8 @@
   "B_DK": "Mi ò mọ̀!",
   "G_MAX": "Ìwọ̀n ìgbọ̀n tó ga jù tí o gbọ́",
   "G_RATE": "Ìdáhùn tó tọ́",
+  "G_AGE": "Sábà máa ń gbọ́ lábẹ́ ọdún %d",
+  "G_AGEALL": "Sábà máa ń gbọ́ ní gbogbo ọjọ́-orí",
   "B_RESET": "&Tún bẹ̀rẹ̀",
   "B_EXIT": "&Jáde",
   "T_SETF": "Ṣètò ìwọ̀n ìgbọ̀n sí %d Hz.",

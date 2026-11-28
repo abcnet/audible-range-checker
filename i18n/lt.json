@@ -25,6 +25,8 @@
   "B_DK": "Nežinau!",
   "G_MAX": "Aukščiausias girdimas dažnis",
   "G_RATE": "Teisingi atsakymai",
+  "G_AGE": "Paprastai girdi jaunesni nei %d m.",
+  "G_AGEALL": "Paprastai girdima bet kokio amžiaus",
   "B_RESET": "&Pradėti iš naujo",
   "B_EXIT": "&Baigti",
   "T_SETF": "Nustatyti dažnį: %d Hz.",

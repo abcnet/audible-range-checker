@@ -25,6 +25,8 @@
   "B_DK": "Tak tahu!",
   "G_MAX": "Frekuensi tertinggi yang didengar",
   "G_RATE": "Jawapan betul",
+  "G_AGE": "Biasanya didengar di bawah umur %d",
+  "G_AGEALL": "Biasanya didengar oleh semua peringkat umur",
   "B_RESET": "&Mula semula",
   "B_EXIT": "&Keluar",
   "T_SETF": "Tetapkan frekuensi kepada %d Hz.",

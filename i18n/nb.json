@@ -25,6 +25,8 @@
   "B_DK": "Vet ikke!",
   "G_MAX": "Høyeste hørbare frekvens",
   "G_RATE": "Riktige svar",
+  "G_AGE": "Høres vanligvis under %d år",
+  "G_AGEALL": "Høres vanligvis i alle aldre",
   "B_RESET": "&Start på nytt",
   "B_EXIT": "&Avslutt",
   "T_SETF": "Still frekvensen til %d Hz.",

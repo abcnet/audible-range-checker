@@ -25,6 +25,8 @@
   "B_DK": "Hindi ko alam!",
   "G_MAX": "Pinakamataas na naririnig (Hz)",
   "G_RATE": "Mga tamang sagot",
+  "G_AGE": "Karaniwang naririnig ng wala pang %d taon",
+  "G_AGEALL": "Karaniwang naririnig ng lahat ng edad",
   "B_RESET": "&Ulitin mula simula",
   "B_EXIT": "&Lumabas",
   "T_SETF": "Itakda ang frequency sa %d Hz.",

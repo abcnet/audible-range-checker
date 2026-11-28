@@ -76,6 +76,7 @@ html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 7
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
 html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .pattern { padding-inline: 10px; }
+html:lang(mn-Mong) .small.age { writing-mode: vertical-lr; }   /* Mongolian words, not numbers */
 /* the volume slider runs vertically too: a horizontal one would take its whole length in width */
 html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks { inline-size: 16em; }
 html:lang(mn-Mong) .ticks { margin-inline-end: 2.6em; }
@@ -112,7 +113,7 @@ html:lang(mn-Mong) .answers .btn.a:not(#dk) { text-orientation: upright; }
   html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small { writing-mode: vertical-lr; padding-inline: 0; line-height: 1.2; }
   html:lang(mn-Mong) .big { font-size: 1.6rem; padding-block: 6px 2px; }
   html:lang(mn-Mong) .mid { font-size: 1.25rem; padding-block: 4px 0; }
-  html:lang(mn-Mong) .small:empty, html:lang(mn-Mong) #maxval + .small { display: none; }
+  html:lang(mn-Mong) .small:empty { display: none; }
   /* dialogs: use the full screen height, so the text needs fewer columns */
   html:lang(mn-Mong) dialog { max-height: calc(100vh - 24px); max-width: calc(100vw - 24px); padding: 8px; }
   html:lang(mn-Mong) dialog h2 { margin-block-end: 6px; }
@@ -237,7 +238,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
 
 <main>
   <div class="row top">
-    <fieldset><legend data-s="G_CUR"></legend><div class="big" id="freq"></div></fieldset>
+    <fieldset><legend data-s="G_CUR"></legend><div class="big" id="freq"></div><div class="small age" id="curage"></div></fieldset>
     <fieldset><legend data-s="G_MANUAL"></legend>
       <div class="grid4">
         <button class="btn f" data-f="set:8000" data-tip="setf:8000">8kHz</button>
@@ -270,7 +271,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
   </fieldset>
 
   <div class="row res">
-    <fieldset><legend data-s="G_MAX"></legend><div class="mid" id="maxval"></div><div class="small">&nbsp;</div></fieldset>
+    <fieldset><legend data-s="G_MAX"></legend><div class="mid" id="maxval"></div><div class="small age" id="maxage"></div></fieldset>
     <fieldset><legend data-s="G_RATE"></legend><div class="mid" id="rateval"></div><div class="small" id="ratecnt"></div></fieldset>
   </div>
 
@@ -542,10 +543,23 @@ function playContinuous() { playBuffer(toneBuffer(freq, 1, volume, 0), true); } 
 function setStatus(id, a = [], cls = "") { status = { id, a, cls }; renderStatus(); }
 function renderStatus() { const el = $("status"); el.textContent = status.id ? fmt(T(status.id), ...status.a) : ""; el.className = status.cls; }
 
+// Typical upper age for hearing a frequency: the age band whose median upper hearing limit (tone at about
+// 60 dB SPL, HDA 200 headphones) still reaches it, after Rodriguez Valiente et al. 2014 (Int J Audiol 53:531)
+// and Wang et al. 2021 (J Otolaryngol Head Neck Surg 50:52). Keep in sync with AgeText() in src/main.cpp.
+const AGE_LIMITS = [[8000, 0], [10000, 70], [12500, 60], [14500, 50], [16500, 40], [18000, 30]];
+function ageText(f) {
+  if (f <= 0) return "";
+  const hit = AGE_LIMITS.find(([lim]) => f <= lim);
+  if (hit && !hit[1]) return T("G_AGEALL");
+  return fmt(T("G_AGE"), hit ? hit[1] : 20);
+}
+
 function update() {
   syncBed();
   $("freq").textContent = freq + " Hz";
+  $("curage").textContent = ageText(freq);
   $("maxval").textContent = maxHeard < 0 ? "----- Hz" : maxHeard + " Hz";
+  $("maxage").textContent = ageText(maxHeard);
   $("rateval").textContent = total ? fmt("%.1f %%", 100 * correct / total) : "---.- %";
   $("ratecnt").textContent = total ? correct + " / " + total : "";
   document.querySelectorAll(".btn.f").forEach(b => b.disabled = waiting);

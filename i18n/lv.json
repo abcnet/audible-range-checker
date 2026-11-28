@@ -25,6 +25,8 @@
   "B_DK": "Nezinu!",
   "G_MAX": "Augstākā dzirdamā frekvence",
   "G_RATE": "Pareizās atbildes",
+  "G_AGE": "Parasti dzird jaunāki par %d gadiem",
+  "G_AGEALL": "Parasti dzirdams jebkurā vecumā",
   "B_RESET": "Sākt &no jauna",
   "B_EXIT": "&Iziet",
   "T_SETF": "Iestatīt frekvenci: %d Hz.",

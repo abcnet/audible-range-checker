@@ -25,6 +25,8 @@
   "B_DK": "Mwen pa konnen!",
   "G_MAX": "Frekans ki pi wo ou tande",
   "G_RATE": "Bon repons",
+  "G_AGE": "Anjeneral, moun anba %d an tande l",
+  "G_AGEALL": "Anjeneral, tout laj tande l",
   "B_RESET": "&Rekòmanse",
   "B_EXIT": "&Soti",
   "T_SETF": "Mete frekans lan sou %d Hz.",

@@ -384,13 +384,30 @@ static void SetLtrText(int id, const wchar_t* s) {
     StringCchPrintfW(b, 64, LRM L"%s" LRM, s);
     SetDlgItemTextW(g_hMain, id, b);
 }
+// Typical upper age for hearing frequency f: the age band whose median upper hearing limit (tone at about
+// 60 dB SPL, HDA 200 headphones) still reaches it, after Rodriguez Valiente et al. 2014 (Int J Audiol 53:531)
+// and Wang et al. 2021 (J Otolaryngol Head Neck Surg 50:52). Keep in sync with ageText() in web/template.html.
+static void SetAgeText(int id, int f) {
+    static const int lim[][2] = {{8000, 0}, {10000, 70}, {12500, 60}, {14500, 50}, {16500, 40}, {18000, 30}};
+    wchar_t b[128] = L"";
+    if (f > 0) {
+        int age = 20;
+        for (auto& l : lim)
+            if (f <= l[0]) { age = l[1]; break; }
+        if (age == 0) StringCchCopyW(b, 128, T(G_AGEALL));
+        else StringCchPrintfW(b, 128, T(G_AGE), age);
+    }
+    SetWrappedText(g_hMain, id, b);
+}
 static void UpdateMain() {
     wchar_t b[64];
     StringCchPrintfW(b, 64, L"%d Hz", g_freq);
     SetLtrText(IDC_FREQ, b);
+    SetAgeText(IDC_CURAGE, g_freq);
     if (g_maxHeard < 0) StringCchCopyW(b, 64, L"----- Hz");
     else StringCchPrintfW(b, 64, L"%d Hz", g_maxHeard);
     SetLtrText(IDC_MAXVAL, b);
+    SetAgeText(IDC_MAXAGE, g_maxHeard);
     if (g_total == 0) StringCchCopyW(b, 64, L"---.- %");
     else StringCchPrintfW(b, 64, L"%.1f %%", 100.0 * g_correct / g_total);
     SetLtrText(IDC_RATEVAL, b);

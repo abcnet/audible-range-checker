@@ -25,6 +25,8 @@
   "B_DK": "Sijui!",
   "G_MAX": "Masafa ya juu zaidi yanayosikika",
   "G_RATE": "Majibu sahihi",
+  "G_AGE": "Kwa kawaida husikika chini ya miaka %d",
+  "G_AGEALL": "Kwa kawaida husikika kwa umri wowote",
   "B_RESET": "&Anza upya",
   "B_EXIT": "&Ondoka",
   "T_SETF": "Weka masafa kuwa %d Hz.",
