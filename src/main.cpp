@@ -188,7 +188,8 @@ static void AppendSilence(std::vector<short>& pcm, int samples) { pcm.resize(pcm
 // Phone amplifiers (e.g. iPhone) idle on digital silence and "thump" each time a signal starts; the bed keeps
 // them awake. It is constant for the whole clip, so it reveals nothing about the number of tones.
 // Bed level: -80 dBFS at 16 kHz and above; lower frequencies, where the ear is far more sensitive, get less
-// by the difference in the hearing threshold (ISO 389-7, dB SPL), down to -120 dBFS (same as the web version).
+// by the difference in the hearing threshold (ISO 389-7, dB SPL), and by up to 20 dB more below 16 kHz
+// because phone speakers are much louder there; at least -130 dBFS (same as the web version).
 static double BedDb(double f) {
     static const double ath[][2] = {{125, 22.1}, {250, 11.4}, {500, 4.4}, {1000, 2.4}, {2000, -1.3}, {3000, -5.8}, {4000, -5.4}, {5000, -1.5}, {6300, 4.3}, {8000, 12.6}, {9000, 13.9}, {10000, 13.9}, {11200, 13.0}, {12500, 12.3}, {14000, 18.4}, {16000, 40.2}, {18000, 73.2}};
     const int n = sizeof(ath) / sizeof(ath[0]);
@@ -198,7 +199,8 @@ static double BedDb(double f) {
             t = ath[i - 1][1] + (ath[i][1] - ath[i - 1][1]) * log(f / ath[i - 1][0]) / log(ath[i][0] / ath[i - 1][0]);
             break;
         }
-    return std::max(-120.0, std::min(-80.0, -80.0 + t - 40.2));
+    const double roll = f >= 16000 ? 0 : f <= 12500 ? 20 : 20 * log(16000 / f) / log(16000.0 / 12500);
+    return std::max(-130.0, std::min(-80.0, -80.0 + t - 40.2 - roll));
 }
 static void AddBed(std::vector<short>& pcm, double freq) {
     const double a = 32768.0 * pow(10.0, BedDb(freq) / 20.0);  // at most -80 dBFS (about 3 LSB)
