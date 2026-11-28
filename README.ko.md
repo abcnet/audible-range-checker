@@ -5,7 +5,7 @@
 
 아직 들을 수 있는 가장 높은 주파수를 알아보는 프로그램입니다. 마스다 요시히로(MASUDA Yoshihiro)가 2006년에 공개한 일본 프리웨어 **可聴周波数域チェッカ** ver 1.010을 유니코드·다국어로 다시 만든 비공식판이며, 동작이 같은 두 가지 버전이 있습니다.
 
-- **Windows 버전**(`AudibleRangeChecker.exe`): 설치가 필요 없는 단일 파일. [Releases](https://github.com/abcnet/audible-range-checker/releases)에서 내려받을 수 있습니다
+- **Windows 버전**(`AudibleRangeChecker.exe`): 설치가 필요 없는 단일 파일. 직접 빌드해야 합니다([Building](README.md#building) 참고)
 - **웹 버전**(`AudibleRangeChecker.html`): 오프라인에서도 동작하는 단일 파일. **macOS, iOS / iPadOS, Windows, Linux, Android**의 최신 브라우저에서 실행됩니다
 
 **▶ 웹 버전을 온라인으로 사용하기: <https://abcnet.github.io/audible-range-checker/>** (`AudibleRangeChecker.html`을 내려받아 로컬에서 열 수도 있습니다)

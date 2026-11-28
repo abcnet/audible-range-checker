@@ -5,7 +5,7 @@
 
 测出你还能听到的最高频率。本程序是增田吉宏（MASUDA Yoshihiro）2006 年发布的日本免费软件 **可聴周波数域チェッカ** ver 1.010 的 Unicode 多语言重制版，提供两个功能相同的版本：
 
-- **Windows 版**（`AudibleRangeChecker.exe`）：单个文件，无需安装，可从 [Releases](https://github.com/abcnet/audible-range-checker/releases) 下载
+- **Windows 版**（`AudibleRangeChecker.exe`）：单个文件，无需安装，需要自己编译（见 [Building](README.md#building)）
 - **网页版**（`AudibleRangeChecker.html`）：单个文件，可离线运行，支持 **macOS、iOS / iPadOS、Windows、Linux 和 Android** 上的现代浏览器
 
 **▶ 在线使用网页版：<https://abcnet.github.io/audible-range-checker/>**，也可以下载 `AudibleRangeChecker.html` 在本地打开。

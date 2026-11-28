@@ -5,7 +5,7 @@
 
 Find the highest frequency you can still hear. This is a Unicode, multilingual remake of the Japanese freeware **可聴周波数域チェッカ** ("Audible Frequency Range Checker") ver 1.010 by MASUDA Yoshihiro (2006). It ships in two versions that behave the same:
 
-- a native **Windows** program (`AudibleRangeChecker.exe`, a single file that needs no installation; download it from [Releases](https://github.com/abcnet/audible-range-checker/releases))
+- a native **Windows** program (`AudibleRangeChecker.exe`, a single file that needs no installation; you need to build it yourself, see [Building](#building))
 - a single-file **web version** (`AudibleRangeChecker.html`) that runs offline in any modern browser on **macOS, iOS / iPadOS, Windows, Linux and Android**
 
 **▶ Run the web version online: <https://abcnet.github.io/audible-range-checker/>**, or download `AudibleRangeChecker.html` and open it locally.

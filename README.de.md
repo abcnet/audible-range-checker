@@ -5,7 +5,7 @@
 
 Finden Sie die höchste Frequenz, die Sie noch hören. Dieses Programm ist eine Unicode-fähige, mehrsprachige Neuauflage der japanischen Freeware **可聴周波数域チェッカ** („Prüfung des hörbaren Frequenzbereichs“) ver 1.010 von MASUDA Yoshihiro (2006). Es gibt zwei Versionen mit gleichem Funktionsumfang:
 
-- ein **Windows**-Programm (`AudibleRangeChecker.exe`, eine einzelne Datei ohne Installation, Download unter [Releases](https://github.com/abcnet/audible-range-checker/releases))
+- ein **Windows**-Programm (`AudibleRangeChecker.exe`, eine einzelne Datei ohne Installation; muss selbst kompiliert werden, siehe [Building](README.md#building))
 - eine **Webversion** als einzelne Datei (`AudibleRangeChecker.html`), die offline in jedem aktuellen Browser unter **macOS, iOS / iPadOS, Windows, Linux und Android** läuft
 
 **▶ Webversion online nutzen: <https://abcnet.github.io/audible-range-checker/>** – oder `AudibleRangeChecker.html` herunterladen und lokal öffnen.

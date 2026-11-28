@@ -5,7 +5,7 @@
 
 Descubra a frequência mais alta que você ainda consegue ouvir. Este programa é uma nova versão, Unicode e multilíngue, do freeware japonês **可聴周波数域チェッカ** ("Verificador da faixa de frequências audíveis") ver 1.010 de MASUDA Yoshihiro (2006). Há duas versões que funcionam da mesma forma:
 
-- um programa para **Windows** (`AudibleRangeChecker.exe`, um único arquivo que não precisa de instalação; baixe-o em [Releases](https://github.com/abcnet/audible-range-checker/releases))
+- um programa para **Windows** (`AudibleRangeChecker.exe`, um único arquivo que não precisa de instalação; é preciso compilá-lo você mesmo, veja [Building](README.md#building))
 - uma **versão web** em um único arquivo (`AudibleRangeChecker.html`) que funciona offline em qualquer navegador moderno no **macOS, iOS / iPadOS, Windows, Linux e Android**
 
 **▶ Use a versão web on-line: <https://abcnet.github.io/audible-range-checker/>**, ou baixe `AudibleRangeChecker.html` e abra-o localmente.

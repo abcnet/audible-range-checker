@@ -5,7 +5,7 @@
 
 Узнайте, какую самую высокую частоту вы ещё слышите. Эта программа — Unicode-совместимая многоязычная переработка японской бесплатной программы **可聴周波数域チェッカ** («Проверка диапазона слышимых частот») ver 1.010 автора MASUDA Yoshihiro (2006). Есть две версии с одинаковыми возможностями:
 
-- программа для **Windows** (`AudibleRangeChecker.exe`, один файл без установки; скачать можно в разделе [Releases](https://github.com/abcnet/audible-range-checker/releases))
+- программа для **Windows** (`AudibleRangeChecker.exe`, один файл без установки; собрать его нужно самостоятельно, см. [Building](README.md#building))
 - **веб-версия** в одном файле (`AudibleRangeChecker.html`), которая работает без интернета в любом современном браузере на **macOS, iOS / iPadOS, Windows, Linux и Android**
 
 **▶ Открыть веб-версию онлайн: <https://abcnet.github.io/audible-range-checker/>** — или скачайте `AudibleRangeChecker.html` и откройте его локально.

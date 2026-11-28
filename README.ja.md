@@ -5,7 +5,7 @@
 
 自分に聞こえる最高周波数を調べるソフトです。増田吉宏氏（MASUDA Yoshihiro）が 2006 年に公開したフリーソフト **可聴周波数域チェッカ** ver 1.010 を、Unicode・多言語対応で作り直した非公式版です。動作が同じ 2 つの版があります。
 
-- **Windows 版**（`AudibleRangeChecker.exe`）：インストール不要の単一ファイル。[Releases](https://github.com/abcnet/audible-range-checker/releases) からダウンロードできます
+- **Windows 版**（`AudibleRangeChecker.exe`）：インストール不要の単一ファイル。自分でビルドする必要があります（[Building](README.md#building) を参照）
 - **Web 版**（`AudibleRangeChecker.html`）：単一ファイルでオフラインでも動作し、**macOS、iOS / iPadOS、Windows、Linux、Android** の最新ブラウザで使えます
 
 **▶ Web 版をオンラインで使う：<https://abcnet.github.io/audible-range-checker/>**（`AudibleRangeChecker.html` をダウンロードしてローカルで開くこともできます）

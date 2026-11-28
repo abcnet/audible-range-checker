@@ -7,7 +7,7 @@
 
 اعرف أعلى تردد ما زلت تستطيع سماعه. هذا البرنامج إعادة إنتاج متعددة اللغات وبترميز Unicode للبرنامج المجاني الياباني **可聴周波数域チェッカ** («فاحص نطاق الترددات المسموعة») الإصدار 1.010 من تأليف ماسودا يوشيهيرو (MASUDA Yoshihiro) عام 2006. يتوفر بإصدارين يعملان بالطريقة نفسها:
 
-- برنامج **Windows** ‏(`AudibleRangeChecker.exe`): ملف واحد لا يحتاج إلى تثبيت، يمكن تنزيله من [Releases](https://github.com/abcnet/audible-range-checker/releases)
+- برنامج **Windows** ‏(`AudibleRangeChecker.exe`): ملف واحد لا يحتاج إلى تثبيت، ويجب بناؤه بنفسك (انظر [Building](README.md#building))
 - **إصدار ويب** في ملف واحد ‏(`AudibleRangeChecker.html`): يعمل دون اتصال بالإنترنت في أي متصفح حديث على **macOS وiOS / iPadOS وWindows وLinux وAndroid**
 
 **▶ استخدم إصدار الويب عبر الإنترنت: <https://abcnet.github.io/audible-range-checker/>**، أو نزّل `AudibleRangeChecker.html` وافتحه محليًا.

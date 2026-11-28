@@ -2,7 +2,7 @@
 *.o
 *.res
 
-# Windows build output: attach to a GitHub Release instead of committing
+# Windows build output: built locally (see README "Building"), not committed
 *.exe
 
 __pycache__/
