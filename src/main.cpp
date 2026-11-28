@@ -58,9 +58,22 @@ static HICON g_iconBig, g_iconSmall;
 static int g_freq = START_FREQ;
 // Auto-change: climb in 1000 Hz steps (before anything is heard, go down in 1000 Hz steps). Once a
 // frequency has failed above a correct one, bisect between the two (rounded to 10 Hz) until they are
-// 10 Hz apart; then the failed one is retested.
-static int g_good = -1, g_ceil = INT_MAX;  // last correct frequency, lowest failed frequency above it
+// 10 Hz apart; then the failed one is retested. The pair comes from this round's answers each time, so
+// changing the frequency by hand keeps what is already known (no 1000 Hz drop below a correct answer).
+static int g_good = -1, g_ceil = INT_MAX;  // correct frequency, lowest failed frequency above it
+static std::vector<int> g_oks, g_fails;    // frequencies answered rightly / wrongly this round
 static void ResetSteps() { g_good = -1; g_ceil = INT_MAX; }
+static void UpdateSteps(int f, bool ok) {
+    if (ok) {
+        g_good = f;
+        g_ceil = INT_MAX;
+        for (int x : g_fails) if (x > f) g_ceil = std::min(g_ceil, x);
+    } else {
+        g_ceil = f;
+        g_good = -1;
+        for (int x : g_oks) if (x < f) g_good = std::max(g_good, x);
+    }
+}
 static int NextFreq(int f) {
     int n;
     if (g_good < 0) n = f - 1000;
@@ -72,7 +85,6 @@ static int NextFreq(int f) {
     return std::max(FMIN, std::min(FMAX, n));
 }
 static int g_total = 0, g_correct = 0, g_maxHeard = -1;
-static std::vector<int> g_fails;     // frequencies answered wrongly this round
 static bool g_autoShared = false;    // the share dialog has opened by itself this round
 static int g_volume = 50;
 static bool g_auto = true, g_cont = false, g_waiting = false;
@@ -1104,7 +1116,6 @@ static INT_PTR CALLBACK ShareProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
 static void SetFreq(int f) {
     if (g_waiting) return;
     g_freq = std::max(FMIN, std::min(FMAX, f));
-    ResetSteps();
     if (g_cont) {
         PlayContinuous();
         SetStatus(ST_CONT, g_freq);
@@ -1160,15 +1171,14 @@ static void Answer(int n) {
     g_waiting = false;
     g_total++;
     int f = g_freq;
-    if (n != g_answerCount) g_fails.push_back(f);
+    (n == g_answerCount ? g_oks : g_fails).push_back(f);
     if (n == g_answerCount) {
         g_correct++;
         if (f > g_maxHeard) g_maxHeard = f;
         SetStatus(ST_CORRECT, f);
         PlayEffect(IDW_CORRECT);
         if (g_auto) {
-            g_good = f;
-            if (f >= g_ceil) g_ceil = INT_MAX;
+            UpdateSteps(f, true);
             g_freq = NextFreq(f);
         }
         UpdateMain();
@@ -1178,7 +1188,7 @@ static void Answer(int n) {
         PlayEffect(IDW_WRONG);
         ModalDialog(IDD_ANSWER, AnswerProc);
         if (g_auto) {
-            g_ceil = std::min(g_ceil, f);
+            UpdateSteps(f, false);
             g_freq = NextFreq(f);
         }
         UpdateMain();
@@ -1199,6 +1209,7 @@ static void ResetAll() {
     ResetSteps();
     g_total = g_correct = 0;
     g_maxHeard = -1;
+    g_oks.clear();
     g_fails.clear();
     g_autoShared = false;
     UpdateMenuChecks();

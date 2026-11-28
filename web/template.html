@@ -660,9 +660,14 @@ function applyLanguage() {
 // ------------------------------------------------------------ test logic
 // Auto-change: climb in 1000 Hz steps (before anything is heard, go down in 1000 Hz steps). Once a
 // frequency has failed above a correct one, bisect between the two (rounded to 10 Hz) until they are
-// 10 Hz apart; then the failed one is retested.
-let good = -1, ceil = Infinity;  // last correct frequency, lowest failed frequency above it
+// 10 Hz apart; then the failed one is retested. The pair comes from this round's answers each time, so
+// changing the frequency by hand keeps what is already known (no 1000 Hz drop below a correct answer).
+let good = -1, ceil = Infinity, oks = [];  // correct frequency, lowest failed one above it; correct answers
 function resetSteps() { good = -1; ceil = Infinity; }
+function updateSteps(f, ok) {
+  if (ok) { good = f; const a = fails.filter(x => x > f); ceil = a.length ? Math.min(...a) : Infinity; }
+  else { ceil = f; const b = oks.filter(x => x < f); good = b.length ? Math.max(...b) : -1; }
+}
 function nextFreq(f) {
   if (good < 0) return f - 1000;
   if (ceil === Infinity) return good + 1000;
@@ -672,7 +677,6 @@ function nextFreq(f) {
 function setFreq(f) {
   if (waiting) return;
   freq = Math.max(FMIN, Math.min(FMAX, f));
-  resetSteps();
   if (cont) { playContinuous(); setStatus("ST_CONT", [freq]); }
   update();
 }
@@ -725,16 +729,16 @@ function answer(n) {
   stopSound(); clearTimeout(playTimer);
   waiting = false; total++;
   const f = freq;
-  if (n !== answerCount) fails.push(f);
+  (n === answerCount ? oks : fails).push(f);
   if (n === answerCount) {
     correct++;
     if (f > maxHeard) maxHeard = f;
     setStatus("ST_CORRECT", [f], "ok");
     playEffect("correct");
-    if (autoChange) { good = f; if (f >= ceil) ceil = Infinity; freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
+    if (autoChange) { updateSteps(f, true); freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
   } else {
     setStatus("ST_WRONG", [f, answerCount], "ng");
-    if (autoChange) { ceil = Math.min(ceil, f); freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
+    if (autoChange) { updateSteps(f, false); freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
     $("ansMsg").textContent = fmt(T("A_MSG"), answerCount);
     $("ansPattern").textContent = pattern.map(on => on ? "○" : "＿").join("");
     playEffect("wrong");
@@ -747,7 +751,7 @@ function answer(n) {
 function resetAll() {
   stopSound(); clearTimeout(playTimer); clearTimeout(noiseTimer);
   waiting = false; cont = false; freq = START_FREQ; resetSteps(); total = correct = 0; maxHeard = -1;
-  fails = []; autoShared = false;
+  fails = []; oks = []; autoShared = false;
   setStatus("ST_READY");
   update();
 }
