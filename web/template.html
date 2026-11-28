@@ -79,6 +79,41 @@ html:lang(mn-Mong) .row.top { grid-template-columns: 1fr 1.3fr; }
 html:lang(mn-Mong) .row.res { grid-template-columns: 1fr 1fr; }
 html:lang(mn-Mong) .answers { grid-template-columns: repeat(5, 1fr) 2.4fr; }
 html:lang(mn-Mong) .answers #dk { grid-column: auto; }
+/* single digits stand upright, as in Mongolian vertical text; multi-digit numbers and Latin units stay rotated */
+html:lang(mn-Mong) .answers .btn.a:not(#dk) { text-orientation: upright; }
+/* phones: the vertical layout grows sideways, so compact it to fit the screen width (685 -> ~315 px at 375 px):
+   numbers turn vertical too, legends and padding shrink, and the status line shares a column with "start over" */
+@media (max-width: 600px) {
+  html:lang(mn-Mong) { font-size: 16px; }
+  html:lang(mn-Mong) .menubar { flex-wrap: nowrap; padding: 2px 4px; }
+  html:lang(mn-Mong) .menu > summary { padding: 8px 3px; }
+  html:lang(mn-Mong) .langsw select { max-width: 8.5em; }
+  html:lang(mn-Mong) main { padding: 6px 6px 8px; display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-content: start; }
+  html:lang(mn-Mong) main > .row { grid-column: 1 / -1; }
+  html:lang(mn-Mong) #status { margin: 0; }
+  html:lang(mn-Mong) .bottom { align-self: start; }
+  html:lang(mn-Mong) legend { padding: 0; line-height: 1.2; }
+  html:lang(mn-Mong) fieldset { padding: 4px 6px 6px; }
+  html:lang(mn-Mong) fieldset fieldset { margin-block-start: 6px !important; }
+  html:lang(mn-Mong) .row { gap: 6px; margin-bottom: 6px; }
+  html:lang(mn-Mong) .grid4, html:lang(mn-Mong) .answers { gap: 4px; padding-top: 2px; }
+  html:lang(mn-Mong) .btn { padding: 4px 3px; line-height: 1.2; }
+  html:lang(mn-Mong) .wide { padding: 5px 4px; font-size: 1rem; }
+  html:lang(mn-Mong) .answers .btn { padding: 5px 3px; }
+  html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small { writing-mode: vertical-lr; padding-inline: 0; line-height: 1.2; }
+  html:lang(mn-Mong) .big { font-size: 1.6rem; padding-block: 6px 2px; }
+  html:lang(mn-Mong) .mid { font-size: 1.25rem; padding-block: 4px 0; }
+  html:lang(mn-Mong) .small:empty, html:lang(mn-Mong) #maxval + .small { display: none; }
+  /* dialogs: use the full screen height, so the text needs fewer columns */
+  html:lang(mn-Mong) dialog { max-height: calc(100vh - 24px); max-width: calc(100vw - 24px); padding: 12px; }
+  /* a horizontal slider or tone pattern would take its whole length in width, so they turn vertical too */
+  html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks, html:lang(mn-Mong) .pattern { writing-mode: vertical-lr; width: auto; }
+  html:lang(mn-Mong) .volrow { inline-size: 14em; }
+  html:lang(mn-Mong) .ticks { inline-size: 14em; margin-inline-end: 2.6em; }
+  html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; width: 3.4em; }
+  html:lang(mn-Mong) dialog p { margin-block: 6px; }
+  html:lang(mn-Mong) .pattern { letter-spacing: .15em; padding: 4px 6px; }
+}
 html:lang(mn-Mong) .phones { max-width: none; max-height: 26em; }
 html:lang(mn-Mong) .phones::before { display: inline-block; writing-mode: horizontal-tb; margin: 0 6px 0 0; }
 button, input, select { font: inherit; color: inherit; }
