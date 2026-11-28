@@ -61,11 +61,15 @@ html:lang(ii) { font-size: 17px; }   /* Tibetan fonts draw small glyphs */
    (loadMongolianFont), since macOS / iOS ship no Mongolian font; Windows has Mongolian Baiti. */
 :lang(mn-Mong) { font-family: "Noto Sans Mongolian", "Mongolian Baiti", "Menksoft Qagan", sans-serif; }
 html:lang(mn-Mong) { font-size: 17px; }
-html:lang(mn-Mong) .menu > summary, html:lang(mn-Mong) .menu .items:not(:has(#langItems)),
-html:lang(mn-Mong) main, html:lang(mn-Mong) dialog { writing-mode: vertical-lr; }
+html:lang(mn-Mong) .menu, html:lang(mn-Mong) main, html:lang(mn-Mong) dialog { writing-mode: vertical-lr; }
+/* Each menu is one vertical column of fixed width. (Turning only the <summary> vertical inside the horizontal
+   bar left Safari unable to size it, and the four menu labels piled up on top of each other.) */
 html:lang(mn-Mong) .menubar { align-items: flex-start; }
+html:lang(mn-Mong) .menu { flex: none; width: 2.1em; }
 html:lang(mn-Mong) .menu > summary { padding: 10px 4px; }
-html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height: 200px; max-height: 70vh; top: calc(100% + 2px); }
+html:lang(mn-Mong) .menu .items { top: calc(100% + 2px); left: 0; }
+html:lang(mn-Mong) .menu .items:has(#langItems) { writing-mode: horizontal-tb; }
+html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height: 200px; max-height: 70vh; }
 html:lang(mn-Mong) .menu .items:not(:has(#langItems)) button { padding-block: 6px; padding-inline: 26px 10px; }
 html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 70px)); margin: 0; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
@@ -138,6 +142,11 @@ button, input, select { font: inherit; color: inherit; }
 #langItems { display: grid; grid-template-columns: repeat(3, minmax(9.5em, 1fr)); }
 .menu .items:has(#langItems) { min-width: 0; width: max-content; max-width: calc(100vw - 16px); max-height: 75vh; overflow-y: auto; }
 @media (max-width: 560px) { #langItems { grid-template-columns: repeat(2, minmax(8em, 1fr)); } }
+/* phones: open the language list across the screen under the menu bar instead of at its menu, which ran off the right edge */
+@media (max-width: 600px) {
+  .menu:has(#langItems) { position: static; }
+  .menu .items:has(#langItems) { left: 8px; right: 8px; top: 100%; width: auto; max-width: none; }
+}
 .menu .items hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 4px; margin-inline: 6px; }
 .langsw { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; padding: 0 4px; }
 .langsw select { background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
