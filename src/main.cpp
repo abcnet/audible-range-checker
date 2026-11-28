@@ -269,13 +269,14 @@ static void CreateFonts() {
     if (!wcscmp(c, L"ja")) face = FontExists(L"Yu Gothic UI") ? L"Yu Gothic UI" : L"Meiryo UI";
     if (!wcscmp(c, L"ko")) face = L"Malgun Gothic";
     if (!wcscmp(c, L"th")) face = FontExists(L"Leelawadee UI") ? L"Leelawadee UI" : L"Tahoma";
+    if (!wcscmp(c, L"lo")) face = FontExists(L"Leelawadee UI") ? L"Leelawadee UI" : L"Lao UI";
     // Indic scripts: Devanagari, Gurmukhi, Gujarati, Bengali-Assamese, Tamil, Telugu, Kannada, Malayalam
     static const wchar_t* const indic[] = {L"hi", L"mr", L"ne", L"pa", L"gu", L"bn", L"as", L"ta", L"te", L"kn", L"ml"};
     for (auto ic : indic)
         if (!wcscmp(c, ic)) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Mangal";
     if (!wcscmp(c, L"or")) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Kalinga";
     if (!wcscmp(c, L"si")) face = FontExists(L"Nirmala UI") ? L"Nirmala UI" : L"Iskoola Pota";
-    if (!wcscmp(c, L"am")) face = FontExists(L"Ebrima") ? L"Ebrima" : L"Nyala";
+    if (!wcscmp(c, L"am") || !wcscmp(c, L"ti")) face = FontExists(L"Ebrima") ? L"Ebrima" : L"Nyala";
     if (!wcscmp(c, L"my")) face = L"Myanmar Text";
     if (!wcscmp(c, L"km")) face = FontExists(L"Leelawadee UI") ? L"Leelawadee UI" : L"Khmer UI";
     if (false)

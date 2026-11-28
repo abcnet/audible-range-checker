@@ -24,7 +24,7 @@ Le programme original stockait son texte japonais en Shift-JIS : il affichait do
 - **Après une mauvaise réponse,** le motif joué s'affiche (○ son, ＿ silence) et peut être rejoué.
 - **Volume :** une fenêtre de réglage avec son d'essai, un mode son continu et un mode « données silencieuses » pour détecter le souffle ou le bruit.
 - **Enregistrer un son en fichier WAVE :** 48 kHz, mono, 16 bits, 2 s, avec fondu facultatif.
-- **85 langues** (84 dans la version Windows) : choisies automatiquement selon la langue du système ou du navigateur, ou à la main dans le menu *Langue*.
+- **91 langues** (90 dans la version Windows) : choisies automatiquement selon la langue du système ou du navigateur, ou à la main dans le menu *Langue*.
 
 ## Utilisation
 

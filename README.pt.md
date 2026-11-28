@@ -24,7 +24,7 @@ O programa original guardava seus textos em japonês em Shift-JIS, por isso exib
 - **Depois de uma resposta errada** aparece o padrão tocado (○ tom, ＿ silêncio), com um botão para repeti-lo.
 - **Volume:** uma janela de ajuste com som de teste, um modo de tom contínuo e um modo de "dados silenciosos" para verificar chiado ou ruído.
 - **Salvar um tom como arquivo WAVE:** 48 kHz, mono, 16 bits, 2 s, com fade opcional.
-- **85 idiomas** (84 na versão para Windows): escolhidos automaticamente pelo idioma do sistema ou do navegador, ou manualmente no menu *Idioma*.
+- **91 idiomas** (90 na versão para Windows): escolhidos automaticamente pelo idioma do sistema ou do navegador, ou manualmente no menu *Idioma*.
 
 ## Como usar
 

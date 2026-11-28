@@ -12,12 +12,12 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LANGS = [
     "en", "zh-Hans", "zh-Hant", "ja", "ko",
     # Europe
-    "de", "fr", "es", "ca", "pt", "pt-PT", "it", "nl", "sv", "nb", "da", "fi",
-    "et", "lv", "lt", "pl", "cs", "sk", "hr", "sl", "hu", "ro", "el", "ru", "uk", "bg", "tr", "az", "kmr", "ka", "hy",
+    "de", "fr", "ht", "es", "ca", "pt", "pt-PT", "it", "nl", "sv", "nb", "da", "fi",
+    "et", "lv", "lt", "pl", "cs", "sk", "hr", "sl", "hu", "ro", "sq", "el", "ru", "uk", "bg", "tr", "az", "kmr", "ka", "hy",
     # Africa
-    "sw", "ha", "yo", "ig", "am", "om", "so", "rw", "mg", "sn", "zu", "xh",
+    "sw", "ha", "yo", "ig", "am", "ti", "om", "so", "rw", "mg", "ny", "sn", "zu", "xh",
     # Asia
-    "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
+    "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky", "ky-Arab", "tg", "uz", "vi", "th", "lo", "km", "my", "id", "ms", "fil",
     "hi", "mr", "ne", "pa", "gu", "bn", "as", "or", "ta", "te", "kn", "ml", "si",
     # right-to-left
     "ar", "he", "fa", "fa-AF", "ps", "ckb", "ur",
@@ -28,7 +28,7 @@ LANGS = [
 # Script / region variants (pa-Arab -> ur, az-IR -> fa, mn-CN -> zh-Hans, ...) are handled in the matchers.
 FALLBACK = {
     # Russian: former Soviet Union and the Russian Federation's republics
-    **dict.fromkeys(["be", "tg", "tk", "tt", "ba", "cv", "sah", "os", "ce", "av", "lez", "kbd", "ady",
+    **dict.fromkeys(["be", "tk", "tt", "ba", "cv", "sah", "os", "ce", "av", "lez", "kbd", "ady",
                      "udm", "kv", "myv", "mhr", "bua", "tyv", "xal", "gag"], "ru"),
     **dict.fromkeys(["sr", "bs", "cnr", "sh"], "hr"),
     "mk": "bg", "rue": "uk", "mo": "ro", "kaa": "uz",
@@ -39,7 +39,7 @@ FALLBACK = {
     **dict.fromkeys(["sc", "scn", "vec", "nap", "fur", "lij", "lmo", "pms"], "it"),
     **dict.fromkeys(["gl", "eu", "ast", "an", "lad", "gn", "qu", "quz", "ay"], "es"),
     "kea": "pt-PT",
-    **dict.fromkeys(["br", "oc", "co", "wa", "ht", "ln", "kg", "lua", "wo", "bm", "ff", "sg", "kab", "mfe"], "fr"),
+    **dict.fromkeys(["br", "oc", "co", "wa", "ln", "kg", "lua", "wo", "bm", "ff", "sg", "kab", "mfe"], "fr"),
     **dict.fromkeys(["ary", "arz", "arq", "ars", "apc", "acm", "ajp", "aeb", "afb", "ayl", "apd",
                      "ber", "zgh", "tzm", "shi", "rif"], "ar"),
     "yi": "he", "swc": "sw", "rn": "rw",
@@ -49,7 +49,7 @@ FALLBACK = {
     **dict.fromkeys(["bho", "mai", "awa", "mag", "hne", "raj", "mwr", "bgc", "doi", "kok", "sa", "brx", "sat"], "hi"),
     "new": "ne", "tcy": "kn",
     **dict.fromkeys(["syl", "bpy"], "bn"),
-    **dict.fromkeys(["lo", "nod", "tts"], "th"),
+    **dict.fromkeys(["nod", "tts"], "th"),
     **dict.fromkeys(["shn", "kac", "ksw", "mnw"], "my"),
     **dict.fromkeys(["jv", "su", "mad", "min", "ban", "ace", "bjn", "bug"], "id"),
     **dict.fromkeys(["ceb", "ilo", "hil", "war", "pam", "bik", "pag"], "fil"),

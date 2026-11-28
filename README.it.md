@@ -24,7 +24,7 @@ Il programma originale memorizzava i testi giapponesi in Shift-JIS, per cui most
 - **Dopo una risposta sbagliata** viene mostrato lo schema riprodotto (○ tono, ＿ silenzio), con un pulsante per riascoltarlo.
 - **Volume:** una finestra di regolazione con suono di prova, una modalità a tono continuo e una modalità «dati silenziosi» per verificare fruscii o rumori.
 - **Salva un tono come file WAVE:** 48 kHz, mono, 16 bit, 2 s, con dissolvenza facoltativa.
-- **85 lingue** (84 nella versione Windows): scelte automaticamente in base alla lingua del sistema o del browser, oppure a mano dal menu *Lingua*.
+- **91 lingue** (90 nella versione Windows): scelte automaticamente in base alla lingua del sistema o del browser, oppure a mano dal menu *Lingua*.
 
 ## Uso
 
