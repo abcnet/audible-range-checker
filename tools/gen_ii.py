@@ -5,7 +5,7 @@ is unchecked. Native speakers: fix the pinyin below, then run
     python tools/gen_ii.py i18n/ii.json
 
 Uncertain terms (mostly phonetic Chinese loans) are followed by their Chinese meaning in
-parentheses, e.g. ꀺꇐ（频率）, the first time they occur in each string (see GLOSS). Remove an
+parentheses, e.g. ꀺꇐ(频率), the first time they occur in each string (see GLOSS). Remove an
 entry from GLOSS once a native speaker has confirmed or replaced that term.
 """
 import json, re, sys, unicodedata
@@ -52,7 +52,7 @@ def c(s):
                     out += "".join(map(syl, key))
                     if zh not in seen:
                         seen.add(zh)
-                        out += "（" + zh + "）"
+                        out += "(" + zh + ")"
                     i += len(key)
                     break
             else:
@@ -77,9 +77,9 @@ R = {
   "M_VOLUME": "<yi lie>(&V)...",
   "M_AUTO": "<pi lu zy du bie>(&A)",
   "M_CONT": "<xie za pi lu> <lie su shy yi>(&C)",
-  "M_NOISE": "<wu shy shu ju> <bo fa>（<za yi jie cha>）(&N)",
+  "M_NOISE": "<wu shy shu ju> <bo fa>(<za yi jie cha>)(&N)",
   "M_LANG": "<hxop>(&L)",
-  "M_LANG_AUTO": "<zy du>（<xi tuo>）",
+  "M_LANG_AUTO": "<zy du>(<xi tuo>)",
   "M_HELP": "<ba zhu>(&H)",
   "M_USAGE": "<yo fa>(&U)",
   "M_ABOUT": "<go pi lu jie cha>(&A)...",
@@ -108,9 +108,9 @@ R = {
   "ST_PLAYING": "%d Hz <bo fa>… <xi xi go> .",
   "ST_ASK": "<ke hxe cy go>? 1-5 <a> (0 = <ap sse>) .",
   "ST_CORRECT": "<de>! %d Hz <nyi go> .",
-  "ST_WRONG": "<ap de>: %d Hz（<de li> %d <cy>） .",
+  "ST_WRONG": "<ap de>: %d Hz(<de li> %d <cy>) .",
   "ST_CONT": "%d Hz <lie su shy yi> <bo fa> .",
-  "ST_NOISE": "<wu shy shu ju> <bo fa>（<za yi go>）…",
+  "ST_NOISE": "<wu shy shu ju> <bo fa>(<za yi go>)…",
   "A_TITLE": "<de li>…",
   "A_MSG": "<ap de>! <shy yi> %d <cy> .",
   "A_GRP": "<bo fa> <shy yi>",
@@ -121,7 +121,7 @@ R = {
   "V_INFO": "<go jie cha> <kie shy> <cie> , <la ba> <huo> <e ji> <yi lie tie> .",
   "V_CUR": "<xie za yi lie>",
   "V_WARN": "<yi lie> <ga> <ta mu> .",
-  "V_HEADPHONES": "<e ji> <mu> .（手机、平板和笔记本电脑的内置扬声器会使高频失真，请使用耳机。）",
+  "V_HEADPHONES": "<e ji> <mu> .(手机、平板和笔记本电脑的内置扬声器会使高频失真，请使用耳机。)",
   "V_PLAY": "<shy yi bo fa>(&P)",
   "V_DONE": "<wa che>(&E)",
   "W_TITLE": "<shy yi> WAVE <vu jie mu>",
@@ -166,11 +166,11 @@ R = {
   ),
   "S_TRANSLATION": "<nuo su hxop> <fa yi>: Claude (Anthropic AI) . <zy be hxop> UI © MASUDA Yoshihiro .",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n（Web <ba>: macOS / Windows / iOS <lu la qi> <ne> <mu> .）",
+  "W_WEBNOTE": "\n\n(Web <ba>: macOS / Windows / iOS <lu la qi> <ne> <mu> .)",
   "B_SHARE": "<fa xie>",
   "T_SHARE": "<jie guo> <tu pie> <fa xie> .",
   "SH_TITLE": "<jie guo> <fa xie>",
-  "SH_NICK": "<mi> （<zy du> <xy ze>）",
+  "SH_NICK": "<mi> (<zy du> <xy ze>)",
   "SH_SAVE": "<tu pie> <ba cu>",
   "SH_COPY": "<tu pie> <fu zhy>",
   "SH_COPIED": "<tu pie> <fu zhy> <wa che> .",

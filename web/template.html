@@ -74,8 +74,18 @@ html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height
 html:lang(mn-Mong) .menu .items:not(:has(#langItems)) button { padding-block: 6px; padding-inline: 26px 10px; }
 html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 70px)); margin: 0; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
-html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number], html:lang(mn-Mong) #shareNick,
-html:lang(mn-Mong) #shareImg { writing-mode: horizontal-tb; }
+html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; }
+/* share dialog: a horizontal layout that fits a phone, with only the Mongolian words written vertically:
+   title column on the left; language list, image and nickname box on the right; buttons in a row below */
+html:lang(mn-Mong) #dlgShare { writing-mode: horizontal-tb; max-height: calc(100vh - 24px); }
+html:lang(mn-Mong) #dlgShare[open] { display: grid; grid-template-columns: auto auto; gap: 8px 10px;
+  grid-template-areas: "head lang" "head body" "act act"; align-items: start; }
+html:lang(mn-Mong) .sharehead { display: contents; }
+html:lang(mn-Mong) .sharehead h2 { grid-area: head; writing-mode: vertical-lr; }
+html:lang(mn-Mong) .sharehead .langsw { grid-area: lang; }
+html:lang(mn-Mong) .sharebody { grid-area: body; }
+html:lang(mn-Mong) #dlgShare .actions { grid-area: act; margin: 0; align-items: flex-start; }
+html:lang(mn-Mong) #dlgShare .btn { writing-mode: vertical-lr; padding: 8px 5px; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .pattern { padding-inline: 10px; }
 html:lang(mn-Mong) .small.age { writing-mode: vertical-lr; }   /* Mongolian words, not numbers */
 /* the volume slider runs vertically too: a horizontal one would take its whole length in width */
@@ -355,9 +365,11 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
       <select id="shareLang" aria-label="Language"></select>
     </label>
   </div>
-  <img id="shareImg" alt="">
-  <input type="text" id="shareNick" maxlength="24" autocomplete="off" data-ph="SH_NICK">
-  <div class="small" id="shareMsg" aria-live="polite"></div>
+  <div class="sharebody">
+    <img id="shareImg" alt="">
+    <input type="text" id="shareNick" maxlength="24" autocomplete="off" data-ph="SH_NICK">
+    <div class="small" id="shareMsg" aria-live="polite"></div>
+  </div>
   <div class="actions">
     <button class="btn" id="shareClose" data-s="W_CLOSE"></button>
     <span style="display:flex;gap:8px;flex-wrap:wrap">
