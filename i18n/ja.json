@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\n多言語対応の Unicode 版再実装です。\n\nオリジナル：可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\n効果音（正解／不正解）はオリジナルのプログラムから取り出したもので、著作権は原作者に帰属します。\n本プログラムは非公式の再実装であり、原作者とは関係ありません。",
   "S_TRANSLATION": "日本語の UI テキストの著作権は原作者（MASUDA Yoshihiro）に帰属します。その他の言語は Claude（Anthropic の AI）が翻訳しました。",
   "W_MACKEYS": "\n\n【Mac】Page Up = fn+↑、Page Down = fn+↓、Home = fn+←",
-  "W_WEBNOTE": "\n\n（Web 版：macOS / Windows / iOS のブラウザで動作します）"
+  "W_WEBNOTE": "\n\n（Web 版：macOS / Windows / iOS のブラウザで動作します）",
+  "B_SHARE": "シェア",
+  "T_SHARE": "結果の画像を作ってシェアします。",
+  "SH_TITLE": "結果をシェア",
+  "SH_NICK": "ニックネーム（任意）",
+  "SH_SAVE": "画像を保存",
+  "SH_COPY": "画像をコピー",
+  "SH_COPIED": "画像をコピーしました。",
+  "SH_MYAGE": "私の聴力年齢",
+  "SH_AGE": "%d～%d 歳",
+  "SH_AGEU": "%d 歳未満",
+  "SH_AGEO": "%d 歳以上",
+  "SH_SCAN": "スキャンして聴力をチェック",
+  "SH_ASK": "どこまで高い音が聞こえる？",
+  "SH_NOTE": "参考値です。医学的な診断ではありません。",
+  "SH_FILTER": "PNG 画像 (*.png)|*.png|"
 }

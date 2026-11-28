@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\n다국어 Unicode 재구현판입니다.\n\n원본: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\n효과음(정답 / 오답)은 원본 프로그램에서 가져왔으며, 저작권은 원작자에게 있습니다.\n이 프로그램은 비공식 재구현판으로, 원작자와는 관계가 없습니다.",
   "S_TRANSLATION": "한국어 번역: Claude(Anthropic의 AI). 일본어 UI 텍스트의 저작권은 원저작자 MASUDA Yoshihiro에게 있습니다.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(웹 버전: macOS, Windows, iOS의 브라우저에서 실행됩니다)"
+  "W_WEBNOTE": "\n\n(웹 버전: macOS, Windows, iOS의 브라우저에서 실행됩니다)",
+  "B_SHARE": "공유",
+  "T_SHARE": "결과 이미지를 만들어 공유합니다.",
+  "SH_TITLE": "결과 공유",
+  "SH_NICK": "닉네임(선택)",
+  "SH_SAVE": "이미지 저장",
+  "SH_COPY": "이미지 복사",
+  "SH_COPIED": "이미지를 복사했습니다.",
+  "SH_MYAGE": "나의 청력 나이",
+  "SH_AGE": "%d~%d세",
+  "SH_AGEU": "%d세 미만",
+  "SH_AGEO": "%d세 이상",
+  "SH_SCAN": "스캔해서 청력 테스트하기",
+  "SH_ASK": "얼마나 높은 소리까지 들리나요?",
+  "SH_NOTE": "참고용이며 의학적 진단이 아닙니다.",
+  "SH_FILTER": "PNG 이미지 (*.png)|*.png|"
 }

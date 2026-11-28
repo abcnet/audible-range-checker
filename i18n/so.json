@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nDib-u-dhis Unicode ah oo luqado badan leh.\n\nAsalka: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nCodadka saameynta (sax / khalad) waxaa laga soo qaatay barnaamijka asalka ah; xuquuqdooda waxaa iska leh qoraaga asalka ah.\nTani waa dib-u-dhis aan rasmi ahayn, mana xiriir la laha qoraaga asalka ah.",
   "S_TRANSLATION": "Tarjumaadda Soomaaliga waxaa sameeyay Claude (AI-ga Anthropic). Qoraalka interface-ka Jabbaanka © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Nooca webka: wuxuu ka shaqeeyaa browser-yada macOS, Windows iyo iOS)"
+  "W_WEBNOTE": "\n\n(Nooca webka: wuxuu ka shaqeeyaa browser-yada macOS, Windows iyo iOS)",
+  "B_SHARE": "Wadaag",
+  "T_SHARE": "Samee sawir natiijadaada si aad u wadaagto.",
+  "SH_TITLE": "Wadaag natiijadaada",
+  "SH_NICK": "Naanays (ikhtiyaari)",
+  "SH_SAVE": "Kaydi sawirka",
+  "SH_COPY": "Koobiyee sawirka",
+  "SH_COPIED": "Sawirka waa la koobiyeeyay.",
+  "SH_MYAGE": "Da'da maqalkayga",
+  "SH_AGE": "%d–%d sano",
+  "SH_AGEU": "Ka yar %d sano",
+  "SH_AGEO": "%d sano iyo ka badan",
+  "SH_SCAN": "Iskaan samee oo tijaabi maqalkaaga",
+  "SH_ASK": "Intee le'eg ayaad maqli kartaa?",
+  "SH_NOTE": "Tixraac keliya, ma aha baaritaan caafimaad.",
+  "SH_FILTER": "Sawir PNG (*.png)|*.png|"
 }

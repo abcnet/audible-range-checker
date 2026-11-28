@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gen_strings import FALLBACK, WEB_LANGS  # noqa: E402  (the exe's languages and fallbacks, plus web-only ones)
+import share_art  # noqa: E402  (QR code and faces for the share image)
 
 
 def main():
@@ -29,6 +30,8 @@ def main():
         html = f.read()
     html = html.replace("/*__LANGS__*/", dump(langs)).replace("/*__STRINGS__*/", dump(strings))
     html = html.replace("/*__FALLBACK__*/", dump(FALLBACK))
+    art = {"qr": ["".join(map(str, row)) for row in share_art.qr_matrix()], "faces": share_art.FACES}
+    html = html.replace("/*__ART__*/", dump(art))
     for name in ("correct", "wrong"):
         with open(os.path.join(ROOT, "src", "sounds", name + ".wav"), "rb") as f:
             html = html.replace(f"/*__SFX_{name}__*/", base64.b64encode(f.read()).decode("ascii"))

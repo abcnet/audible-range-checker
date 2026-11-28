@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nإعادة تنفيذ متعددة اللغات تدعم Unicode.\n\nالأصل: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nالمؤثرات الصوتية (صحيح / خطأ) مأخوذة من البرنامج الأصلي، وحقوق نشرها تعود إلى المؤلف الأصلي.\nهذه إعادة تنفيذ غير رسمية، ولا ترتبط بالمؤلف الأصلي.",
   "S_TRANSLATION": "الترجمة العربية: Claude (ذكاء اصطناعي من Anthropic). نصوص الواجهة اليابانية © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑، Page Down = fn+↓، Home = fn+←",
-  "W_WEBNOTE": "\n\n(إصدار الويب: يعمل في المتصفحات على macOS وWindows وiOS)"
+  "W_WEBNOTE": "\n\n(إصدار الويب: يعمل في المتصفحات على macOS وWindows وiOS)",
+  "B_SHARE": "مشاركة",
+  "T_SHARE": "أنشئ صورة لنتيجتك لمشاركتها.",
+  "SH_TITLE": "شارك نتيجتك",
+  "SH_NICK": "الاسم المستعار (اختياري)",
+  "SH_SAVE": "حفظ الصورة",
+  "SH_COPY": "نسخ الصورة",
+  "SH_COPIED": "تم نسخ الصورة.",
+  "SH_MYAGE": "عمر سمعي",
+  "SH_AGE": "%d-%d سنة",
+  "SH_AGEU": "أقل من %d سنة",
+  "SH_AGEO": "%d سنة فأكثر",
+  "SH_SCAN": "امسح الرمز لاختبار سمعك",
+  "SH_ASK": "إلى أي حدّ تسمع الأصوات الحادة؟",
+  "SH_NOTE": "للاسترشاد فقط، وليس تشخيصًا طبيًا.",
+  "SH_FILTER": "صورة PNG (*.png)|*.png|"
 }

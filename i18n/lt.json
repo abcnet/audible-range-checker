@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nDaugiakalbė Unicode pakartotinė realizacija.\n\nOriginalas: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nGarso efektai (teisingai / klaida) paimti iš originalios programos; jų autorių teisės priklauso originalo autoriui.\nTai neoficiali pakartotinė realizacija, nesusijusi su originalo autoriumi.",
   "S_TRANSLATION": "Vertimą į lietuvių kalbą atliko Claude (Anthropic dirbtinis intelektas). Japoniškas sąsajos tekstas © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Žiniatinklio versija: veikia naršyklėse macOS, Windows ir iOS sistemose)"
+  "W_WEBNOTE": "\n\n(Žiniatinklio versija: veikia naršyklėse macOS, Windows ir iOS sistemose)",
+  "B_SHARE": "Bendrinti",
+  "T_SHARE": "Sukurti rezultato paveikslėlį bendrinimui.",
+  "SH_TITLE": "Bendrinti rezultatą",
+  "SH_NICK": "Slapyvardis (neprivaloma)",
+  "SH_SAVE": "Išsaugoti paveikslėlį",
+  "SH_COPY": "Kopijuoti paveikslėlį",
+  "SH_COPIED": "Paveikslėlis nukopijuotas.",
+  "SH_MYAGE": "Mano klausos amžius",
+  "SH_AGE": "%d–%d m.",
+  "SH_AGEU": "Iki %d m.",
+  "SH_AGEO": "%d m. ir daugiau",
+  "SH_SCAN": "Nuskenuokite ir patikrinkite klausą",
+  "SH_ASK": "Kokius aukštus garsus girdite?",
+  "SH_NOTE": "Tik orientacinis, ne medicininė diagnozė.",
+  "SH_FILTER": "PNG paveikslėlis (*.png)|*.png|"
 }

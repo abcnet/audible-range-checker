@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nবহুভাষিক Unicode পুনর্নির্মাণ।\n\nমূল: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nশব্দ প্রভাবগুলি (সঠিক / ভুল) মূল প্রোগ্রাম থেকে নেওয়া; এগুলির কপিরাইট মূল লেখকের।\nএটি একটি অনানুষ্ঠানিক পুনর্নির্মাণ, মূল লেখকের সঙ্গে সম্পর্কিত নয়।",
   "S_TRANSLATION": "বাংলা অনুবাদ: Claude (Anthropic-এর AI)। জাপানি UI টেক্সট © MASUDA Yoshihiro।",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(ওয়েব সংস্করণ: macOS, Windows ও iOS-এর ব্রাউজারে চলে)"
+  "W_WEBNOTE": "\n\n(ওয়েব সংস্করণ: macOS, Windows ও iOS-এর ব্রাউজারে চলে)",
+  "B_SHARE": "শেয়ার করুন",
+  "T_SHARE": "শেয়ার করার জন্য ফলাফলের ছবি তৈরি করুন।",
+  "SH_TITLE": "আপনার ফলাফল শেয়ার করুন",
+  "SH_NICK": "ডাকনাম (ঐচ্ছিক)",
+  "SH_SAVE": "ছবি সংরক্ষণ করুন",
+  "SH_COPY": "ছবি কপি করুন",
+  "SH_COPIED": "ছবি কপি হয়েছে।",
+  "SH_MYAGE": "আমার শ্রবণ বয়স",
+  "SH_AGE": "%d–%d বছর",
+  "SH_AGEU": "%d বছরের কম",
+  "SH_AGEO": "%d বছর ও তার বেশি",
+  "SH_SCAN": "স্ক্যান করে আপনার শ্রবণশক্তি পরীক্ষা করুন",
+  "SH_ASK": "আপনি কত উঁচু শব্দ শুনতে পান?",
+  "SH_NOTE": "শুধু রেফারেন্সের জন্য, চিকিৎসাগত নির্ণয় নয়।",
+  "SH_FILTER": "PNG ছবি (*.png)|*.png|"
 }

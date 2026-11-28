@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nবহুভাষিক Unicode পুনৰ্নিৰ্মাণ।\n\nমূল: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nশব্দ প্ৰভাৱসমূহ (শুদ্ধ / ভুল) মূল প্ৰগ্ৰামৰ পৰা লোৱা হৈছে; সেইবোৰৰ স্বত্বাধিকাৰ মূল লেখকৰ।\nএইটো এটা অনানুষ্ঠানিক পুনৰ্নিৰ্মাণ, মূল লেখকৰ সৈতে সম্পৰ্কিত নহয়।",
   "S_TRANSLATION": "অসমীয়া অনুবাদ: Claude (Anthropic ৰ AI)। জাপানী UI পাঠ © MASUDA Yoshihiro।",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(ৱেব সংস্কৰণ: macOS, Windows আৰু iOS ৰ ব্ৰাউজাৰত চলে)"
+  "W_WEBNOTE": "\n\n(ৱেব সংস্কৰণ: macOS, Windows আৰু iOS ৰ ব্ৰাউজাৰত চলে)",
+  "B_SHARE": "শ্বেয়াৰ কৰক",
+  "T_SHARE": "শ্বেয়াৰ কৰিবলৈ ফলাফলৰ ছবি বনাওক।",
+  "SH_TITLE": "আপোনাৰ ফলাফল শ্বেয়াৰ কৰক",
+  "SH_NICK": "উপনাম (ঐচ্ছিক)",
+  "SH_SAVE": "ছবি সংৰক্ষণ কৰক",
+  "SH_COPY": "ছবি কপি কৰক",
+  "SH_COPIED": "ছবি কপি কৰা হ'ল।",
+  "SH_MYAGE": "মোৰ শ্ৰৱণ বয়স",
+  "SH_AGE": "%d–%d বছৰ",
+  "SH_AGEU": "%d বছৰৰ তলত",
+  "SH_AGEO": "%d বছৰ আৰু তাতকৈ বেছি",
+  "SH_SCAN": "স্কেন কৰি আপোনাৰ শ্ৰৱণশক্তি পৰীক্ষা কৰক",
+  "SH_ASK": "আপুনি কিমান ওখ শব্দ শুনিব পাৰে?",
+  "SH_NOTE": "কেৱল প্ৰসংগৰ বাবে, চিকিৎসা নিৰ্ণয় নহয়।",
+  "SH_FILTER": "PNG ছবি (*.png)|*.png|"
 }

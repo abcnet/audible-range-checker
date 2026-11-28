@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nHojii haaraa Unicode afaan hedduu.\n\nKan jalqabaa: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nSagaleewwan dabalataa (sirrii / dogoggora) sagantaa jalqabaa irraa fudhataman; mirgi abbummaa isaanii kan barreessaa jalqabaati.\nKun hojii haaraa kan ifatti hin beekamne yoo ta'u, barreessaa jalqabaa wajjin walitti dhufeenya hin qabu.",
   "S_TRANSLATION": "Hiikkaa Afaan Oromoo: Claude (AI Anthropic). Barreeffama UI Afaan Jaappaanii © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Gosa weebii: macOS, Windows fi iOS irratti biraawuzara keessatti hojjeta)"
+  "W_WEBNOTE": "\n\n(Gosa weebii: macOS, Windows fi iOS irratti biraawuzara keessatti hojjeta)",
+  "B_SHARE": "Qoodi",
+  "T_SHARE": "Bu'aa kee qooduuf suuraa uumi.",
+  "SH_TITLE": "Bu'aa kee qoodi",
+  "SH_NICK": "Maqaa masaraa (dirqama miti)",
+  "SH_SAVE": "Suuraa olkaa'i",
+  "SH_COPY": "Suuraa garagalchi",
+  "SH_COPIED": "Suuraan garagalfameera.",
+  "SH_MYAGE": "Umurii dhaga'uu koo",
+  "SH_AGE": "Waggaa %d–%d",
+  "SH_AGEU": "Waggaa %d gadi",
+  "SH_AGEO": "Waggaa %d fi isaa ol",
+  "SH_SCAN": "Iskaanii godhii dhaga'uu kee qori",
+  "SH_ASK": "Hammam ol dhageessa?",
+  "SH_NOTE": "Odeeffannoof qofa, qorannoo fayyaa miti.",
+  "SH_FILTER": "Suuraa PNG (*.png)|*.png|"
 }

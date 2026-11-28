@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nEen meertalige Unicode-herimplementatie.\n\nOrigineel: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nDe geluidseffecten (goed / fout) komen uit het originele programma; het auteursrecht daarop berust bij de oorspronkelijke auteur.\nDit is een onofficiële herimplementatie, niet verbonden aan de oorspronkelijke auteur.",
   "S_TRANSLATION": "Nederlandse vertaling door Claude (AI van Anthropic). De Japanse interfaceteksten zijn © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webversie: werkt in browsers op macOS, Windows en iOS)"
+  "W_WEBNOTE": "\n\n(Webversie: werkt in browsers op macOS, Windows en iOS)",
+  "B_SHARE": "Delen",
+  "T_SHARE": "Maak een afbeelding van je resultaat om te delen.",
+  "SH_TITLE": "Deel je resultaat",
+  "SH_NICK": "Bijnaam (optioneel)",
+  "SH_SAVE": "Afbeelding opslaan",
+  "SH_COPY": "Afbeelding kopiëren",
+  "SH_COPIED": "Afbeelding gekopieerd.",
+  "SH_MYAGE": "Mijn gehoorleeftijd",
+  "SH_AGE": "%d–%d jaar",
+  "SH_AGEU": "Jonger dan %d",
+  "SH_AGEO": "%d jaar en ouder",
+  "SH_SCAN": "Scan en test je gehoor",
+  "SH_ASK": "Hoe hoog kun jij horen?",
+  "SH_NOTE": "Alleen ter indicatie, geen medische diagnose.",
+  "SH_FILTER": "PNG-afbeelding (*.png)|*.png|"
 }

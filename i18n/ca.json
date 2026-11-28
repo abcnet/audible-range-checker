@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUna reimplementació Unicode multilingüe.\n\nOriginal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEls efectes de so (correcte / incorrecte) provenen del programa original; els drets d'autor pertanyen a l'autor original.\nAquesta és una reimplementació no oficial, sense cap vinculació amb l'autor original.",
   "S_TRANSLATION": "Traducció al català: Claude (IA d'Anthropic). Els textos japonesos de la interfície són © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Versió web: funciona en navegadors al macOS, Windows i iOS)"
+  "W_WEBNOTE": "\n\n(Versió web: funciona en navegadors al macOS, Windows i iOS)",
+  "B_SHARE": "Comparteix",
+  "T_SHARE": "Crea una imatge del resultat per compartir-la.",
+  "SH_TITLE": "Comparteix el resultat",
+  "SH_NICK": "Sobrenom (opcional)",
+  "SH_SAVE": "Desa la imatge",
+  "SH_COPY": "Copia la imatge",
+  "SH_COPIED": "Imatge copiada.",
+  "SH_MYAGE": "La meva edat auditiva",
+  "SH_AGE": "%d–%d anys",
+  "SH_AGEU": "Menys de %d anys",
+  "SH_AGEO": "%d anys o més",
+  "SH_SCAN": "Escaneja per provar la teva oïda",
+  "SH_ASK": "Fins a quins aguts sents?",
+  "SH_NOTE": "Només orientatiu, no és un diagnòstic mèdic.",
+  "SH_FILTER": "Imatge PNG (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nबहुभाषी Unicode पुनर्कार्यान्वयन।\n\nमूल: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nध्वनि प्रभाव (सही / गलत) मूल प्रोग्राम से लिए गए हैं; उनका कॉपीराइट मूल लेखक के पास है।\nयह एक अनौपचारिक पुनर्कार्यान्वयन है और मूल लेखक से संबद्ध नहीं है।",
   "S_TRANSLATION": "हिन्दी अनुवाद: Claude (Anthropic का AI)। जापानी UI पाठ © MASUDA Yoshihiro।",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(वेब संस्करण: macOS, Windows और iOS के ब्राउज़रों में चलता है)"
+  "W_WEBNOTE": "\n\n(वेब संस्करण: macOS, Windows और iOS के ब्राउज़रों में चलता है)",
+  "B_SHARE": "साझा करें",
+  "T_SHARE": "साझा करने के लिए अपने परिणाम की छवि बनाएँ।",
+  "SH_TITLE": "अपना परिणाम साझा करें",
+  "SH_NICK": "उपनाम (वैकल्पिक)",
+  "SH_SAVE": "छवि सहेजें",
+  "SH_COPY": "छवि कॉपी करें",
+  "SH_COPIED": "छवि कॉपी हो गई।",
+  "SH_MYAGE": "मेरी श्रवण आयु",
+  "SH_AGE": "%d–%d वर्ष",
+  "SH_AGEU": "%d वर्ष से कम",
+  "SH_AGEO": "%d वर्ष और अधिक",
+  "SH_SCAN": "स्कैन करके अपनी सुनने की क्षमता जाँचें",
+  "SH_ASK": "आप कितनी ऊँची आवाज़ सुन सकते हैं?",
+  "SH_NOTE": "केवल संदर्भ के लिए, चिकित्सीय निदान नहीं।",
+  "SH_FILTER": "PNG छवि (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nብብዙሕ ቋንቋታት ዝሰርሕ ሓድሽ ናይ Unicode ትግባረ።\n\nመበቆል: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nናይ ድምጺ ተጽዕኖታት (ቅኑዕ / ጌጋ) ካብቲ መበቆላዊ ፕሮግራም እዩ ተወሲዱ፤ መሰል ደራሲኡ ናይቲ መበቆላዊ ደራሲ እዩ።\nእዚ ወግዓዊ ዘይኮነ ሓድሽ ትግባረ እዩ፡ ምስቲ መበቆላዊ ደራሲ ድማ ርክብ የብሉን።",
   "S_TRANSLATION": "ትርጉም ትግርኛ ብ Claude (AI ናይ Anthropic)። ናይ ጃፓንኛ ጽሑፍ © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(ናይ ዌብ ቨርሽን: ኣብ macOS, Windows ከምኡ'ውን iOS ብራውዘራት ይሰርሕ)"
+  "W_WEBNOTE": "\n\n(ናይ ዌብ ቨርሽን: ኣብ macOS, Windows ከምኡ'ውን iOS ብራውዘራት ይሰርሕ)",
+  "B_SHARE": "ኣካፍል",
+  "T_SHARE": "ንምክፋል ናይ ውጽኢትካ ስእሊ ፍጠር።",
+  "SH_TITLE": "ውጽኢትካ ኣካፍል",
+  "SH_NICK": "ሳጓ ስም (ኣማራጺ)",
+  "SH_SAVE": "ስእሊ ዓቅብ",
+  "SH_COPY": "ስእሊ ቅዳሕ",
+  "SH_COPIED": "ስእሊ ተቐዲሑ።",
+  "SH_MYAGE": "ዕድመ ምስማዕ ናተይ",
+  "SH_AGE": "%d–%d ዓመት",
+  "SH_AGEU": "ትሕቲ %d ዓመት",
+  "SH_AGEO": "%d ዓመትን ልዕሊኡን",
+  "SH_SCAN": "ስካን ብምግባር ምስማዕካ ፈትሽ",
+  "SH_ASK": "ክሳብ ክንደይ ልዑል ትሰምዕ?",
+  "SH_NOTE": "ንመወከሲ ጥራይ፣ ሕክምናዊ መርመራ ኣይኮነን።",
+  "SH_FILTER": "PNG ስእሊ (*.png)|*.png|"
 }

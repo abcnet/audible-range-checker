@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nמימוש מחודש רב-לשוני התומך ב-Unicode.\n\nהמקור: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nאפקטי הקול (נכון / שגוי) לקוחים מהתוכנה המקורית; זכויות היוצרים עליהם שייכות למחבר המקורי.\nזהו מימוש מחודש לא רשמי, שאינו קשור למחבר המקורי.",
   "S_TRANSLATION": "התרגום לעברית: Claude (בינה מלאכותית של Anthropic). טקסט הממשק היפני © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(גרסת הרשת: פועלת בדפדפנים ב-macOS, Windows ו-iOS)"
+  "W_WEBNOTE": "\n\n(גרסת הרשת: פועלת בדפדפנים ב-macOS, Windows ו-iOS)",
+  "B_SHARE": "שיתוף",
+  "T_SHARE": "יצירת תמונה של התוצאה לשיתוף.",
+  "SH_TITLE": "שתפו את התוצאה",
+  "SH_NICK": "כינוי (לא חובה)",
+  "SH_SAVE": "שמירת תמונה",
+  "SH_COPY": "העתקת תמונה",
+  "SH_COPIED": "התמונה הועתקה.",
+  "SH_MYAGE": "גיל השמיעה שלי",
+  "SH_AGE": "%d-%d שנים",
+  "SH_AGEU": "מתחת לגיל %d",
+  "SH_AGEO": "גיל %d ומעלה",
+  "SH_SCAN": "סרקו כדי לבדוק את השמיעה",
+  "SH_ASK": "עד כמה גבוה אתם שומעים?",
+  "SH_NOTE": "לעיון בלבד, לא אבחנה רפואית.",
+  "SH_FILTER": "תמונת PNG (*.png)|*.png|"
 }

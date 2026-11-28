@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nEine mehrsprachige Unicode-Neuimplementierung.\n\nOriginal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nDie Soundeffekte (richtig / falsch) stammen aus dem Originalprogramm; das Urheberrecht daran liegt beim ursprünglichen Autor.\nDies ist eine inoffizielle Neuimplementierung ohne Verbindung zum ursprünglichen Autor.",
   "S_TRANSLATION": "Deutsche Übersetzung: Claude (KI von Anthropic). Die japanischen Oberflächentexte sind © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webversion: läuft in Browsern unter macOS, Windows und iOS)"
+  "W_WEBNOTE": "\n\n(Webversion: läuft in Browsern unter macOS, Windows und iOS)",
+  "B_SHARE": "Teilen",
+  "T_SHARE": "Ein Bild deines Ergebnisses zum Teilen erstellen.",
+  "SH_TITLE": "Ergebnis teilen",
+  "SH_NICK": "Spitzname (optional)",
+  "SH_SAVE": "Bild speichern",
+  "SH_COPY": "Bild kopieren",
+  "SH_COPIED": "Bild kopiert.",
+  "SH_MYAGE": "Mein Höralter",
+  "SH_AGE": "%d–%d Jahre",
+  "SH_AGEU": "Unter %d",
+  "SH_AGEO": "%d und älter",
+  "SH_SCAN": "Scannen und Gehör testen",
+  "SH_ASK": "Wie hoch kannst du hören?",
+  "SH_NOTE": "Nur zur Orientierung, keine medizinische Diagnose.",
+  "SH_FILTER": "PNG-Bild (*.png)|*.png|"
 }

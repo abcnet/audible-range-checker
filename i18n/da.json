@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nEn flersproget Unicode-genimplementering.\n\nOriginal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nLydeffekterne (rigtigt / forkert) stammer fra det originale program; ophavsretten til dem tilhører den oprindelige forfatter.\nDette er en uofficiel genimplementering uden tilknytning til den oprindelige forfatter.",
   "S_TRANSLATION": "Dansk oversættelse af Claude (AI fra Anthropic). De japanske brugerfladetekster er © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webversion: kører i browsere på macOS, Windows og iOS)"
+  "W_WEBNOTE": "\n\n(Webversion: kører i browsere på macOS, Windows og iOS)",
+  "B_SHARE": "Del",
+  "T_SHARE": "Lav et billede af dit resultat til deling.",
+  "SH_TITLE": "Del dit resultat",
+  "SH_NICK": "Kaldenavn (valgfrit)",
+  "SH_SAVE": "Gem billede",
+  "SH_COPY": "Kopiér billede",
+  "SH_COPIED": "Billedet er kopieret.",
+  "SH_MYAGE": "Min hørealder",
+  "SH_AGE": "%d–%d år",
+  "SH_AGEU": "Under %d år",
+  "SH_AGEO": "%d år og ældre",
+  "SH_SCAN": "Scan og test din hørelse",
+  "SH_ASK": "Hvor højt kan du høre?",
+  "SH_NOTE": "Kun vejledende, ikke en medicinsk diagnose.",
+  "SH_FILTER": "PNG-billede (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nRéimplémentation Unicode multilingue.\n\nOriginal : 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nLes effets sonores (bonne / mauvaise réponse) proviennent du programme original ; leurs droits d'auteur appartiennent à l'auteur original.\nCeci est une réimplémentation non officielle, sans lien avec l'auteur original.",
   "S_TRANSLATION": "Traduction française : Claude (IA d'Anthropic). Les textes japonais de l'interface sont © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Version web : fonctionne dans les navigateurs sous macOS, Windows et iOS)"
+  "W_WEBNOTE": "\n\n(Version web : fonctionne dans les navigateurs sous macOS, Windows et iOS)",
+  "B_SHARE": "Partager",
+  "T_SHARE": "Créer une image de votre résultat à partager.",
+  "SH_TITLE": "Partager le résultat",
+  "SH_NICK": "Surnom (facultatif)",
+  "SH_SAVE": "Enregistrer l'image",
+  "SH_COPY": "Copier l'image",
+  "SH_COPIED": "Image copiée.",
+  "SH_MYAGE": "Mon âge auditif",
+  "SH_AGE": "%d à %d ans",
+  "SH_AGEU": "Moins de %d ans",
+  "SH_AGEO": "%d ans et plus",
+  "SH_SCAN": "Scannez pour tester votre audition",
+  "SH_ASK": "Jusqu'où entendez-vous les aigus ?",
+  "SH_NOTE": "À titre indicatif, pas un diagnostic médical.",
+  "SH_FILTER": "Image PNG (*.png)|*.png|"
 }

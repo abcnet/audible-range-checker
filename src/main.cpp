@@ -11,17 +11,20 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <mmsystem.h>
+#include <gdiplus.h>
 #define __STRSAFE__NO_INLINE
 #include <strsafe.h>
 #include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <cwchar>
+#include <cwctype>
 #include <random>
 #include <string>
 #include <vector>
 #include "resource.h"
 #include "strings_gen.h"  // generated from i18n/*.json by tools/gen_strings.py
+#include "share_gen.h"    // QR code and faces for the share image, generated from tools/share_art.py
 
 #define APP_VERSION L"2.1"
 
@@ -69,6 +72,8 @@ static int NextFreq(int f) {
     return std::max(FMIN, std::min(FMAX, n));
 }
 static int g_total = 0, g_correct = 0, g_maxHeard = -1;
+static std::vector<int> g_fails;     // frequencies answered wrongly this round
+static bool g_autoShared = false;    // the share dialog has opened by itself this round
 static int g_volume = 50;
 static bool g_auto = true, g_cont = false, g_waiting = false;
 static int g_answerCount = 0;
@@ -261,8 +266,8 @@ static HFONT MakeFont(const wchar_t* face, int pt, int weight) {
     StringCchCopyW(lf.lfFaceName, LF_FACESIZE, face);
     return CreateFontIndirectW(&lf);
 }
-static void CreateFonts() {
-    const wchar_t* c = g_langs[g_lang].code;
+// UI font face and point size for a language
+static const wchar_t* FaceFor(const wchar_t* c, int* ptOut) {
     const wchar_t* face = L"Segoe UI";  // Latin, Cyrillic, Vietnamese, Arabic
     if (!wcscmp(c, L"zh-Hans")) face = FontExists(L"Microsoft YaHei UI") ? L"Microsoft YaHei UI" : L"Microsoft YaHei";
     if (!wcscmp(c, L"zh-Hant")) face = FontExists(L"Microsoft JhengHei UI") ? L"Microsoft JhengHei UI" : L"Microsoft JhengHei";
@@ -284,6 +289,12 @@ static void CreateFonts() {
     int pt = 9;
     if (!wcscmp(c, L"bo")) { face = L"Microsoft Himalaya"; pt = 14; }
     if (!wcscmp(c, L"ii")) { face = L"Microsoft Yi Baiti"; pt = 11; }  // Himalaya's glyphs are small for their size
+    if (ptOut) *ptOut = pt;
+    return face;
+}
+static void CreateFonts() {
+    int pt;
+    const wchar_t* face = FaceFor(g_langs[g_lang].code, &pt);
     g_fUI = MakeFont(face, pt, FW_NORMAL);
     g_fBig = MakeFont(L"Arial", 20, FW_BOLD);
     g_fMid = MakeFont(L"Arial", 14, FW_BOLD);
@@ -387,15 +398,19 @@ static void SetLtrText(int id, const wchar_t* s) {
 // Typical upper age for hearing frequency f: the age band whose median upper hearing limit (tone at about
 // 60 dB SPL, HDA 200 headphones) still reaches it, after Rodriguez Valiente et al. 2014 (Int J Audiol 53:531)
 // and Wang et al. 2021 (J Otolaryngol Head Neck Surg 50:52). Keep in sync with ageText() in web/template.html.
+// Age bands: 0 = 70 and over (up to 8000 Hz), 1 = 60-70, ..., 5 = 20-30, 6 = under 20 (above 18000 Hz).
+static int AgeBand(int f) {
+    static const int lim[] = {8000, 10000, 12500, 14500, 16500, 18000};
+    for (int i = 0; i < 6; i++)
+        if (f <= lim[i]) return i;
+    return 6;
+}
 static void SetAgeText(int id, int f) {
-    static const int lim[][2] = {{8000, 0}, {10000, 70}, {12500, 60}, {14500, 50}, {16500, 40}, {18000, 30}};
     wchar_t b[128] = L"";
     if (f > 0) {
-        int age = 20;
-        for (auto& l : lim)
-            if (f <= l[0]) { age = l[1]; break; }
-        if (age == 0) StringCchCopyW(b, 128, T(G_AGEALL));
-        else StringCchPrintfW(b, 128, T(G_AGE), age);
+        int band = AgeBand(f);
+        if (band == 0) StringCchCopyW(b, 128, T(G_AGEALL));
+        else StringCchPrintfW(b, 128, T(G_AGE), 80 - 10 * band);
     }
     SetWrappedText(g_hMain, id, b);
 }
@@ -509,6 +524,7 @@ static void ApplyLanguage() {
     SetItem(g_hMain, IDC_DK, B_DK);
     SetItem(g_hMain, IDC_G_MAX, G_MAX);
     SetItem(g_hMain, IDC_G_RATE, G_RATE);
+    SetItem(g_hMain, IDC_SHARE, B_SHARE);
     SetItem(g_hMain, IDC_RESET, B_RESET);
     SetItem(g_hMain, IDC_EXIT, B_EXIT);
     BuildMenu();
@@ -537,6 +553,7 @@ static void TipText(int id, wchar_t* b, size_t n) {
     }
     case IDC_DK:    StringCchCopyW(b, n, T(T_DK)); break;
     case IDC_RESET: StringCchCopyW(b, n, T(T_RESET)); break;
+    case IDC_SHARE: StringCchCopyW(b, n, T(T_SHARE)); break;
     case IDC_EXIT:  StringCchPrintfW(b, n, T(T_EXIT), T(S_APPNAME)); break;
     }
 }
@@ -545,7 +562,7 @@ static void CreateTooltips(HWND dlg) {
     g_hTip = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, NULL, WS_POPUP | TTS_ALWAYSTIP | TTS_NOPREFIX,
                              CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, dlg, NULL, g_hInst, NULL);
     static const int ids[] = {IDC_8K, IDC_16K, IDC_UP1K, IDC_DN1K, IDC_UP100, IDC_DN100, IDC_UP10, IDC_DN10,
-                              IDC_START, IDC_A1, IDC_A2, IDC_A3, IDC_A4, IDC_A5, IDC_DK, IDC_RESET, IDC_EXIT};
+                              IDC_START, IDC_A1, IDC_A2, IDC_A3, IDC_A4, IDC_A5, IDC_DK, IDC_SHARE, IDC_RESET, IDC_EXIT};
     for (int id : ids) {
         TOOLINFOW ti{};
         ti.cbSize = sizeof(ti);
@@ -751,6 +768,337 @@ static INT_PTR CALLBACK WaveProc(HWND h, UINT msg, WPARAM wp, LPARAM) {
     return FALSE;
 }
 
+// ---------------------------------------------------------------- share image
+// The hearing age is known once the highest correct frequency and the lowest failed one above it fall in the
+// same age band (or the highest correct one is above 18000 Hz). Same rules and layout as web/template.html.
+// The share dialog opens by itself once per round, when the hearing age is known and a failed frequency lies
+// at most 10 Hz above the highest correct one.
+static bool CloseFail() {
+    for (int f : g_fails)
+        if (f > g_maxHeard && f - g_maxHeard <= 10) return true;
+    return false;
+}
+static int HearingBand() {
+    if (g_maxHeard <= 0) return -1;
+    int hi = INT_MAX;
+    for (int f : g_fails)
+        if (f > g_maxHeard) hi = std::min(hi, f);
+    int b = AgeBand(g_maxHeard);
+    if (CloseFail()) return b;  // within 10 Hz is close enough, even right at a band boundary
+    return (hi == INT_MAX ? 6 : AgeBand(hi - 1)) == b ? b : -1;
+}
+
+static const int CARD_W = 1080, CARD_H = 1350;
+static const wchar_t* const SHARE_URL_SHORT = L"abcnet.github.io/audible-range-checker";
+static int g_shareLang = -1;       // card language (index into g_langs), kept for the session
+static HBITMAP g_card = NULL;      // 32-bit top-down DIB, CARD_W x CARD_H
+static void* g_cardBits = nullptr;
+
+static void AddSvgPath(Gdiplus::GraphicsPath& gp, const char* d) {
+    float x = 0, y = 0;
+    const char* p = d;
+    auto num = [&p]() { while (*p == ' ' || *p == ',') p++; char* e; float v = strtof(p, &e); p = e; return v; };
+    while (*p) {
+        char c = *p++;
+        if (c == 'M') { x = num(); y = num(); gp.StartFigure(); }
+        else if (c == 'L') { float nx = num(), ny = num(); gp.AddLine(x, y, nx, ny); x = nx; y = ny; }
+        else if (c == 'Q') {  // quadratic -> cubic Bezier
+            float qx = num(), qy = num(), nx = num(), ny = num();
+            gp.AddBezier(x, y, x + (qx - x) * 2 / 3, y + (qy - y) * 2 / 3, nx + (qx - nx) * 2 / 3, ny + (qy - ny) * 2 / 3, nx, ny);
+            x = nx; y = ny;
+        } else if (c == 'Z') gp.CloseFigure();
+    }
+}
+static void DrawFace(Gdiplus::Graphics& g, int band, float x, float y, float size) {
+    Gdiplus::Matrix old;
+    g.GetTransform(&old);
+    g.TranslateTransform(x, y);
+    g.ScaleTransform(size / 200, size / 200);
+    for (int i = 0; i < g_faceLen[band]; i++) {
+        const ArtShape& s = g_faces[band][i];
+        Gdiplus::GraphicsPath gp;
+        if (s.kind == 'c') gp.AddEllipse(s.a - s.c, s.b - s.c, 2 * s.c, 2 * s.c);
+        else if (s.kind == 'e') gp.AddEllipse(s.a - s.c, s.b - s.d, 2 * s.c, 2 * s.d);
+        else AddSvgPath(gp, s.path);
+        if (s.fill >> 24) { Gdiplus::SolidBrush br{Gdiplus::Color(s.fill)}; g.FillPath(&br, &gp); }
+        if ((s.stroke >> 24) && s.width > 0) {
+            Gdiplus::Pen pen(Gdiplus::Color(s.stroke), s.width);
+            pen.SetStartCap(Gdiplus::LineCapRound);
+            pen.SetEndCap(Gdiplus::LineCapRound);
+            pen.SetLineJoin(Gdiplus::LineJoinRound);
+            g.DrawPath(&pen, &gp);
+        }
+    }
+    g.SetTransform(&old);
+}
+static void FillRectColor(HDC dc, int x, int y, int w, int h, COLORREF c) {
+    RECT r{x, y, x + w, y + h};
+    HBRUSH b = CreateSolidBrush(c);
+    FillRect(dc, &r, b);
+    DeleteObject(b);
+}
+static void DrawQr(HDC dc, int x, int y, int mod) {  // with a 2-module quiet zone
+    FillRectColor(dc, x, y, (QR_SIZE + 4) * mod, (QR_SIZE + 4) * mod, RGB(255, 255, 255));
+    HBRUSH b = CreateSolidBrush(RGB(0x1d, 0x1d, 0x1f));
+    for (int r = 0; r < QR_SIZE; r++)
+        for (int c = 0; c < QR_SIZE; c++)
+            if (g_qr[r][c] == '1') {
+                RECT rc{x + (c + 2) * mod, y + (r + 2) * mod, x + (c + 3) * mod, y + (r + 3) * mod};
+                FillRect(dc, &rc, b);
+            }
+    DeleteObject(b);
+}
+// One line of text at baseline y, shrunk (down to 45 %) until it fits maxW. align: 0 = centre, 1 = start.
+static void CardText(HDC dc, const wchar_t* s, int x, int y, int px, COLORREF color, bool bold, int maxW, int align,
+                     const wchar_t* face, bool rtl) {
+    int n = (int)wcslen(s);
+    HFONT f = NULL;
+    for (int size = px;; size -= 2) {
+        if (f) DeleteObject(f);
+        f = CreateFontW(-size, 0, 0, 0, bold ? FW_BOLD : FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, ANTIALIASED_QUALITY, 0, face);
+        SelectObject(dc, f);
+        SIZE sz;
+        GetTextExtentPoint32W(dc, s, n, &sz);
+        if (sz.cx <= maxW || size <= px * 45 / 100) break;
+    }
+    UINT ta = TA_BASELINE | (align == 0 ? TA_CENTER : rtl ? TA_RIGHT : TA_LEFT) | (rtl ? TA_RTLREADING : 0);
+    SetTextAlign(dc, ta);
+    SetTextColor(dc, color);
+    ExtTextOutW(dc, x, y, rtl ? ETO_RTLREADING : 0, NULL, s, n, NULL);
+    SelectObject(dc, GetStockObject(DEFAULT_GUI_FONT));
+    DeleteObject(f);
+}
+static void RenderCard(const wchar_t* nick) {
+    if (!g_card) {
+        BITMAPINFO bi{};
+        bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
+        bi.bmiHeader.biWidth = CARD_W;
+        bi.bmiHeader.biHeight = -CARD_H;
+        bi.bmiHeader.biPlanes = 1;
+        bi.bmiHeader.biBitCount = 32;
+        g_card = CreateDIBSection(NULL, &bi, DIB_RGB_COLORS, &g_cardBits, NULL, 0);
+        if (!g_card) return;
+    }
+    const int L = g_shareLang;
+    auto t = [L](int id) { return g_str[id][L]; };
+    const bool rtl = g_langs[L].rtl;
+    int pt;
+    const wchar_t* face = FaceFor(g_langs[L].code, &pt);
+    auto sc = [pt](int px) { return px * std::max(pt, 9) / 9; };  // Tibetan and Yi fonts run small
+    const int W = CARD_W;
+    HDC dc = CreateCompatibleDC(NULL);
+    SetLayout(dc, 0);
+    HGDIOBJ oldBmp = SelectObject(dc, g_card);
+    SetBkMode(dc, TRANSPARENT);
+    FillRectColor(dc, 0, 0, CARD_W, CARD_H, RGB(255, 255, 255));
+    const COLORREF ink = RGB(0x1d, 0x1d, 0x1f), grey = RGB(0x5F, 0x5E, 0x5A);
+    int band = HearingBand();
+    CardText(dc, t(S_APPNAME), W / 2, 110, sc(60), ink, true, W - 120, 0, face, rtl);
+    wchar_t b[256];
+    if (band >= 0) {
+        {
+            Gdiplus::Graphics g(dc);
+            g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+            DrawFace(g, band, W / 2.0f - 220, 150, 440);
+        }
+        int y = 665;
+        if (*nick) { CardText(dc, nick, W / 2, y, 60, ink, true, W - 160, 0, face, rtl); y += 75; }
+        CardText(dc, t(SH_MYAGE), W / 2, y, sc(44), grey, false, W - 160, 0, face, rtl);
+        y += 115;
+        if (band == 6) StringCchPrintfW(b, 256, t(SH_AGEU), 20);
+        else if (band == 0) StringCchPrintfW(b, 256, t(SH_AGEO), 70);
+        else StringCchPrintfW(b, 256, t(SH_AGE), 70 - 10 * band, 80 - 10 * band);
+        CardText(dc, b, W / 2, y, sc(108), ink, true, W - 120, 0, face, rtl);
+        y += 50;
+        // left-to-right marks keep "9000 Hz" in order inside right-to-left text (GDI ignores U+2066 isolates)
+        StringCchPrintfW(b, 256, L"%ls: \x200E%d Hz\x200E", t(G_MAX), g_maxHeard);
+        HFONT pf = CreateFontW(-sc(38), 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, ANTIALIASED_QUALITY, 0, face);
+        SelectObject(dc, pf);
+        SIZE sz;
+        GetTextExtentPoint32W(dc, b, (int)wcslen(b), &sz);
+        SelectObject(dc, GetStockObject(DEFAULT_GUI_FONT));
+        DeleteObject(pf);
+        int pw = std::min(W - 120, (int)sz.cx + 60);
+        {
+            Gdiplus::Graphics g(dc);
+            g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+            Gdiplus::GraphicsPath gp;
+            float x0 = W / 2.0f - pw / 2.0f, r = 32;
+            gp.AddArc(x0, (float)y, r, r, 180, 90);
+            gp.AddArc(x0 + pw - r, (float)y, r, r, 270, 90);
+            gp.AddArc(x0 + pw - r, y + 64 - r, r, r, 0, 90);
+            gp.AddArc(x0, y + 64 - r, r, r, 90, 90);
+            gp.CloseFigure();
+            Gdiplus::SolidBrush br{Gdiplus::Color(0xFFE1F5EE)};
+            g.FillPath(&br, &gp);
+        }
+        CardText(dc, b, W / 2, y + 45, sc(38), RGB(0x0F, 0x6E, 0x56), false, pw - 40, 0, face, rtl);
+        FillRectColor(dc, 60, 1060, W - 120, 2, RGB(0xD3, 0xD1, 0xC7));
+        const int q = (QR_SIZE + 4) * 6, qx = rtl ? W - 70 - q : 70, tx = rtl ? qx - 36 : qx + q + 36;
+        DrawQr(dc, qx, 1090, 6);
+        CardText(dc, t(SH_SCAN), tx, 1180, sc(44), ink, true, W - 176 - q, 1, face, rtl);
+        CardText(dc, SHARE_URL_SHORT, tx, 1240, 30, grey, false, W - 176 - q, 1, L"Segoe UI", rtl);
+        CardText(dc, t(SH_NOTE), W / 2, 1325, sc(26), RGB(0x88, 0x87, 0x80), false, W - 120, 0, face, rtl);
+    } else {
+        CardText(dc, t(SH_ASK), W / 2, 200, sc(48), grey, false, W - 160, 0, face, rtl);
+        if (*nick) CardText(dc, nick, W / 2, 285, 56, ink, true, W - 160, 0, face, rtl);
+        DrawQr(dc, (W - (QR_SIZE + 4) * 16) / 2, 340, 16);
+        CardText(dc, t(SH_SCAN), W / 2, 1060, sc(52), ink, true, W - 120, 0, face, rtl);
+        CardText(dc, SHARE_URL_SHORT, W / 2, 1130, 36, grey, false, W - 120, 0, L"Segoe UI", false);
+    }
+    GdiFlush();
+    SelectObject(dc, oldBmp);
+    DeleteDC(dc);
+    BYTE* px = (BYTE*)g_cardBits;  // GDI text clears the alpha byte; make every pixel opaque
+    for (int i = 0; i < CARD_W * CARD_H; i++) px[i * 4 + 3] = 255;
+}
+
+static bool SaveCardPng(const wchar_t* path) {
+    static const CLSID png = {0x557CF406, 0x1A04, 0x11D3, {0x9A, 0x73, 0x00, 0x00, 0xF8, 0x1E, 0xF3, 0x2E}};
+    Gdiplus::Bitmap bmp(CARD_W, CARD_H, CARD_W * 4, PixelFormat32bppRGB, (BYTE*)g_cardBits);
+    return bmp.Save(path, &png, NULL) == Gdiplus::Ok;
+}
+static bool CopyCard(HWND owner) {  // CF_DIB, 24-bit bottom-up: what most programs paste
+    const int stride = CARD_W * 3;
+    HGLOBAL hg = GlobalAlloc(GMEM_MOVEABLE, sizeof(BITMAPINFOHEADER) + (SIZE_T)stride * CARD_H);
+    if (!hg) return false;
+    BYTE* p = (BYTE*)GlobalLock(hg);
+    BITMAPINFOHEADER bh{};
+    bh.biSize = sizeof(bh);
+    bh.biWidth = CARD_W;
+    bh.biHeight = CARD_H;
+    bh.biPlanes = 1;
+    bh.biBitCount = 24;
+    bh.biSizeImage = stride * CARD_H;
+    memcpy(p, &bh, sizeof(bh));
+    const BYTE* src = (const BYTE*)g_cardBits;
+    for (int y = 0; y < CARD_H; y++) {
+        BYTE* dst = p + sizeof(bh) + (SIZE_T)stride * (CARD_H - 1 - y);
+        const BYTE* s = src + (SIZE_T)CARD_W * 4 * y;
+        for (int x = 0; x < CARD_W; x++) memcpy(dst + x * 3, s + x * 4, 3);
+    }
+    GlobalUnlock(hg);
+    if (!OpenClipboard(owner)) { GlobalFree(hg); return false; }
+    EmptyClipboard();
+    bool ok = SetClipboardData(CF_DIB, hg) != NULL;
+    CloseClipboard();
+    if (!ok) GlobalFree(hg);
+    return ok;
+}
+static std::wstring StripMnemonic(const wchar_t* s) {
+    std::wstring r(s);
+    size_t i = r.find(L"(&");  // "言語(&L)" style
+    if (i != std::wstring::npos && i + 3 < r.size() && r[i + 3] == L')') {
+        r.erase(i, 4);
+        while (i > 0 && r[i - 1] == L' ') r.erase(--i, 1);
+    }
+    r.erase(std::remove(r.begin(), r.end(), L'&'), r.end());
+    return r;
+}
+
+static const UINT_PTR TIMER_SHARE = 3;
+static INT_PTR CALLBACK ShareProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
+    switch (msg) {
+    case WM_INITDIALOG: {
+        ApplyFont(h);
+        if (g_shareLang < 0) g_shareLang = g_lang;
+        SetWindowTextW(h, T(SH_TITLE));
+        std::wstring lab = L"\U0001F310 " + StripMnemonic(T(M_LANG));
+        SetDlgItemTextW(h, IDC_SH_GLOBE, lab.c_str());
+        HWND cb = GetDlgItem(h, IDC_SH_LANG);
+        for (int i = 0; i < LANG_COUNT; i++) SendMessageW(cb, CB_ADDSTRING, 0, (LPARAM)g_langs[i].name);
+        SendMessageW(cb, CB_SETCURSEL, g_shareLang, 0);
+        SendDlgItemMessageW(h, IDC_SH_NICK, EM_LIMITTEXT, 24, 0);
+        SendDlgItemMessageW(h, IDC_SH_NICK, EM_SETCUEBANNER, TRUE, (LPARAM)T(SH_NICK));
+        SetItem(h, IDC_SH_SAVE, SH_SAVE);
+        SetItem(h, IDC_SH_COPY, SH_COPY);
+        SetItem(h, IDCANCEL, W_CLOSE);
+        RenderCard(L"");
+        CenterOnOwnerOrScreen(h);
+        return TRUE;
+    }
+    case WM_DRAWITEM: {
+        DRAWITEMSTRUCT* di = (DRAWITEMSTRUCT*)lp;
+        if (di->CtlID != IDC_SH_IMG || !g_card) return FALSE;
+        if (GetLayout(di->hDC) & LAYOUT_RTL) SetLayout(di->hDC, LAYOUT_RTL | LAYOUT_BITMAPORIENTATIONPRESERVED);
+        RECT r = di->rcItem;  // fit the 4:5 card into the control (dialog units are not square)
+        FillRect(di->hDC, &r, GetSysColorBrush(COLOR_BTNFACE));
+        int w = r.right - r.left, hh = r.bottom - r.top;
+        if (w * CARD_H > hh * CARD_W) { int nw = hh * CARD_W / CARD_H; r.left += (w - nw) / 2; r.right = r.left + nw; }
+        else { int nh = w * CARD_H / CARD_W; r.top += (hh - nh) / 2; r.bottom = r.top + nh; }
+        HDC src = CreateCompatibleDC(di->hDC);
+        SetLayout(src, 0);
+        HGDIOBJ old = SelectObject(src, g_card);
+        SetStretchBltMode(di->hDC, HALFTONE);
+        SetBrushOrgEx(di->hDC, 0, 0, NULL);
+        StretchBlt(di->hDC, r.left, r.top, r.right - r.left, r.bottom - r.top, src, 0, 0, CARD_W, CARD_H, SRCCOPY);
+        SelectObject(src, old);
+        DeleteDC(src);
+        return TRUE;
+    }
+    case WM_TIMER:
+        if (wp == TIMER_SHARE) {
+            KillTimer(h, TIMER_SHARE);
+            wchar_t nick[32];
+            GetDlgItemTextW(h, IDC_SH_NICK, nick, 32);
+            std::wstring n(nick);
+            while (!n.empty() && iswspace(n.back())) n.pop_back();
+            while (!n.empty() && iswspace(n.front())) n.erase(0, 1);
+            RenderCard(n.c_str());
+            InvalidateRect(GetDlgItem(h, IDC_SH_IMG), NULL, FALSE);
+        }
+        return TRUE;
+    case WM_COMMAND:
+        switch (LOWORD(wp)) {
+        case IDC_SH_LANG:
+            if (HIWORD(wp) == CBN_SELCHANGE) {
+                int i = (int)SendDlgItemMessageW(h, IDC_SH_LANG, CB_GETCURSEL, 0, 0);
+                if (i >= 0) g_shareLang = i;
+                SetTimer(h, TIMER_SHARE, 1, NULL);
+            }
+            return TRUE;
+        case IDC_SH_NICK:
+            if (HIWORD(wp) == EN_CHANGE) SetTimer(h, TIMER_SHARE, 150, NULL);
+            return TRUE;
+        case IDC_SH_SAVE: {
+            SendMessageW(h, WM_TIMER, TIMER_SHARE, 0);  // apply a pending nickname change first
+            wchar_t filter[256];
+            StringCchCopyW(filter, 256, T(SH_FILTER));
+            for (wchar_t* q = filter; *q; q++) if (*q == L'|') *q = 0;
+            wchar_t path[MAX_PATH] = L"hearing-age.png";
+            OPENFILENAMEW ofn{};
+            ofn.lStructSize = sizeof(ofn);
+            ofn.hwndOwner = h;
+            ofn.lpstrFilter = filter;
+            ofn.lpstrFile = path;
+            ofn.nMaxFile = MAX_PATH;
+            ofn.lpstrDefExt = L"png";
+            ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+            if (!GetSaveFileNameW(&ofn)) return TRUE;
+            if (!SaveCardPng(path)) {
+                Msg(h, T(W_ERROPEN), MB_ICONERROR);
+            } else {
+                wchar_t m[MAX_PATH + 64];
+                StringCchPrintfW(m, MAX_PATH + 64, T(W_SAVED), path);
+                Msg(h, m, MB_ICONINFORMATION);
+            }
+            return TRUE;
+        }
+        case IDC_SH_COPY:
+            SendMessageW(h, WM_TIMER, TIMER_SHARE, 0);
+            SetDlgItemTextW(h, IDC_SH_MSG, CopyCard(h) ? T(SH_COPIED) : L"");
+            return TRUE;
+        case IDOK:
+        case IDCANCEL:
+            KillTimer(h, TIMER_SHARE);
+            EndDialog(h, IDOK);
+            return TRUE;
+        }
+        break;
+    }
+    return FALSE;
+}
+
 // ---------------------------------------------------------------- test logic
 static void SetFreq(int f) {
     if (g_waiting) return;
@@ -811,6 +1159,7 @@ static void Answer(int n) {
     g_waiting = false;
     g_total++;
     int f = g_freq;
+    if (n != g_answerCount) g_fails.push_back(f);
     if (n == g_answerCount) {
         g_correct++;
         if (f > g_maxHeard) g_maxHeard = f;
@@ -833,6 +1182,10 @@ static void Answer(int n) {
         }
         UpdateMain();
     }
+    if (!g_autoShared && g_maxHeard > 0 && CloseFail()) {
+        g_autoShared = true;
+        ModalDialog(IDD_SHARE, ShareProc);
+    }
 }
 
 static void ResetAll() {
@@ -845,6 +1198,8 @@ static void ResetAll() {
     ResetSteps();
     g_total = g_correct = 0;
     g_maxHeard = -1;
+    g_fails.clear();
+    g_autoShared = false;
     UpdateMenuChecks();
     SetStatus(ST_READY);
     UpdateMain();
@@ -927,6 +1282,7 @@ static INT_PTR CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         case IDC_A1: case IDC_A2: case IDC_A3: case IDC_A4: case IDC_A5: Answer(id - IDC_A1 + 1); break;
         case IDC_DK:    Answer(0); break;
         case IDC_RESET: ResetAll(); break;
+        case IDC_SHARE: if (!g_waiting) ModalDialog(IDD_SHARE, ShareProc); break;
         case IDC_EXIT: case IDM_EXIT: case IDCANCEL: DestroyWindow(h); break;
         case IDM_MKWAV:
             if (!g_waiting) {
@@ -1031,6 +1387,9 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nShow) {
                                   GetSystemMetrics(SM_CYICON), 0);
     g_iconSmall = (HICON)LoadImageW(hInst, MAKEINTRESOURCEW(IDI_APP), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
                                     GetSystemMetrics(SM_CYSMICON), 0);
+    Gdiplus::GdiplusStartupInput gdipIn;
+    ULONG_PTR gdipToken = 0;
+    Gdiplus::GdiplusStartup(&gdipToken, &gdipIn, NULL);
     LoadSettings();
     g_lang = ResolveLang(g_langSetting);
     SetProcessDefaultLayout(IsRtl() ? LAYOUT_RTL : 0);
@@ -1052,5 +1411,6 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nShow) {
     if (g_fUI) DeleteObject(g_fUI);
     if (g_fBig) DeleteObject(g_fBig);
     if (g_fMid) DeleteObject(g_fMid);
+    Gdiplus::GdiplusShutdown(gdipToken);
     return 0;
 }

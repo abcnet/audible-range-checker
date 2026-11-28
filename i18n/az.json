@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nÇoxdilli Unicode yenidən realizəsi.\n\nOrijinal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nSəs effektləri (düzgün / səhv) orijinal proqramdan götürülüb; onların müəllif hüquqları orijinal müəllifə məxsusdur.\nBu, orijinal müəlliflə əlaqəsi olmayan qeyri-rəsmi yenidən realizədir.",
   "S_TRANSLATION": "Azərbaycan dilinə tərcümə: Claude (Anthropic şirkətinin süni intellekti). Yapon dilindəki interfeys mətni © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Veb versiya: macOS, Windows və iOS brauzerlərində işləyir)"
+  "W_WEBNOTE": "\n\n(Veb versiya: macOS, Windows və iOS brauzerlərində işləyir)",
+  "B_SHARE": "Paylaş",
+  "T_SHARE": "Paylaşmaq üçün nəticənin şəklini yarat.",
+  "SH_TITLE": "Nəticəni paylaş",
+  "SH_NICK": "Ləqəb (istəyə bağlı)",
+  "SH_SAVE": "Şəkli saxla",
+  "SH_COPY": "Şəkli kopyala",
+  "SH_COPIED": "Şəkil kopyalandı.",
+  "SH_MYAGE": "Eşitmə yaşım",
+  "SH_AGE": "%d–%d yaş",
+  "SH_AGEU": "%d yaşdan aşağı",
+  "SH_AGEO": "%d yaş və yuxarı",
+  "SH_SCAN": "Skan et və eşitməni yoxla",
+  "SH_ASK": "Nə qədər yüksək səsləri eşidirsən?",
+  "SH_NOTE": "Yalnız istinad üçündür, tibbi diaqnoz deyil.",
+  "SH_FILTER": "PNG şəkli (*.png)|*.png|"
 }

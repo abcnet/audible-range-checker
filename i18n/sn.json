@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nKugadzirwazve kweUnicode kune mitauro yakawanda.\n\nYekutanga: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nMainzwi (zvakarurama / hazvina kururama) akatorwa kubva pachirongwa chekutanga; kodzero yawo ndeyemunyori wekutanga.\nUku kugadzirwazve kusiri kwepamutemo, uye hakuna hukama nemunyori wekutanga.",
   "S_TRANSLATION": "Shanduro yechiShona naClaude (AI yeAnthropic). Mavara echiJapanese © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Shanduro yewebhu: inoshanda mumabhurawuza pa-macOS, Windows ne-iOS)"
+  "W_WEBNOTE": "\n\n(Shanduro yewebhu: inoshanda mumabhurawuza pa-macOS, Windows ne-iOS)",
+  "B_SHARE": "Govera",
+  "T_SHARE": "Gadzira mufananidzo wemhedzisiro yako kuti ugovere.",
+  "SH_TITLE": "Govera mhedzisiro yako",
+  "SH_NICK": "Zita remadunhurirwa (kana uchida)",
+  "SH_SAVE": "Chengetedza mufananidzo",
+  "SH_COPY": "Kopa mufananidzo",
+  "SH_COPIED": "Mufananidzo wakopwa.",
+  "SH_MYAGE": "Zera rekunzwa kwangu",
+  "SH_AGE": "Makore %d–%d",
+  "SH_AGEU": "Pasi pemakore %d",
+  "SH_AGEO": "Makore %d zvichikwira",
+  "SH_SCAN": "Skena kuti uedze kunzwa kwako",
+  "SH_ASK": "Unonzwa kusvika papi?",
+  "SH_NOTE": "Kungotungamira chete, haisi ongororo yechiremba.",
+  "SH_FILTER": "Mufananidzo wePNG (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nਬਹੁ-ਭਾਸ਼ੀ Unicode ਮੁੜ-ਲਾਗੂਕਰਨ।\n\nਮੂਲ: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nਧੁਨੀ ਪ੍ਰਭਾਵ (ਸਹੀ / ਗਲਤ) ਮੂਲ ਪ੍ਰੋਗਰਾਮ ਤੋਂ ਲਏ ਗਏ ਹਨ; ਉਨ੍ਹਾਂ ਦਾ ਕਾਪੀਰਾਈਟ ਮੂਲ ਲੇਖਕ ਕੋਲ ਹੈ।\nਇਹ ਇੱਕ ਗ਼ੈਰ-ਅਧਿਕਾਰਤ ਮੁੜ-ਲਾਗੂਕਰਨ ਹੈ ਅਤੇ ਮੂਲ ਲੇਖਕ ਨਾਲ ਸੰਬੰਧਿਤ ਨਹੀਂ ਹੈ।",
   "S_TRANSLATION": "ਪੰਜਾਬੀ ਅਨੁਵਾਦ: Claude (Anthropic ਦਾ AI)। ਜਪਾਨੀ UI ਪਾਠ © MASUDA Yoshihiro।",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(ਵੈੱਬ ਸੰਸਕਰਣ: macOS, Windows ਅਤੇ iOS ਦੇ ਬ੍ਰਾਊਜ਼ਰਾਂ ਵਿੱਚ ਚੱਲਦਾ ਹੈ)"
+  "W_WEBNOTE": "\n\n(ਵੈੱਬ ਸੰਸਕਰਣ: macOS, Windows ਅਤੇ iOS ਦੇ ਬ੍ਰਾਊਜ਼ਰਾਂ ਵਿੱਚ ਚੱਲਦਾ ਹੈ)",
+  "B_SHARE": "ਸਾਂਝਾ ਕਰੋ",
+  "T_SHARE": "ਸਾਂਝਾ ਕਰਨ ਲਈ ਆਪਣੇ ਨਤੀਜੇ ਦੀ ਤਸਵੀਰ ਬਣਾਓ।",
+  "SH_TITLE": "ਆਪਣਾ ਨਤੀਜਾ ਸਾਂਝਾ ਕਰੋ",
+  "SH_NICK": "ਉਪਨਾਮ (ਵਿਕਲਪਿਕ)",
+  "SH_SAVE": "ਤਸਵੀਰ ਸੰਭਾਲੋ",
+  "SH_COPY": "ਤਸਵੀਰ ਕਾਪੀ ਕਰੋ",
+  "SH_COPIED": "ਤਸਵੀਰ ਕਾਪੀ ਹੋ ਗਈ।",
+  "SH_MYAGE": "ਮੇਰੀ ਸੁਣਨ ਦੀ ਉਮਰ",
+  "SH_AGE": "%d–%d ਸਾਲ",
+  "SH_AGEU": "%d ਸਾਲ ਤੋਂ ਘੱਟ",
+  "SH_AGEO": "%d ਸਾਲ ਅਤੇ ਵੱਧ",
+  "SH_SCAN": "ਸਕੈਨ ਕਰਕੇ ਆਪਣੀ ਸੁਣਨ ਸ਼ਕਤੀ ਜਾਂਚੋ",
+  "SH_ASK": "ਤੁਸੀਂ ਕਿੰਨੀ ਉੱਚੀ ਆਵਾਜ਼ ਸੁਣ ਸਕਦੇ ਹੋ?",
+  "SH_NOTE": "ਸਿਰਫ਼ ਹਵਾਲੇ ਲਈ, ਡਾਕਟਰੀ ਤਸ਼ਖ਼ੀਸ ਨਹੀਂ।",
+  "SH_FILTER": "PNG ਤਸਵੀਰ (*.png)|*.png|"
 }

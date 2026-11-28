@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nبازسازی چندزبانه با پشتیبانی از Unicode.\n\nنسخۀ اصلی: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nافکت‌های صوتی (درست / غلط) از برنامۀ اصلی گرفته شده‌اند و حق نشر آن‌ها مربوط به نویسندۀ اصلی است.\nاین یک بازسازی غیررسمی است و به نویسندۀ اصلی ارتباطی ندارد.",
   "S_TRANSLATION": "ترجمۀ دری: Claude (هوش مصنوعی Anthropic). متن رابط کاربر جاپانی © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑، Page Down = fn+↓، Home = fn+←",
-  "W_WEBNOTE": "\n\n(نسخۀ ویب: در براوزرهای macOS، Windows و iOS کار می‌کند)"
+  "W_WEBNOTE": "\n\n(نسخۀ ویب: در براوزرهای macOS، Windows و iOS کار می‌کند)",
+  "B_SHARE": "شریک‌سازی",
+  "T_SHARE": "برای شریک‌سازی، تصویر نتیجه را بسازید.",
+  "SH_TITLE": "نتیجهٔ تان را شریک بسازید",
+  "SH_NICK": "نام مستعار (اختیاری)",
+  "SH_SAVE": "ذخیرهٔ تصویر",
+  "SH_COPY": "کاپی تصویر",
+  "SH_COPIED": "تصویر کاپی شد.",
+  "SH_MYAGE": "سن شنوایی من",
+  "SH_AGE": "%d-%d سال",
+  "SH_AGEU": "زیر %d سال",
+  "SH_AGEO": "%d سال و بیشتر",
+  "SH_SCAN": "سکن کنید و شنوایی تان را بسنجید",
+  "SH_ASK": "تا چه اندازه صدای بلند را می‌شنوید؟",
+  "SH_NOTE": "تنها برای رهنمایی است، نه تشخیص طبی.",
+  "SH_FILTER": "تصویر PNG (*.png)|*.png|"
 }

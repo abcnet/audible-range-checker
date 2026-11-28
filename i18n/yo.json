@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nÀtúnkọ Unicode tí ó ní ọ̀pọ̀ èdè.\n\nÀkọ́kọ́: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nÀwọn ohùn ìpa (ó tọ́ / kò tọ́) ni a mú láti inú ètò àkọ́kọ́; ẹ̀tọ́ àdàkọ wọn jẹ́ ti òǹkọ̀wé àkọ́kọ́.\nÈyí jẹ́ àtúnkọ tí kì í ṣe ti oníṣẹ́, kò sì ní àjọṣe pẹ̀lú òǹkọ̀wé àkọ́kọ́.",
   "S_TRANSLATION": "Ìtumọ̀ Yorùbá: Claude (AI ti Anthropic). Ọ̀rọ̀ UI èdè Japanese © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Ẹ̀yà wẹ́ẹ̀bù: ń ṣiṣẹ́ nínú aṣàwákiri lórí macOS, Windows àti iOS)"
+  "W_WEBNOTE": "\n\n(Ẹ̀yà wẹ́ẹ̀bù: ń ṣiṣẹ́ nínú aṣàwákiri lórí macOS, Windows àti iOS)",
+  "B_SHARE": "Pín",
+  "T_SHARE": "Ṣe àwòrán èsì rẹ láti pín.",
+  "SH_TITLE": "Pín èsì rẹ",
+  "SH_NICK": "Orúkọ ìnagijẹ (àṣàyàn)",
+  "SH_SAVE": "Fi àwòrán pamọ́",
+  "SH_COPY": "Ṣe ẹ̀dà àwòrán",
+  "SH_COPIED": "A ti ṣe ẹ̀dà àwòrán.",
+  "SH_MYAGE": "Ọjọ́-orí ìgbọ́rọ̀ mi",
+  "SH_AGE": "Ọdún %d–%d",
+  "SH_AGEU": "Lábẹ́ ọdún %d",
+  "SH_AGEO": "Ọdún %d àti jù bẹ́ẹ̀ lọ",
+  "SH_SCAN": "Ṣàyẹ̀wò kóòdù láti dán ìgbọ́rọ̀ rẹ wò",
+  "SH_ASK": "Báwo ni o ṣe lè gbọ́ ohùn gíga tó?",
+  "SH_NOTE": "Fún ìtọ́kasí nìkan, kì í ṣe àyẹ̀wò ìṣègùn.",
+  "SH_FILTER": "Àwòrán PNG (*.png)|*.png|"
 }

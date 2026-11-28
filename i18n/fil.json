@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nIsang multilingual na Unicode reimplementation.\n\nOrihinal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nAng mga sound effect (tama / mali) ay kinuha mula sa orihinal na programa; ang copyright nito ay pag-aari ng orihinal na may-akda.\nIto ay isang hindi opisyal na reimplementation at walang kaugnayan sa orihinal na may-akda.",
   "S_TRANSLATION": "Salin sa Filipino ni Claude (AI ng Anthropic). Ang tekstong Hapones ng UI ay © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Web version: gumagana sa mga browser sa macOS, Windows at iOS)"
+  "W_WEBNOTE": "\n\n(Web version: gumagana sa mga browser sa macOS, Windows at iOS)",
+  "B_SHARE": "Ibahagi",
+  "T_SHARE": "Gumawa ng larawan ng resulta mo para ibahagi.",
+  "SH_TITLE": "Ibahagi ang resulta mo",
+  "SH_NICK": "Palayaw (opsyonal)",
+  "SH_SAVE": "I-save ang larawan",
+  "SH_COPY": "Kopyahin ang larawan",
+  "SH_COPIED": "Nakopya na ang larawan.",
+  "SH_MYAGE": "Edad ng pandinig ko",
+  "SH_AGE": "%d–%d taon",
+  "SH_AGEU": "Wala pang %d taon",
+  "SH_AGEO": "%d taon pataas",
+  "SH_SCAN": "I-scan para subukan ang pandinig mo",
+  "SH_ASK": "Gaano kataas ang naririnig mo?",
+  "SH_NOTE": "Para sa sanggunian lamang, hindi medikal na diyagnosis.",
+  "SH_FILTER": "Larawang PNG (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nایک کثیر لسانی Unicode ازسرِنو نفاذ۔\n\nاصل: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nصوتی اثرات (درست / غلط) اصل پروگرام سے لیے گئے ہیں؛ ان کے حقوقِ اشاعت اصل مصنف کے پاس ہیں۔\nیہ ایک غیر سرکاری ازسرِنو نفاذ ہے، جس کا اصل مصنف سے کوئی تعلق نہیں۔",
   "S_TRANSLATION": "اردو ترجمہ: Claude (Anthropic کی مصنوعی ذہانت)۔ جاپانی انٹرفیس کا متن © MASUDA Yoshihiro۔",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑، Page Down = fn+↓، Home = fn+←",
-  "W_WEBNOTE": "\n\n(ویب ورژن: macOS، Windows اور iOS کے براؤزرز میں چلتا ہے)"
+  "W_WEBNOTE": "\n\n(ویب ورژن: macOS، Windows اور iOS کے براؤزرز میں چلتا ہے)",
+  "B_SHARE": "شیئر کریں",
+  "T_SHARE": "شیئر کرنے کے لیے اپنے نتیجے کی تصویر بنائیں۔",
+  "SH_TITLE": "اپنا نتیجہ شیئر کریں",
+  "SH_NICK": "عرفیت (اختیاری)",
+  "SH_SAVE": "تصویر محفوظ کریں",
+  "SH_COPY": "تصویر کاپی کریں",
+  "SH_COPIED": "تصویر کاپی ہو گئی۔",
+  "SH_MYAGE": "میری سماعت کی عمر",
+  "SH_AGE": "%d-%d سال",
+  "SH_AGEU": "%d سال سے کم",
+  "SH_AGEO": "%d سال اور زیادہ",
+  "SH_SCAN": "اسکین کر کے اپنی سماعت جانچیں",
+  "SH_ASK": "آپ کتنی اونچی آواز سن سکتے ہیں؟",
+  "SH_NOTE": "صرف رہنمائی کے لیے، طبی تشخیص نہیں۔",
+  "SH_FILTER": "PNG تصویر (*.png)|*.png|"
 }

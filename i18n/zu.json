@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUkwakhiwa kabusha kwe-Unicode okunezilimi eziningi.\n\nOkwangempela: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nImisindo (elungile / engalungile) ithathwe ohlelweni lwangempela; ilungelo layo lobunikazi ngelombhali wangempela.\nLokhu kuwukwakhiwa kabusha okungekona okusemthethweni, futhi akuhlobene nombhali wangempela.",
   "S_TRANSLATION": "Ukuhumusha kwesiZulu nguClaude (i-AI ka-Anthropic). Umbhalo wesi-Japanese © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Inguqulo yewebhu: isebenza kuziphequluli ku-macOS, Windows ne-iOS)"
+  "W_WEBNOTE": "\n\n(Inguqulo yewebhu: isebenza kuziphequluli ku-macOS, Windows ne-iOS)",
+  "B_SHARE": "Yabelana",
+  "T_SHARE": "Dala isithombe somphumela wakho ukuze wabelane.",
+  "SH_TITLE": "Yabelana ngomphumela wakho",
+  "SH_NICK": "Isidlaliso (uma uthanda)",
+  "SH_SAVE": "Londoloza isithombe",
+  "SH_COPY": "Kopisha isithombe",
+  "SH_COPIED": "Isithombe sikopishiwe.",
+  "SH_MYAGE": "Iminyaka yokuzwa kwami",
+  "SH_AGE": "Iminyaka engu-%d–%d",
+  "SH_AGEU": "Ngaphansi kweminyaka engu-%d",
+  "SH_AGEO": "Iminyaka engu-%d nangaphezulu",
+  "SH_SCAN": "Skena ukuze uhlole ukuzwa kwakho",
+  "SH_ASK": "Uzwa kuze kube phezulu kangakanani?",
+  "SH_NOTE": "Okokwazisa kuphela, akukona ukuxilongwa kwezempilo.",
+  "SH_FILTER": "Isithombe se-PNG (*.png)|*.png|"
 }

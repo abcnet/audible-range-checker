@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nViacjazyčná reimplementácia v Unicode.\n\nOriginál: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nZvukové efekty (správne / nesprávne) pochádzajú z pôvodného programu; autorské práva k nim patria pôvodnému autorovi.\nIde o neoficiálnu reimplementáciu, ktorá nie je spojená s pôvodným autorom.",
   "S_TRANSLATION": "Slovenský preklad: Claude (AI spoločnosti Anthropic). Japonské texty rozhrania © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webová verzia: beží v prehliadačoch v systémoch macOS, Windows a iOS)"
+  "W_WEBNOTE": "\n\n(Webová verzia: beží v prehliadačoch v systémoch macOS, Windows a iOS)",
+  "B_SHARE": "Zdieľať",
+  "T_SHARE": "Vytvoriť obrázok výsledku na zdieľanie.",
+  "SH_TITLE": "Zdieľať výsledok",
+  "SH_NICK": "Prezývka (nepovinné)",
+  "SH_SAVE": "Uložiť obrázok",
+  "SH_COPY": "Kopírovať obrázok",
+  "SH_COPIED": "Obrázok skopírovaný.",
+  "SH_MYAGE": "Môj vek sluchu",
+  "SH_AGE": "%d–%d rokov",
+  "SH_AGEU": "Pod %d rokov",
+  "SH_AGEO": "%d rokov a viac",
+  "SH_SCAN": "Naskenujte a otestujte si sluch",
+  "SH_ASK": "Ako vysoko počujete?",
+  "SH_NOTE": "Len orientačné, nejde o lekársku diagnózu.",
+  "SH_FILTER": "Obrázok PNG (*.png)|*.png|"
 }

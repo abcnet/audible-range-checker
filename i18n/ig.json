@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nNdegharị Unicode nwere ọtụtụ asụsụ.\n\nNke mbụ: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nE si na mmemme mbụ were ụda mmetụta (ziri ezi / ezighị ezi); ikike nwebisiinka ha bụ nke onye dere ya na mbụ.\nNke a bụ ndegharị na-abụghị nke ọrụ, ọ nweghịkwa njikọ na onye dere ya na mbụ.",
   "S_TRANSLATION": "Nsụgharị Igbo: Claude (AI nke Anthropic). Ederede UI Japanese © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Ụdị weebụ: na-arụ ọrụ n'ihe nchọgharị na macOS, Windows na iOS)"
+  "W_WEBNOTE": "\n\n(Ụdị weebụ: na-arụ ọrụ n'ihe nchọgharị na macOS, Windows na iOS)",
+  "B_SHARE": "Kesaa",
+  "T_SHARE": "Mepụta foto nsonaazụ gị iji kesaa.",
+  "SH_TITLE": "Kesaa nsonaazụ gị",
+  "SH_NICK": "Aha njirimara (nhọrọ)",
+  "SH_SAVE": "Chekwaa foto",
+  "SH_COPY": "Detuo foto",
+  "SH_COPIED": "E detuola foto.",
+  "SH_MYAGE": "Afọ ịnụ ihe m",
+  "SH_AGE": "Afọ %d–%d",
+  "SH_AGEU": "N'okpuru afọ %d",
+  "SH_AGEO": "Afọ %d gaa n'elu",
+  "SH_SCAN": "Nyochaa koodu iji nwalee ịnụ ihe gị",
+  "SH_ASK": "Ruo ole ka ị nwere ike ịnụ?",
+  "SH_NOTE": "Maka ntụaka naanị, ọ bụghị nchọpụta ahụike.",
+  "SH_FILTER": "Foto PNG (*.png)|*.png|"
 }

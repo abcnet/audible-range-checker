@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nMitmekeelne Unicode'i taasteostus.\n\nOriginaal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nHeliefektid (õige / vale) on võetud originaalprogrammist; nende autoriõigus kuulub originaali autorile.\nSee on mitteametlik taasteostus, mis ei ole seotud originaali autoriga.",
   "S_TRANSLATION": "Eestikeelne tõlge: Claude (Anthropicu tehisintellekt). Jaapanikeelne kasutajaliidese tekst © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Veebiversioon: töötab brauserites macOS-, Windowsi ja iOS-i süsteemides)"
+  "W_WEBNOTE": "\n\n(Veebiversioon: töötab brauserites macOS-, Windowsi ja iOS-i süsteemides)",
+  "B_SHARE": "Jaga",
+  "T_SHARE": "Loo tulemusest pilt jagamiseks.",
+  "SH_TITLE": "Jaga oma tulemust",
+  "SH_NICK": "Hüüdnimi (valikuline)",
+  "SH_SAVE": "Salvesta pilt",
+  "SH_COPY": "Kopeeri pilt",
+  "SH_COPIED": "Pilt kopeeritud.",
+  "SH_MYAGE": "Minu kuulmisvanus",
+  "SH_AGE": "%d–%d aastat",
+  "SH_AGEU": "Alla %d aasta",
+  "SH_AGEO": "%d aastat ja vanem",
+  "SH_SCAN": "Skanni ja testi oma kuulmist",
+  "SH_ASK": "Kui kõrgeid helisid sa kuuled?",
+  "SH_NOTE": "Ainult suunav, mitte meditsiiniline diagnoos.",
+  "SH_FILTER": "PNG-pilt (*.png)|*.png|"
 }

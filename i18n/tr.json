@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nÇok dilli bir Unicode yeniden uygulaması.\n\nOrijinal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nSes efektleri (doğru / yanlış) orijinal programdan alınmıştır; telif hakları orijinal yazara aittir.\nBu, orijinal yazarla bağlantısı olmayan resmî olmayan bir yeniden uygulamadır.",
   "S_TRANSLATION": "Türkçe çeviri: Claude (Anthropic'in yapay zekâsı). Japonca arayüz metni © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Web sürümü: macOS, Windows ve iOS'taki tarayıcılarda çalışır)"
+  "W_WEBNOTE": "\n\n(Web sürümü: macOS, Windows ve iOS'taki tarayıcılarda çalışır)",
+  "B_SHARE": "Paylaş",
+  "T_SHARE": "Sonucunun paylaşılacak bir görselini oluştur.",
+  "SH_TITLE": "Sonucunu paylaş",
+  "SH_NICK": "Takma ad (isteğe bağlı)",
+  "SH_SAVE": "Görseli kaydet",
+  "SH_COPY": "Görseli kopyala",
+  "SH_COPIED": "Görsel kopyalandı.",
+  "SH_MYAGE": "İşitme yaşım",
+  "SH_AGE": "%d–%d yaş",
+  "SH_AGEU": "%d yaş altı",
+  "SH_AGEO": "%d yaş ve üzeri",
+  "SH_SCAN": "Tara ve işitmeni test et",
+  "SH_ASK": "Ne kadar tiz sesleri duyabiliyorsun?",
+  "SH_NOTE": "Yalnızca fikir verir, tıbbi teşhis değildir.",
+  "SH_FILTER": "PNG görseli (*.png)|*.png|"
 }

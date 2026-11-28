@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUtekelezaji mpya wa Unicode wenye lugha nyingi.\n\nAsili: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nMadoido ya sauti (sahihi / si sahihi) yamechukuliwa kutoka kwenye programu asili; hakimiliki yake ni ya mwandishi asili.\nHuu ni utekelezaji mpya usio rasmi, na hauhusiani na mwandishi asili.",
   "S_TRANSLATION": "Tafsiri ya Kiswahili na Claude (AI ya Anthropic). Maandishi ya kiolesura cha Kijapani © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Toleo la wavuti: linafanya kazi kwenye vivinjari vya macOS, Windows na iOS)"
+  "W_WEBNOTE": "\n\n(Toleo la wavuti: linafanya kazi kwenye vivinjari vya macOS, Windows na iOS)",
+  "B_SHARE": "Shiriki",
+  "T_SHARE": "Tengeneza picha ya matokeo yako ili kushiriki.",
+  "SH_TITLE": "Shiriki matokeo yako",
+  "SH_NICK": "Jina la utani (si lazima)",
+  "SH_SAVE": "Hifadhi picha",
+  "SH_COPY": "Nakili picha",
+  "SH_COPIED": "Picha imenakiliwa.",
+  "SH_MYAGE": "Umri wa usikivu wangu",
+  "SH_AGE": "Miaka %d–%d",
+  "SH_AGEU": "Chini ya miaka %d",
+  "SH_AGEO": "Miaka %d na zaidi",
+  "SH_SCAN": "Changanua ili kupima usikivu wako",
+  "SH_ASK": "Unaweza kusikia juu kiasi gani?",
+  "SH_NOTE": "Kwa marejeleo tu, si utambuzi wa kitabibu.",
+  "SH_FILTER": "Picha ya PNG (*.png)|*.png|"
 }

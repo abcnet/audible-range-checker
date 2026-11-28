@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nባለብዙ ቋንቋ የUnicode ዳግም ትግበራ።\n\nዋናው፦ 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nየድምፅ ውጤቶቹ (ትክክል / ስህተት) ከዋናው ፕሮግራም የተወሰዱ ናቸው፤ የቅጂ መብታቸው የዋናው ደራሲ ነው።\nይህ ይፋዊ ያልሆነ ዳግም ትግበራ ሲሆን ከዋናው ደራሲ ጋር ግንኙነት የለውም።",
   "S_TRANSLATION": "የአማርኛ ትርጉም በClaude (የAnthropic AI)። የጃፓንኛ በይነገጽ ጽሑፍ © MASUDA Yoshihiro።",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(የድር ስሪት፦ በmacOS፣ Windows እና iOS አሳሾች ላይ ይሠራል)"
+  "W_WEBNOTE": "\n\n(የድር ስሪት፦ በmacOS፣ Windows እና iOS አሳሾች ላይ ይሠራል)",
+  "B_SHARE": "አጋራ",
+  "T_SHARE": "ለማጋራት የውጤትዎን ምስል ይፍጠሩ።",
+  "SH_TITLE": "ውጤትዎን ያጋሩ",
+  "SH_NICK": "ቅጽል ስም (አማራጭ)",
+  "SH_SAVE": "ምስሉን አስቀምጥ",
+  "SH_COPY": "ምስሉን ቅዳ",
+  "SH_COPIED": "ምስሉ ተቀድቷል።",
+  "SH_MYAGE": "የመስማት እድሜዬ",
+  "SH_AGE": "%d–%d ዓመት",
+  "SH_AGEU": "ከ%d ዓመት በታች",
+  "SH_AGEO": "%d ዓመት እና ከዚያ በላይ",
+  "SH_SCAN": "ይቃኙ እና የመስማት ችሎታዎን ይፈትሹ",
+  "SH_ASK": "ምን ያህል ከፍ ያለ ድምፅ ይሰማዎታል?",
+  "SH_NOTE": "ለማጣቀሻ ብቻ፤ የሕክምና ምርመራ አይደለም።",
+  "SH_FILTER": "PNG ምስል (*.png)|*.png|"
 }

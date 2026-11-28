@@ -74,7 +74,8 @@ html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height
 html:lang(mn-Mong) .menu .items:not(:has(#langItems)) button { padding-block: 6px; padding-inline: 26px 10px; }
 html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 70px)); margin: 0; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
-html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; }
+html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number], html:lang(mn-Mong) #shareNick,
+html:lang(mn-Mong) #shareImg { writing-mode: horizontal-tb; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .pattern { padding-inline: 10px; }
 html:lang(mn-Mong) .small.age { writing-mode: vertical-lr; }   /* Mongolian words, not numbers */
 /* the volume slider runs vertically too: a horizontal one would take its whole length in width */
@@ -201,6 +202,16 @@ dialog .actions { display: flex; justify-content: space-between; gap: 8px; margi
 .legend { text-align: end; color: var(--muted); font-size: .88rem; margin-block-start: 8px; }
 .form { display: grid; grid-template-columns: auto 1fr; gap: 10px 10px; align-items: center; }
 .form input[type=text] { width: 8em; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+/* share dialog */
+.sharehead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 10px; }
+.sharehead h2 { margin: 0; }
+.sharehead .langsw { margin: 0; padding: 0; }
+.sharehead .langsw select { max-width: 11em; }
+#shareImg { display: block; width: min(300px, 68vw, 46vh); aspect-ratio: 4 / 5; margin: 0 auto 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; }
+#shareNick { display: block; width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); }
+#shareMsg { min-block-size: 1.3em; margin-block-start: 4px; }
 pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; overflow: auto; }
 @media (max-width: 440px) {
   .row.top, .row.res { grid-template-columns: 1fr; }
@@ -277,6 +288,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
 
   <div id="status" aria-live="polite"></div>
   <div class="bottom">
+    <button class="btn" id="share" data-s="B_SHARE" data-tip="share"></button>
     <button class="btn" id="reset" data-s="B_RESET" data-tip="reset"></button>
   </div>
 </main>
@@ -335,6 +347,27 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
   </div>
 </dialog>
 
+<dialog id="dlgShare">
+  <div class="sharehead">
+    <h2 data-s="SH_TITLE"></h2>
+    <label class="langsw" title="Language">
+      <span aria-hidden="true">🌐</span>
+      <select id="shareLang" aria-label="Language"></select>
+    </label>
+  </div>
+  <img id="shareImg" alt="">
+  <input type="text" id="shareNick" maxlength="24" autocomplete="off" data-ph="SH_NICK">
+  <div class="small" id="shareMsg" aria-live="polite"></div>
+  <div class="actions">
+    <button class="btn" id="shareClose" data-s="W_CLOSE"></button>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="shareSave" data-s="SH_SAVE"></button>
+      <button class="btn" id="shareCopy" data-s="SH_COPY"></button>
+      <button class="btn primary" id="shareGo" data-s="B_SHARE"></button>
+    </span>
+  </div>
+</dialog>
+
 <dialog id="dlgText">
   <pre class="help" id="textBody"></pre>
   <div class="actions" style="justify-content:flex-end">
@@ -348,6 +381,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
 const LANGS = /*__LANGS__*/;                   // [{code, name, rtl}]
 const STR = /*__STRINGS__*/;                   // id -> {code: text}
 const FALLBACK = /*__FALLBACK__*/;             // untranslated language -> supported code (tools/gen_strings.py)
+const ART = /*__ART__*/;                       // share image: {qr: rows of 0/1, faces: [[shape]]} (tools/share_art.py)
 // Effect sounds taken unchanged from the original 1.010 exe (src/sounds/*.wav), base64 WAV
 const SFX = { correct: "/*__SFX_correct__*/", wrong: "/*__SFX_wrong__*/" };
 const VERSION = "2.1";
@@ -546,12 +580,13 @@ function renderStatus() { const el = $("status"); el.textContent = status.id ? f
 // Typical upper age for hearing a frequency: the age band whose median upper hearing limit (tone at about
 // 60 dB SPL, HDA 200 headphones) still reaches it, after Rodriguez Valiente et al. 2014 (Int J Audiol 53:531)
 // and Wang et al. 2021 (J Otolaryngol Head Neck Surg 50:52). Keep in sync with AgeText() in src/main.cpp.
-const AGE_LIMITS = [[8000, 0], [10000, 70], [12500, 60], [14500, 50], [16500, 40], [18000, 30]];
+// Age bands: 0 = 70 and over (up to 8000 Hz), 1 = 60-70, ..., 5 = 20-30, 6 = under 20 (above 18000 Hz).
+const BAND_LIMITS = [8000, 10000, 12500, 14500, 16500, 18000];
+function ageBand(f) { const i = BAND_LIMITS.findIndex(lim => f <= lim); return i < 0 ? 6 : i; }
 function ageText(f) {
   if (f <= 0) return "";
-  const hit = AGE_LIMITS.find(([lim]) => f <= lim);
-  if (hit && !hit[1]) return T("G_AGEALL");
-  return fmt(T("G_AGE"), hit ? hit[1] : 20);
+  const b = ageBand(f);
+  return b ? fmt(T("G_AGE"), 80 - 10 * b) : T("G_AGEALL");
 }
 
 function update() {
@@ -582,6 +617,7 @@ function tipText(spec) {
     case "ans": return x === "1" ? T("T_ANS1") : fmt(T("T_ANSN"), +x, +x);
     case "dk": return T("T_DK");
     case "reset": return T("T_RESET");
+    case "share": return T("T_SHARE");
   }
   return "";
 }
@@ -603,6 +639,7 @@ function applyLanguage() {
   document.title = T("S_APPNAME");
   document.querySelectorAll("[data-s]").forEach(el => { el.textContent = plain(T(el.dataset.s)); });
   document.querySelectorAll("[data-tip]").forEach(el => { el.title = tipText(el.dataset.tip).replace(/\r\n/g, "\n"); });
+  document.querySelectorAll("[data-ph]").forEach(el => { el.placeholder = T(el.dataset.ph); });
   renderStatus();
   update();
 }
@@ -675,6 +712,7 @@ function answer(n) {
   stopSound(); clearTimeout(playTimer);
   waiting = false; total++;
   const f = freq;
+  if (n !== answerCount) fails.push(f);
   if (n === answerCount) {
     correct++;
     if (f > maxHeard) maxHeard = f;
@@ -690,14 +728,137 @@ function answer(n) {
     $("dlgAnswer").showModal();
   }
   update();
+  maybeAutoShare();
 }
 
 function resetAll() {
   stopSound(); clearTimeout(playTimer); clearTimeout(noiseTimer);
   waiting = false; cont = false; freq = START_FREQ; resetSteps(); total = correct = 0; maxHeard = -1;
+  fails = []; autoShared = false;
   setStatus("ST_READY");
   update();
 }
+
+// ------------------------------------------------------------ share image
+// The hearing age is known once the highest correct frequency and the lowest failed one above it fall in
+// the same age band (or the highest correct one is above 18000 Hz). The share dialog opens by itself once per
+// round, when the hearing age is known and a failed frequency lies at most 10 Hz above the highest correct one.
+const SHARE_URL = "https://abcnet.github.io/audible-range-checker/";
+let fails = [], autoShared = false, pendingShare = false, shareLang = null, shareFile = null, shareCanvas = null;
+function hearingBand() {
+  if (maxHeard <= 0) return -1;
+  const above = fails.filter(x => x > maxHeard);
+  const b = ageBand(maxHeard);
+  if (closeFail()) return b;   // within 10 Hz is close enough, even right at a band boundary
+  return (above.length ? ageBand(Math.min(...above) - 1) : 6) === b ? b : -1;
+}
+const closeFail = () => fails.some(x => x > maxHeard && x - maxHeard <= 10);
+function maybeAutoShare() {
+  if (autoShared || maxHeard <= 0 || !closeFail()) return;
+  autoShared = true;
+  if ($("dlgAnswer").open) pendingShare = true; else openShare();
+}
+const tFor = l => id => { const e = STR[id]; return (e && (e[l] || e.en)) || ""; };
+function bandAgeText(b, t) {
+  return b === 6 ? fmt(t("SH_AGEU"), 20) : b === 0 ? fmt(t("SH_AGEO"), 70) : fmt(t("SH_AGE"), 70 - 10 * b, 80 - 10 * b);
+}
+const argb = c => `rgba(${c >> 16 & 255},${c >> 8 & 255},${c & 255},${((c >>> 24) / 255).toFixed(3)})`;
+function drawFace(g, shapes, x, y, size) {
+  g.save(); g.translate(x, y); g.scale(size / 200, size / 200); g.lineCap = g.lineJoin = "round";
+  for (const s of shapes) {
+    let p = new Path2D(), fill, stroke = 0, w = 0;
+    if (s[0] === "c") { p.arc(s[1], s[2], s[3], 0, 2 * Math.PI); [fill, stroke, w] = s.slice(4); }
+    else if (s[0] === "e") { p.ellipse(s[1], s[2], s[3], s[4], 0, 0, 2 * Math.PI); fill = s[5]; }
+    else { p = new Path2D(s[1]); [fill, stroke, w] = s.slice(2); }
+    if (fill >>> 24) { g.fillStyle = argb(fill); g.fill(p); }
+    if (stroke >>> 24 && w) { g.strokeStyle = argb(stroke); g.lineWidth = w; g.stroke(p); }
+  }
+  g.restore();
+}
+function drawQr(g, x, y, mod) {                // with a 2-module quiet zone
+  const n = ART.qr.length;
+  g.fillStyle = "#fff"; g.fillRect(x, y, (n + 4) * mod, (n + 4) * mod);
+  g.fillStyle = "#1d1d1f";
+  ART.qr.forEach((row, r) => [...row].forEach((v, c) => { if (v === "1") g.fillRect(x + (c + 2) * mod, y + (r + 2) * mod, mod, mod); }));
+}
+// 1080 x 1350 (4:5) card in language l (traditional Mongolian is not offered: the card has no vertical layout).
+function drawCard(l) {
+  const t = tFor(l), rtl = !!(LANGS.find(x => x.code === l) || {}).rtl;
+  const W = 1080, H = 1350, cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const FONT = 'system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif';
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.direction = rtl ? "rtl" : "ltr";
+  const text = (s, x, y, px, color, bold, maxW, align = "center") => {
+    let size = px;
+    do g.font = `${bold ? 700 : 400} ${size}px ${FONT}`; while (g.measureText(s).width > maxW && (size -= 2) > px * 0.45);
+    g.textAlign = align; g.fillStyle = color; g.fillText(s, x, y);
+  };
+  const nick = $("shareNick").value.trim(), b = hearingBand(), url = SHARE_URL.replace(/^https:\/\/|\/$/g, "");
+  text(t("S_APPNAME"), W / 2, 110, 60, "#1d1d1f", true, W - 120);
+  if (b >= 0) {
+    drawFace(g, ART.faces[b], W / 2 - 220, 150, 440);
+    let y = 665;
+    if (nick) { text(nick, W / 2, y, 60, "#1d1d1f", true, W - 160); y += 75; }
+    text(t("SH_MYAGE"), W / 2, y, 44, "#5F5E5A", false, W - 160); y += 115;
+    text(bandAgeText(b, t), W / 2, y, 108, "#1d1d1f", true, W - 120); y += 50;
+    g.font = `400 38px ${FONT}`;
+    const pill = `${t("G_MAX")}: ⁦${maxHeard} Hz⁩`;   // isolated, or right-to-left text shows "Hz 9000"
+    const pw = Math.min(W - 120, g.measureText(pill).width + 60);
+    g.fillStyle = "#E1F5EE"; g.beginPath(); g.roundRect(W / 2 - pw / 2, y, pw, 64, 16); g.fill();
+    text(pill, W / 2, y + 45, 38, "#0F6E56", false, pw - 40);
+    g.fillStyle = "#D3D1C7"; g.fillRect(60, 1060, W - 120, 2);
+    const q = 222, qx = rtl ? W - 70 - q : 70, tx = rtl ? qx - 36 : qx + q + 36;
+    drawQr(g, qx, 1090, 6);
+    text(t("SH_SCAN"), tx, 1180, 44, "#1d1d1f", true, W - 176 - q, "start");
+    text(url, tx, 1240, 30, "#5F5E5A", false, W - 176 - q, "start");
+    text(t("SH_NOTE"), W / 2, 1325, 26, "#888780", false, W - 120);
+  } else {
+    text(t("SH_ASK"), W / 2, 200, 48, "#5F5E5A", false, W - 160);
+    if (nick) text(nick, W / 2, 285, 56, "#1d1d1f", true, W - 160);
+    drawQr(g, (W - 37 * 16) / 2, 340, 16);
+    text(t("SH_SCAN"), W / 2, 1060, 52, "#1d1d1f", true, W - 120);
+    text(url, W / 2, 1130, 36, "#5F5E5A", false, W - 120);
+  }
+  return cv;
+}
+function renderShare() {
+  shareCanvas = drawCard(shareLang);
+  $("shareImg").src = shareCanvas.toDataURL("image/png");
+  shareFile = null;
+  shareCanvas.toBlob(b => { shareFile = new File([b], "hearing-age.png", { type: "image/png" }); }, "image/png");
+}
+function openShare() {
+  pendingShare = false;
+  if (!shareLang) shareLang = lang === "mn-Mong" ? "zh-Hans" : lang;
+  $("shareLang").value = shareLang;
+  $("shareMsg").textContent = "";
+  $("shareCopy").hidden = !(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+  $("shareGo").hidden = !navigator.canShare;
+  renderShare();
+  if (!$("dlgShare").open) $("dlgShare").showModal();
+}
+LANGS.filter(l => l.code !== "mn-Mong").forEach(l => $("shareLang").appendChild(new Option(l.name, l.code)));
+$("shareLang").addEventListener("change", e => { shareLang = e.target.value; renderShare(); });
+$("shareNick").addEventListener("input", () => { clearTimeout(renderShare.t); renderShare.t = setTimeout(renderShare, 150); });
+$("shareSave").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = shareCanvas.toDataURL("image/png"); a.download = "hearing-age.png"; a.click();
+});
+$("shareCopy").addEventListener("click", () => {
+  const blob = new Promise(r => shareCanvas.toBlob(r, "image/png"));
+  navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])
+    .then(() => { $("shareMsg").textContent = T("SH_COPIED"); }, () => { $("shareMsg").textContent = ""; });
+});
+$("shareGo").addEventListener("click", () => {
+  const data = { files: shareFile ? [shareFile] : [], title: T("S_APPNAME"), text: SHARE_URL };
+  if (shareFile && navigator.canShare(data)) navigator.share(data).catch(() => {});
+  else navigator.share({ title: T("S_APPNAME"), url: SHARE_URL }).catch(() => {});
+});
+$("shareClose").addEventListener("click", () => $("dlgShare").close());
+$("share").addEventListener("click", () => { $("share").blur(); openShare(); });
+$("dlgAnswer").addEventListener("close", () => { if (pendingShare) openShare(); });
 
 // ------------------------------------------------------------ WAVE file (48 kHz, mono, 16-bit, 2 s)
 function readWaveFreq() {

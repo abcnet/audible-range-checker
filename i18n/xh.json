@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUkwenziwa kwakhona kwe-Unicode okuneelwimi ezininzi.\n\nEyokuqala: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nIziphumo zesandi (ichanekile / ayichanekanga) zithathwe kwinkqubo yokuqala; ilungelo lokushicilela lelombhali wokuqala.\nOku kukwenziwa kwakhona okungekho semthethweni, kwaye akunxulumananga nombhali wokuqala.",
   "S_TRANSLATION": "Inguqulelo yesiXhosa nguClaude (i-AI ka-Anthropic). Umbhalo wesiJapan © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Inguqulelo yewebhu: isebenza kwiibhrawuza kwi-macOS, Windows ne-iOS)"
+  "W_WEBNOTE": "\n\n(Inguqulelo yewebhu: isebenza kwiibhrawuza kwi-macOS, Windows ne-iOS)",
+  "B_SHARE": "Yabelana",
+  "T_SHARE": "Yenza umfanekiso weziphumo zakho ukuze wabelane.",
+  "SH_TITLE": "Yabelana ngeziphumo zakho",
+  "SH_NICK": "Igama lesiteketiso (ukuba uyathanda)",
+  "SH_SAVE": "Gcina umfanekiso",
+  "SH_COPY": "Kopa umfanekiso",
+  "SH_COPIED": "Umfanekiso ukhutshelwe.",
+  "SH_MYAGE": "Iminyaka yokuva kwam",
+  "SH_AGE": "Iminyaka eyi-%d–%d",
+  "SH_AGEU": "Ngaphantsi kweminyaka eyi-%d",
+  "SH_AGEO": "Iminyaka eyi-%d nangaphezulu",
+  "SH_SCAN": "Skena ukuze uvavanye ukuva kwakho",
+  "SH_ASK": "Uva ukuya phezulu kangakanani?",
+  "SH_NOTE": "Kungokwesalathiso kuphela, ayingoxilongo lwezonyango.",
+  "SH_FILTER": "Umfanekiso we-PNG (*.png)|*.png|"
 }

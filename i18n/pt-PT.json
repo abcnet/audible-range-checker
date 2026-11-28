@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUma reimplementação Unicode multilingue.\n\nOriginal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nOs efeitos sonoros (correto / errado) foram extraídos do programa original; os respetivos direitos de autor pertencem ao autor original.\nEsta é uma reimplementação não oficial, sem qualquer ligação ao autor original.",
   "S_TRANSLATION": "Tradução para português europeu: Claude (IA da Anthropic). Os textos em japonês da interface são © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Versão web: funciona em browsers no macOS, Windows e iOS)"
+  "W_WEBNOTE": "\n\n(Versão web: funciona em browsers no macOS, Windows e iOS)",
+  "B_SHARE": "Partilhar",
+  "T_SHARE": "Crie uma imagem do seu resultado para partilhar.",
+  "SH_TITLE": "Partilhe o seu resultado",
+  "SH_NICK": "Alcunha (opcional)",
+  "SH_SAVE": "Guardar imagem",
+  "SH_COPY": "Copiar imagem",
+  "SH_COPIED": "Imagem copiada.",
+  "SH_MYAGE": "A minha idade auditiva",
+  "SH_AGE": "%d–%d anos",
+  "SH_AGEU": "Menos de %d anos",
+  "SH_AGEO": "%d anos ou mais",
+  "SH_SCAN": "Leia o código para testar a sua audição",
+  "SH_ASK": "Até que agudos consegue ouvir?",
+  "SH_NOTE": "Apenas indicativo, não é um diagnóstico médico.",
+  "SH_FILTER": "Imagem PNG (*.png)|*.png|"
 }

@@ -10,6 +10,7 @@
 #define IDD_VOLUME      129
 #define IDD_ANSWER      138
 #define IDD_WAVE        143
+#define IDD_SHARE       150
 
 /* main dialog */
 #define IDC_G_CUR       1001
@@ -39,6 +40,7 @@
 #define IDC_RATECNT     1025
 #define IDC_CURAGE      1031
 #define IDC_MAXAGE      1032
+#define IDC_SHARE       1033
 #define IDC_STATUS      1026
 #define IDC_REPLAY      1030
 #define IDC_RESET       1027
@@ -68,6 +70,15 @@
 #define IDC_W_PREVIEW   1304
 #define IDC_W_CREATE    1305
 #define IDC_W_CLOSE     1306
+
+/* share dialog */
+#define IDC_SH_GLOBE    1401
+#define IDC_SH_LANG     1402
+#define IDC_SH_IMG      1403
+#define IDC_SH_NICK     1404
+#define IDC_SH_MSG      1405
+#define IDC_SH_SAVE     1406
+#define IDC_SH_COPY     1407
 
 /* menu */
 #define IDM_MKWAV       40001

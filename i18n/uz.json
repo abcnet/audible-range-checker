@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nKoʻp tilli Unicode qayta ishlanmasi.\n\nAsl dastur: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nTovush effektlari (toʻgʻri / xato) asl dasturdan olingan; ularning mualliflik huquqi asl muallifga tegishli.\nBu norasmiy qayta ishlanma boʻlib, asl muallif bilan bogʻliq emas.",
   "S_TRANSLATION": "Oʻzbekcha tarjima: Claude (Anthropic sunʼiy intellekti). Yaponcha interfeys matni © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Veb-versiya: macOS, Windows va iOS brauzerlarida ishlaydi)"
+  "W_WEBNOTE": "\n\n(Veb-versiya: macOS, Windows va iOS brauzerlarida ishlaydi)",
+  "B_SHARE": "Ulashish",
+  "T_SHARE": "Natijangiz rasmini ulashish uchun yarating.",
+  "SH_TITLE": "Natijani ulashing",
+  "SH_NICK": "Taxallus (ixtiyoriy)",
+  "SH_SAVE": "Rasmni saqlash",
+  "SH_COPY": "Rasmni nusxalash",
+  "SH_COPIED": "Rasm nusxalandi.",
+  "SH_MYAGE": "Eshitish yoshim",
+  "SH_AGE": "%d–%d yosh",
+  "SH_AGEU": "%d yoshdan kichik",
+  "SH_AGEO": "%d yosh va undan katta",
+  "SH_SCAN": "Skanerlang va eshitishingizni tekshiring",
+  "SH_ASK": "Qanchalik baland tovushni eshitasiz?",
+  "SH_NOTE": "Faqat ma'lumot uchun, tibbiy tashxis emas.",
+  "SH_FILTER": "PNG rasm (*.png)|*.png|"
 }

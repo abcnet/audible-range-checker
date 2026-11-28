@@ -135,6 +135,22 @@ T = dict(
     S_TRANSLATION="monggol orcigulg-a_yi `Claude` (`Anthropic`_un qimel oyun uqagan) qigsen. yapon UsUg © `MASUDA Yoshihiro`.",
     W_MACKEYS="\n\n[`Mac`] `Page Up = fn+`↑, `Page Down = fn+`↓, `Home = fn+`←",
     W_WEBNOTE="\n\n(sUljiy-e_yin qubilburi: `macOS`, `Windows`, `iOS`_un qOtUci_dUr ajillan-a)",
+    # share dialog; uncertain words carry a Chinese gloss in full-width brackets (upright in vertical text)
+    B_SHARE="qubiyaldaqu`（分享）`",
+    T_SHARE="Ur-e dUng_Un jiruq_i qubiyaldaqu_yin tulada Uiledkene`（生成结果图片）`.",
+    SH_TITLE="Ur-e dUng_iyen qubiyaldaqu`（分享结果）`",
+    SH_NICK="qoc-a nere`（昵称，可选）`",
+    SH_SAVE="jiruq qadagalaqu`（保存图片）`",
+    SH_COPY="jiruq quulaqu`（复制图片）`",
+    SH_COPIED="jiruq_i quulaba`（已复制）`.",
+    SH_MYAGE="minu sonosqul_un nasu`（听力年龄）`",
+    SH_AGE="%d–%d nasu",
+    SH_AGEU="%d nasun_aca dour-a",
+    SH_AGEO="%d ba tegUnece degegsi nasu",
+    SH_SCAN="unsigulju sonosqul_iyen xalga`（扫码测听力）`",
+    SH_ASK="ta yamar ondUr dagun sonosdag be?`（能听到多高？）`",
+    SH_NOTE="jObqen lablaga, emnelge_yin onusi bisi`（仅供参考，非医学诊断）`.",
+    SH_FILTER="`PNG` jiruq `(*.png)|*.png|`",
 )
 
 en = json.load(open(os.path.join(ROOT, "i18n", "en.json"), encoding="utf-8"))

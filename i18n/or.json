@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nବହୁଭାଷୀ Unicode ପୁନର୍ନିର୍ମାଣ।\n\nମୂଳ: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nଧ୍ୱନି ପ୍ରଭାବ (ସଠିକ / ଭୁଲ) ମୂଳ ପ୍ରୋଗ୍ରାମରୁ ନିଆଯାଇଛି; ସେଗୁଡ଼ିକର କପିରାଇଟ ମୂଳ ଲେଖକଙ୍କର।\nଏହା ଏକ ଅଣଆନୁଷ୍ଠାନିକ ପୁନର୍ନିର୍ମାଣ, ମୂଳ ଲେଖକଙ୍କ ସହ ସମ୍ପର୍କିତ ନୁହେଁ।",
   "S_TRANSLATION": "ଓଡ଼ିଆ ଅନୁବାଦ: Claude (Anthropic ର AI)। ଜାପାନୀ UI ପାଠ୍ୟ © MASUDA Yoshihiro।",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(ୱେବ ସଂସ୍କରଣ: macOS, Windows ଏବଂ iOS ର ବ୍ରାଉଜରରେ ଚାଲେ)"
+  "W_WEBNOTE": "\n\n(ୱେବ ସଂସ୍କରଣ: macOS, Windows ଏବଂ iOS ର ବ୍ରାଉଜରରେ ଚାଲେ)",
+  "B_SHARE": "ସେୟାର କରନ୍ତୁ",
+  "T_SHARE": "ସେୟାର କରିବାକୁ ଫଳାଫଳର ଛବି ତିଆରି କରନ୍ତୁ।",
+  "SH_TITLE": "ଆପଣଙ୍କ ଫଳାଫଳ ସେୟାର କରନ୍ତୁ",
+  "SH_NICK": "ଡାକନାମ (ଇଚ୍ଛାଧୀନ)",
+  "SH_SAVE": "ଛବି ସେଭ କରନ୍ତୁ",
+  "SH_COPY": "ଛବି କପି କରନ୍ତୁ",
+  "SH_COPIED": "ଛବି କପି ହେଲା।",
+  "SH_MYAGE": "ମୋର ଶ୍ରବଣ ବୟସ",
+  "SH_AGE": "%d–%d ବର୍ଷ",
+  "SH_AGEU": "%d ବର୍ଷରୁ କମ୍",
+  "SH_AGEO": "%d ବର୍ଷ ଓ ଅଧିକ",
+  "SH_SCAN": "ସ୍କାନ କରି ଆପଣଙ୍କ ଶ୍ରବଣଶକ୍ତି ପରୀକ୍ଷା କରନ୍ତୁ",
+  "SH_ASK": "ଆପଣ କେତେ ଉଚ୍ଚ ଶବ୍ଦ ଶୁଣିପାରନ୍ତି?",
+  "SH_NOTE": "କେବଳ ସନ୍ଦର୍ଭ ପାଇଁ, ଚିକିତ୍ସା ନିଦାନ ନୁହେଁ।",
+  "SH_FILTER": "PNG ଛବି (*.png)|*.png|"
 }

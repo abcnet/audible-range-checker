@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nJinûveçêkirineke pirzimanî ya Unicode.\n\nOrîjînal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEfektên dengî (rast / şaş) ji bernameya orîjînal hatine girtin; mafên wan ên weşanê aîdî nivîskarê orîjînal in.\nEv jinûveçêkirineke nefermî ye û bi nivîskarê orîjînal re têkildar nîne.",
   "S_TRANSLATION": "Wergera kurmancî: Claude (zekaya çêkirî ya Anthropic). Nivîsa navrûya japonî © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Guhertoya webê: di gerokên macOS, Windows û iOS de dixebite)"
+  "W_WEBNOTE": "\n\n(Guhertoya webê: di gerokên macOS, Windows û iOS de dixebite)",
+  "B_SHARE": "Parve bike",
+  "T_SHARE": "Ji bo parvekirinê wêneyê encamê çêke.",
+  "SH_TITLE": "Encama xwe parve bike",
+  "SH_NICK": "Nasnav (vebijarkî)",
+  "SH_SAVE": "Wêneyê tomar bike",
+  "SH_COPY": "Wêneyê kopî bike",
+  "SH_COPIED": "Wêne hate kopîkirin.",
+  "SH_MYAGE": "Temenê bihîstina min",
+  "SH_AGE": "%d–%d salî",
+  "SH_AGEU": "Di bin %d salî de",
+  "SH_AGEO": "%d salî û zêdetir",
+  "SH_SCAN": "Skan bike û bihîstina xwe biceribîne",
+  "SH_ASK": "Tu çiqas bilind dibihîzî?",
+  "SH_NOTE": "Tenê ji bo agahiyê ye, ne teşhîsa bijîşkî ye.",
+  "SH_FILTER": "Wêneyê PNG (*.png)|*.png|"
 }

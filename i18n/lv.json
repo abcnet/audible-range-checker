@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nDaudzvalodu Unicode atkārtota realizācija.\n\nOriģināls: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nSkaņas efekti (pareizi / kļūda) ir ņemti no oriģinālās programmas; to autortiesības pieder oriģināla autoram.\nŠī ir neoficiāla atkārtota realizācija, kas nav saistīta ar oriģināla autoru.",
   "S_TRANSLATION": "Tulkojumu latviešu valodā veica Claude (Anthropic mākslīgais intelekts). Japāņu saskarnes teksts © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Tīmekļa versija: darbojas pārlūkprogrammās macOS, Windows un iOS sistēmās)"
+  "W_WEBNOTE": "\n\n(Tīmekļa versija: darbojas pārlūkprogrammās macOS, Windows un iOS sistēmās)",
+  "B_SHARE": "Kopīgot",
+  "T_SHARE": "Izveidot rezultāta attēlu kopīgošanai.",
+  "SH_TITLE": "Kopīgot rezultātu",
+  "SH_NICK": "Segvārds (neobligāti)",
+  "SH_SAVE": "Saglabāt attēlu",
+  "SH_COPY": "Kopēt attēlu",
+  "SH_COPIED": "Attēls nokopēts.",
+  "SH_MYAGE": "Mans dzirdes vecums",
+  "SH_AGE": "%d–%d gadi",
+  "SH_AGEU": "Jaunāks par %d",
+  "SH_AGEO": "%d gadi un vairāk",
+  "SH_SCAN": "Skenē un pārbaudi dzirdi",
+  "SH_ASK": "Cik augstas skaņas tu dzirdi?",
+  "SH_NOTE": "Tikai orientējoši, nav medicīniska diagnoze.",
+  "SH_FILTER": "PNG attēls (*.png)|*.png|"
 }

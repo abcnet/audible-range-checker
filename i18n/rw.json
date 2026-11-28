@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nIsubiramo rya Unicode rifite indimi nyinshi.\n\nUmwimerere: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nAmajwi (ni byo / si byo) yakuwe muri porogaramu y'umwimerere; uburenganzira bwayo ni ubw'umwanditsi w'umwimerere.\nIri ni isubiramo ritemewe ku mugaragaro, kandi ntaho rihuriye n'umwanditsi w'umwimerere.",
   "S_TRANSLATION": "Ubusemuzi bw'Ikinyarwanda bwakozwe na Claude (AI ya Anthropic). Inyandiko z'Ikiyapani © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Verisiyo ya interineti: ikora muri mushakisha kuri macOS, Windows na iOS)"
+  "W_WEBNOTE": "\n\n(Verisiyo ya interineti: ikora muri mushakisha kuri macOS, Windows na iOS)",
+  "B_SHARE": "Sangiza",
+  "T_SHARE": "Kora ifoto y'igisubizo cyawe ngo usangize.",
+  "SH_TITLE": "Sangiza igisubizo cyawe",
+  "SH_NICK": "Izina ry'irihimbano (si ngombwa)",
+  "SH_SAVE": "Bika ifoto",
+  "SH_COPY": "Kopera ifoto",
+  "SH_COPIED": "Ifoto yakoperwe.",
+  "SH_MYAGE": "Imyaka y'iyumva ryanjye",
+  "SH_AGE": "Imyaka %d–%d",
+  "SH_AGEU": "Munsi y'imyaka %d",
+  "SH_AGEO": "Imyaka %d no hejuru",
+  "SH_SCAN": "Sikana ugerageze iyumva ryawe",
+  "SH_ASK": "Wumva amajwi ari hejuru angana iki?",
+  "SH_NOTE": "Ni ukwifashisha gusa, si isuzuma ry'ubuvuzi.",
+  "SH_FILTER": "Ifoto ya PNG (*.png)|*.png|"
 }

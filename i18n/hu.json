@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nTöbbnyelvű Unicode-újraimplementáció.\n\nEredeti: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nA hangeffektusok (helyes / hibás) az eredeti programból származnak; szerzői joguk az eredeti szerzőt illeti.\nEz egy nem hivatalos újraimplementáció, amely nem áll kapcsolatban az eredeti szerzővel.",
   "S_TRANSLATION": "Magyar fordítás: Claude (az Anthropic MI-je). A japán felületszövegek © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webes változat: böngészőben fut macOS, Windows és iOS rendszeren)"
+  "W_WEBNOTE": "\n\n(Webes változat: böngészőben fut macOS, Windows és iOS rendszeren)",
+  "B_SHARE": "Megosztás",
+  "T_SHARE": "Kép készítése az eredményről megosztáshoz.",
+  "SH_TITLE": "Eredmény megosztása",
+  "SH_NICK": "Becenév (nem kötelező)",
+  "SH_SAVE": "Kép mentése",
+  "SH_COPY": "Kép másolása",
+  "SH_COPIED": "Kép másolva.",
+  "SH_MYAGE": "Hallásom kora",
+  "SH_AGE": "%d–%d év",
+  "SH_AGEU": "%d év alatt",
+  "SH_AGEO": "%d év és felette",
+  "SH_SCAN": "Szkenneld be, és teszteld a hallásod",
+  "SH_ASK": "Milyen magas hangot hallasz?",
+  "SH_NOTE": "Csak tájékoztató jellegű, nem orvosi diagnózis.",
+  "SH_FILTER": "PNG-kép (*.png)|*.png|"
 }

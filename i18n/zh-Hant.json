@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\n多語言 Unicode 重製版。\n\n原版：可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\n音效（答對 / 答錯）取自原版程式，著作權歸原作者所有。\n本程式為非官方的重新實作，與原作者無關。",
   "S_TRANSLATION": "中文文字由 Claude（Anthropic 的 AI）翻譯。日文介面文字著作權屬於原作者 MASUDA Yoshihiro。",
   "W_MACKEYS": "\n\n【Mac】Page Up = fn+↑，Page Down = fn+↓，Home = fn+←",
-  "W_WEBNOTE": "\n\n（網頁版，可在 macOS / Windows / iOS 的瀏覽器中執行）"
+  "W_WEBNOTE": "\n\n（網頁版，可在 macOS / Windows / iOS 的瀏覽器中執行）",
+  "B_SHARE": "分享",
+  "T_SHARE": "產生結果圖片，方便分享。",
+  "SH_TITLE": "分享你的結果",
+  "SH_NICK": "暱稱（選填）",
+  "SH_SAVE": "儲存圖片",
+  "SH_COPY": "複製圖片",
+  "SH_COPIED": "圖片已複製。",
+  "SH_MYAGE": "我的聽力年齡",
+  "SH_AGE": "%d～%d 歲",
+  "SH_AGEU": "%d 歲以下",
+  "SH_AGEO": "%d 歲以上",
+  "SH_SCAN": "掃碼測測你的聽力",
+  "SH_ASK": "你能聽到多高的聲音？",
+  "SH_NOTE": "僅供參考，並非醫學診斷。",
+  "SH_FILTER": "PNG 圖片 (*.png)|*.png|"
 }

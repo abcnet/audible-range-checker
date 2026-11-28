@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nYon nouvo vèsyon Unicode ki gen plizyè lang.\n\nOrijinal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nSon efè yo (bon / pa bon) soti nan pwogram orijinal la; dwa otè yo se pou otè orijinal la.\nSa a se yon nouvo vèsyon ki pa ofisyèl, li pa gen okenn lyen ak otè orijinal la.",
   "S_TRANSLATION": "Tradiksyon kreyòl la fèt pa Claude (AI Anthropic). Tèks japonè © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Vèsyon wèb: mache nan navigatè sou macOS, Windows ak iOS)"
+  "W_WEBNOTE": "\n\n(Vèsyon wèb: mache nan navigatè sou macOS, Windows ak iOS)",
+  "B_SHARE": "Pataje",
+  "T_SHARE": "Fè yon imaj rezilta w pou pataje.",
+  "SH_TITLE": "Pataje rezilta w",
+  "SH_NICK": "Ti non (si ou vle)",
+  "SH_SAVE": "Sove imaj la",
+  "SH_COPY": "Kopye imaj la",
+  "SH_COPIED": "Imaj la kopye.",
+  "SH_MYAGE": "Laj tande mwen",
+  "SH_AGE": "%d–%d an",
+  "SH_AGEU": "Anba %d an",
+  "SH_AGEO": "%d an oswa plis",
+  "SH_SCAN": "Eskane pou teste tande w",
+  "SH_ASK": "Ki jan wo ou ka tande?",
+  "SH_NOTE": "Se yon referans sèlman, se pa yon dyagnostik medikal.",
+  "SH_FILTER": "Imaj PNG (*.png)|*.png|"
 }

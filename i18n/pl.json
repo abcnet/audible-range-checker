@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nWielojęzyczna reimplementacja w Unicode.\n\nOryginał: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEfekty dźwiękowe (poprawna / błędna odpowiedź) pochodzą z oryginalnego programu; prawa autorskie do nich należą do autora oryginału.\nJest to nieoficjalna reimplementacja, niezwiązana z autorem oryginału.",
   "S_TRANSLATION": "Tłumaczenie na język polski: Claude (AI firmy Anthropic). Japońskie teksty interfejsu © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Wersja webowa: działa w przeglądarkach w systemach macOS, Windows i iOS)"
+  "W_WEBNOTE": "\n\n(Wersja webowa: działa w przeglądarkach w systemach macOS, Windows i iOS)",
+  "B_SHARE": "Udostępnij",
+  "T_SHARE": "Utwórz obraz wyniku do udostępnienia.",
+  "SH_TITLE": "Udostępnij wynik",
+  "SH_NICK": "Pseudonim (opcjonalnie)",
+  "SH_SAVE": "Zapisz obraz",
+  "SH_COPY": "Kopiuj obraz",
+  "SH_COPIED": "Obraz skopiowany.",
+  "SH_MYAGE": "Mój wiek słuchu",
+  "SH_AGE": "%d–%d lat",
+  "SH_AGEU": "Poniżej %d lat",
+  "SH_AGEO": "%d lat i więcej",
+  "SH_SCAN": "Zeskanuj i sprawdź swój słuch",
+  "SH_ASK": "Jak wysokie dźwięki słyszysz?",
+  "SH_NOTE": "Tylko orientacyjnie, to nie diagnoza medyczna.",
+  "SH_FILTER": "Obraz PNG (*.png)|*.png|"
 }

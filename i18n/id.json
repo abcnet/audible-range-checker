@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nImplementasi ulang Unicode multibahasa.\n\nAsli: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEfek suara (benar / salah) diambil dari program asli; hak ciptanya milik penulis asli.\nIni adalah implementasi ulang tidak resmi dan tidak berafiliasi dengan penulis asli.",
   "S_TRANSLATION": "Terjemahan bahasa Indonesia oleh Claude (AI dari Anthropic). Teks antarmuka Jepang © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Versi web: berjalan di peramban pada macOS, Windows, dan iOS)"
+  "W_WEBNOTE": "\n\n(Versi web: berjalan di peramban pada macOS, Windows, dan iOS)",
+  "B_SHARE": "Bagikan",
+  "T_SHARE": "Buat gambar hasil Anda untuk dibagikan.",
+  "SH_TITLE": "Bagikan hasil Anda",
+  "SH_NICK": "Nama panggilan (opsional)",
+  "SH_SAVE": "Simpan gambar",
+  "SH_COPY": "Salin gambar",
+  "SH_COPIED": "Gambar disalin.",
+  "SH_MYAGE": "Usia pendengaran saya",
+  "SH_AGE": "%d–%d tahun",
+  "SH_AGEU": "Di bawah %d tahun",
+  "SH_AGEO": "%d tahun ke atas",
+  "SH_SCAN": "Pindai untuk menguji pendengaran Anda",
+  "SH_ASK": "Seberapa tinggi yang bisa Anda dengar?",
+  "SH_NOTE": "Hanya sebagai acuan, bukan diagnosis medis.",
+  "SH_FILTER": "Gambar PNG (*.png)|*.png|"
 }

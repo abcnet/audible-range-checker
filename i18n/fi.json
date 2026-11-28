@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nMonikielinen Unicode-uudelleentoteutus.\n\nAlkuperäinen: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nÄänitehosteet (oikein / väärin) ovat peräisin alkuperäisestä ohjelmasta; niiden tekijänoikeus kuuluu alkuperäiselle tekijälle.\nTämä on epävirallinen uudelleentoteutus, joka ei liity alkuperäiseen tekijään.",
   "S_TRANSLATION": "Suomenkielinen käännös: Claude (Anthropicin tekoäly). Japaninkieliset käyttöliittymätekstit © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Verkkoversio: toimii selaimissa macOS-, Windows- ja iOS-järjestelmissä)"
+  "W_WEBNOTE": "\n\n(Verkkoversio: toimii selaimissa macOS-, Windows- ja iOS-järjestelmissä)",
+  "B_SHARE": "Jaa",
+  "T_SHARE": "Luo tuloksestasi kuva jaettavaksi.",
+  "SH_TITLE": "Jaa tuloksesi",
+  "SH_NICK": "Lempinimi (valinnainen)",
+  "SH_SAVE": "Tallenna kuva",
+  "SH_COPY": "Kopioi kuva",
+  "SH_COPIED": "Kuva kopioitu.",
+  "SH_MYAGE": "Kuuloikäni",
+  "SH_AGE": "%d–%d vuotta",
+  "SH_AGEU": "Alle %d vuotta",
+  "SH_AGEO": "%d vuotta tai yli",
+  "SH_SCAN": "Skannaa ja testaa kuulosi",
+  "SH_ASK": "Kuinka korkealle kuulet?",
+  "SH_NOTE": "Vain suuntaa antava, ei lääketieteellinen diagnoosi.",
+  "SH_FILTER": "PNG-kuva (*.png)|*.png|"
 }

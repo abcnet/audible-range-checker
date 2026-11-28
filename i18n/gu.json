@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nબહુભાષી Unicode પુનઃઅમલીકરણ.\n\nમૂળ: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nધ્વનિ અસરો (સાચું / ખોટું) મૂળ પ્રોગ્રામમાંથી લેવામાં આવી છે; તેમનો કૉપિરાઇટ મૂળ લેખકનો છે.\nઆ એક બિનસત્તાવાર પુનઃઅમલીકરણ છે અને મૂળ લેખક સાથે સંકળાયેલું નથી.",
   "S_TRANSLATION": "ગુજરાતી અનુવાદ: Claude (Anthropic નું AI). જાપાની UI લખાણ © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(વેબ સંસ્કરણ: macOS, Windows અને iOS ના બ્રાઉઝરમાં ચાલે છે)"
+  "W_WEBNOTE": "\n\n(વેબ સંસ્કરણ: macOS, Windows અને iOS ના બ્રાઉઝરમાં ચાલે છે)",
+  "B_SHARE": "શેર કરો",
+  "T_SHARE": "શેર કરવા માટે પરિણામની છબી બનાવો.",
+  "SH_TITLE": "તમારું પરિણામ શેર કરો",
+  "SH_NICK": "ઉપનામ (વૈકલ્પિક)",
+  "SH_SAVE": "છબી સાચવો",
+  "SH_COPY": "છબી કૉપિ કરો",
+  "SH_COPIED": "છબી કૉપિ થઈ.",
+  "SH_MYAGE": "મારી શ્રવણ ઉંમર",
+  "SH_AGE": "%d–%d વર્ષ",
+  "SH_AGEU": "%d વર્ષથી ઓછી",
+  "SH_AGEO": "%d વર્ષ અને વધુ",
+  "SH_SCAN": "સ્કેન કરીને તમારી શ્રવણશક્તિ ચકાસો",
+  "SH_ASK": "તમે કેટલો ઊંચો અવાજ સાંભળી શકો?",
+  "SH_NOTE": "માત્ર સંદર્ભ માટે, તબીબી નિદાન નથી.",
+  "SH_FILTER": "PNG છબી (*.png)|*.png|"
 }

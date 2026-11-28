@@ -25,7 +25,9 @@ GLOSS = {
     "cuo bo": "重播", "la ba": "喇叭", "e ji": "耳机", "wa che": "完成", "jie ru": "渐入",
     "jie cu": "渐出", "guo bi": "关闭", "shu ru": "输入", "ba cu": "保存", "fa yi": "翻译",
     "lu la qi": "浏览器", "zuo ga": "最高", "yuo zuo zhe": "原作者", "yuo bba": "原版",
-    "xie shy": "显示", "yi bo": "一般", "kuo": "岁", "yi xie": "以下", "qie bu": "全部", "da kie": "打开", "duo hxop": "多语言",
+    "xie shy": "显示", "yi bo": "一般", "kuo": "岁", "yi xie": "以下",
+    "fa xie": "分享", "jie guo": "结果", "tu pie": "图片", "fu zhy": "复制", "yi sha": "以上", "sa ma": "扫码",
+    "go jie cha": "听力检查", "ca ko": "仅供参考", "xy ze": "选择", "mi": "名字", "nga": "我", "qie bu": "全部", "da kie": "打开", "duo hxop": "多语言",
     # whole phrases, glossed once instead of word by word
     "cuo xi kie shy": "重新开始", "xie za yi lie": "音量", "shy yi bo fa": "播放声音", "xie za pi lu": "当前频率",
     "jie cha kie shy": "开始检查", "pi lu zy du bie": "自动改变频率", "lie su shy yi": "连续音",
@@ -165,6 +167,21 @@ R = {
   "S_TRANSLATION": "<nuo su hxop> <fa yi>: Claude (Anthropic AI) . <zy be hxop> UI © MASUDA Yoshihiro .",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
   "W_WEBNOTE": "\n\n（Web <ba>: macOS / Windows / iOS <lu la qi> <ne> <mu> .）",
+  "B_SHARE": "<fa xie>",
+  "T_SHARE": "<jie guo> <tu pie> <fa xie> .",
+  "SH_TITLE": "<jie guo> <fa xie>",
+  "SH_NICK": "<mi> （<zy du> <xy ze>）",
+  "SH_SAVE": "<tu pie> <ba cu>",
+  "SH_COPY": "<tu pie> <fu zhy>",
+  "SH_COPIED": "<tu pie> <fu zhy> <wa che> .",
+  "SH_MYAGE": "<nga> <go> <kuo>",
+  "SH_AGE": "%d–%d <kuo>",
+  "SH_AGEU": "%d <kuo> <yi xie>",
+  "SH_AGEO": "%d <kuo> <yi sha>",
+  "SH_SCAN": "<sa ma> <go jie cha>",
+  "SH_ASK": "<nyi> <go zuo ga pi lu> ?",
+  "SH_NOTE": "<ca ko> .",
+  "SH_FILTER": "PNG <tu pie> (*.png)|*.png|",
 }
 
 D = {k: (c(v) if isinstance(v, str) else v) for k, v in R.items()}

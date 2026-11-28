@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nFamerenana Unicode amin'ny fiteny maro.\n\nNy tany am-boalohany: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nNy feo (marina / diso) dia nalaina tamin'ny rindrambaiko tany am-boalohany; an'ny mpanoratra voalohany ny zon'ny mpamorona azy.\nFamerenana tsy ofisialy ity, ary tsy misy ifandraisany amin'ny mpanoratra voalohany.",
   "S_TRANSLATION": "Dikan-teny malagasy nataon'i Claude (AI an'ny Anthropic). Lahatsoratra japoney © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Dikan-tranonkala: mandeha amin'ny mpitety tranonkala ao amin'ny macOS, Windows ary iOS)"
+  "W_WEBNOTE": "\n\n(Dikan-tranonkala: mandeha amin'ny mpitety tranonkala ao amin'ny macOS, Windows ary iOS)",
+  "B_SHARE": "Zarao",
+  "T_SHARE": "Mamorona sarin'ny valiny hozaraina.",
+  "SH_TITLE": "Zarao ny valinao",
+  "SH_NICK": "Anaram-bositra (tsy voatery)",
+  "SH_SAVE": "Tehirizo ny sary",
+  "SH_COPY": "Adikao ny sary",
+  "SH_COPIED": "Voadika ny sary.",
+  "SH_MYAGE": "Ny taonan'ny fihainoako",
+  "SH_AGE": "%d–%d taona",
+  "SH_AGEU": "Latsaky ny %d taona",
+  "SH_AGEO": "%d taona no mihoatra",
+  "SH_SCAN": "Scanneo hitsapana ny fihainoanao",
+  "SH_ASK": "Hatraiza no ahenoanao feo avo?",
+  "SH_NOTE": "Fanondroana fotsiny, tsy fitiliana ara-pitsaboana.",
+  "SH_FILTER": "Sary PNG (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nPulogalamu yatsopano ya Unicode ya zilankhulo zambiri.\n\nYoyambirira: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nMawu (olondola / olakwika) atengedwa ku pulogalamu yoyambirira; ufulu wawo ndi wa wolemba woyamba.\nIyi si pulogalamu yovomerezeka, ndipo siyikugwirizana ndi wolemba woyamba.",
   "S_TRANSLATION": "Kumasulira kwa Chichewa ndi Claude (AI ya Anthropic). Mawu a Chijapani © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Mtundu wa pa intaneti: umagwira ntchito m'masakatuli pa macOS, Windows ndi iOS)"
+  "W_WEBNOTE": "\n\n(Mtundu wa pa intaneti: umagwira ntchito m'masakatuli pa macOS, Windows ndi iOS)",
+  "B_SHARE": "Gawana",
+  "T_SHARE": "Pangani chithunzi cha zotsatira zanu kuti mugawane.",
+  "SH_TITLE": "Gawanani zotsatira zanu",
+  "SH_NICK": "Dzina lotchulira (mwakufuna)",
+  "SH_SAVE": "Sungani chithunzi",
+  "SH_COPY": "Koperani chithunzi",
+  "SH_COPIED": "Chithunzi chakoperedwa.",
+  "SH_MYAGE": "Zaka za kumva kwanga",
+  "SH_AGE": "Zaka %d–%d",
+  "SH_AGEU": "Pansi pa zaka %d",
+  "SH_AGEO": "Zaka %d kupita m'mwamba",
+  "SH_SCAN": "Sikani kuti muyese kumva kwanu",
+  "SH_ASK": "Mumamva mpaka pati?",
+  "SH_NOTE": "Ndi chongotsogolera chabe, sikuyeza kwachipatala.",
+  "SH_FILTER": "Chithunzi cha PNG (*.png)|*.png|"
 }

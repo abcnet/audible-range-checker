@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nबहुभाषिक Unicode पुनर्निर्मिती.\n\nमूळ: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nध्वनी प्रभाव (बरोबर / चूक) मूळ प्रोग्राममधून घेतले आहेत; त्यांचा कॉपीराइट मूळ लेखकाकडे आहे.\nही एक अनधिकृत पुनर्निर्मिती आहे आणि मूळ लेखकाशी संबंधित नाही.",
   "S_TRANSLATION": "मराठी अनुवाद: Claude (Anthropic चे AI). जपानी UI मजकूर © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(वेब आवृत्ती: macOS, Windows आणि iOS वरील ब्राउझरमध्ये चालते)"
+  "W_WEBNOTE": "\n\n(वेब आवृत्ती: macOS, Windows आणि iOS वरील ब्राउझरमध्ये चालते)",
+  "B_SHARE": "शेअर करा",
+  "T_SHARE": "शेअर करण्यासाठी निकालाची प्रतिमा तयार करा.",
+  "SH_TITLE": "तुमचा निकाल शेअर करा",
+  "SH_NICK": "टोपणनाव (ऐच्छिक)",
+  "SH_SAVE": "प्रतिमा जतन करा",
+  "SH_COPY": "प्रतिमा कॉपी करा",
+  "SH_COPIED": "प्रतिमा कॉपी झाली.",
+  "SH_MYAGE": "माझे श्रवण वय",
+  "SH_AGE": "%d–%d वर्षे",
+  "SH_AGEU": "%d वर्षांखाली",
+  "SH_AGEO": "%d वर्षे व अधिक",
+  "SH_SCAN": "स्कॅन करून तुमची श्रवणशक्ती तपासा",
+  "SH_ASK": "तुम्हाला किती उंच आवाज ऐकू येतो?",
+  "SH_NOTE": "फक्त संदर्भासाठी, वैद्यकीय निदान नाही.",
+  "SH_FILTER": "PNG प्रतिमा (*.png)|*.png|"
 }

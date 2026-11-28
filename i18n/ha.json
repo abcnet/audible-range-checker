@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nSabon aiwatarwa na Unicode mai harsuna da yawa.\n\nAsali: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nAn ɗauki tasirin sauti (daidai / kuskure) daga ainihin shirin; haƙƙin mallakarsu na ainihin marubucin ne.\nWannan sabon aiwatarwa ne wanda ba na hukuma ba, kuma ba shi da alaƙa da ainihin marubucin.",
   "S_TRANSLATION": "Fassarar Hausa daga Claude (AI na Anthropic). Rubutun mahaɗar Japananci © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Sigar yanar gizo: tana aiki a burauzoji a kan macOS, Windows da iOS)"
+  "W_WEBNOTE": "\n\n(Sigar yanar gizo: tana aiki a burauzoji a kan macOS, Windows da iOS)",
+  "B_SHARE": "Raba",
+  "T_SHARE": "Ƙirƙiri hoton sakamakonka don rabawa.",
+  "SH_TITLE": "Raba sakamakonka",
+  "SH_NICK": "Laƙabi (ba dole ba)",
+  "SH_SAVE": "Ajiye hoto",
+  "SH_COPY": "Kwafi hoto",
+  "SH_COPIED": "An kwafi hoton.",
+  "SH_MYAGE": "Shekarun jina na",
+  "SH_AGE": "Shekara %d–%d",
+  "SH_AGEU": "Ƙasa da shekara %d",
+  "SH_AGEO": "Shekara %d zuwa sama",
+  "SH_SCAN": "Duba lambar don gwada jinka",
+  "SH_ASK": "Yaya sama za ka iya ji?",
+  "SH_NOTE": "Don bayani kawai, ba binciken likita ba ne.",
+  "SH_FILTER": "Hoton PNG (*.png)|*.png|"
 }

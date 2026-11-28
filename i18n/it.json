@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nUna reimplementazione Unicode multilingue.\n\nOriginale: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nGli effetti sonori (esatto / sbagliato) provengono dal programma originale; il loro copyright appartiene all'autore originale.\nQuesta è una reimplementazione non ufficiale, non affiliata all'autore originale.",
   "S_TRANSLATION": "Traduzione italiana: Claude (IA di Anthropic). I testi giapponesi dell'interfaccia sono © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+Su, Page Down = fn+Giù, Home = fn+Sinistra",
-  "W_WEBNOTE": "\n\n(Versione web: funziona nei browser su macOS, Windows e iOS)"
+  "W_WEBNOTE": "\n\n(Versione web: funziona nei browser su macOS, Windows e iOS)",
+  "B_SHARE": "Condividi",
+  "T_SHARE": "Crea un'immagine del risultato da condividere.",
+  "SH_TITLE": "Condividi il risultato",
+  "SH_NICK": "Soprannome (facoltativo)",
+  "SH_SAVE": "Salva immagine",
+  "SH_COPY": "Copia immagine",
+  "SH_COPIED": "Immagine copiata.",
+  "SH_MYAGE": "La mia età uditiva",
+  "SH_AGE": "%d–%d anni",
+  "SH_AGEU": "Meno di %d anni",
+  "SH_AGEO": "%d anni e oltre",
+  "SH_SCAN": "Scansiona per testare il tuo udito",
+  "SH_ASK": "Fin dove senti gli acuti?",
+  "SH_NOTE": "Solo indicativo, non è una diagnosi medica.",
+  "SH_FILTER": "Immagine PNG (*.png)|*.png|"
 }

@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nVícejazyčná reimplementace v Unicode.\n\nOriginál: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nZvukové efekty (správně / chybně) pocházejí z původního programu; autorská práva k nim náleží původnímu autorovi.\nJde o neoficiální reimplementaci, která není spojena s původním autorem.",
   "S_TRANSLATION": "Český překlad: Claude (AI společnosti Anthropic). Japonské texty rozhraní © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Webová verze: běží v prohlížečích v systémech macOS, Windows a iOS)"
+  "W_WEBNOTE": "\n\n(Webová verze: běží v prohlížečích v systémech macOS, Windows a iOS)",
+  "B_SHARE": "Sdílet",
+  "T_SHARE": "Vytvořit obrázek výsledku ke sdílení.",
+  "SH_TITLE": "Sdílet výsledek",
+  "SH_NICK": "Přezdívka (nepovinné)",
+  "SH_SAVE": "Uložit obrázek",
+  "SH_COPY": "Kopírovat obrázek",
+  "SH_COPIED": "Obrázek zkopírován.",
+  "SH_MYAGE": "Můj věk sluchu",
+  "SH_AGE": "%d–%d let",
+  "SH_AGEU": "Pod %d let",
+  "SH_AGEO": "%d let a více",
+  "SH_SCAN": "Naskenujte a otestujte svůj sluch",
+  "SH_ASK": "Jak vysoko slyšíte?",
+  "SH_NOTE": "Pouze orientační, nejde o lékařskou diagnózu.",
+  "SH_FILTER": "Obrázek PNG (*.png)|*.png|"
 }

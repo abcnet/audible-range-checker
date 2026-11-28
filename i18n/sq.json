@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nRizbatim shumëgjuhësh në Unicode.\n\nOrigjinali: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEfektet zanore (saktë / gabim) janë marrë nga programi origjinal; të drejtat e autorit i përkasin autorit origjinal.\nKy është një rizbatim jozyrtar dhe nuk ka lidhje me autorin origjinal.",
   "S_TRANSLATION": "Përkthimi shqip nga Claude (IA e Anthropic). Teksti japonez i ndërfaqes © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Versioni web: funksionon në shfletues në macOS, Windows dhe iOS)"
+  "W_WEBNOTE": "\n\n(Versioni web: funksionon në shfletues në macOS, Windows dhe iOS)",
+  "B_SHARE": "Ndaj",
+  "T_SHARE": "Krijo një imazh të rezultatit për ta ndarë.",
+  "SH_TITLE": "Ndaj rezultatin",
+  "SH_NICK": "Pseudonimi (opsionale)",
+  "SH_SAVE": "Ruaj imazhin",
+  "SH_COPY": "Kopjo imazhin",
+  "SH_COPIED": "Imazhi u kopjua.",
+  "SH_MYAGE": "Mosha ime e dëgjimit",
+  "SH_AGE": "%d–%d vjeç",
+  "SH_AGEU": "Nën %d vjeç",
+  "SH_AGEO": "%d vjeç e lart",
+  "SH_SCAN": "Skano për të testuar dëgjimin",
+  "SH_ASK": "Sa lart mund të dëgjosh?",
+  "SH_NOTE": "Vetëm orientuese, jo diagnozë mjekësore.",
+  "SH_FILTER": "Imazh PNG (*.png)|*.png|"
 }

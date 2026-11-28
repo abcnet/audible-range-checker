@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nO reimplementare Unicode multilingvă.\n\nOriginal: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nEfectele sonore (corect / greșit) sunt preluate din programul original; drepturile de autor asupra lor aparțin autorului original.\nAceasta este o reimplementare neoficială, fără legătură cu autorul original.",
   "S_TRANSLATION": "Traducere în română: Claude (IA de la Anthropic). Textul japonez al interfeței este © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+Sus, Page Down = fn+Jos, Home = fn+Stânga",
-  "W_WEBNOTE": "\n\n(Versiunea web: funcționează în browsere pe macOS, Windows și iOS)"
+  "W_WEBNOTE": "\n\n(Versiunea web: funcționează în browsere pe macOS, Windows și iOS)",
+  "B_SHARE": "Distribuie",
+  "T_SHARE": "Creează o imagine a rezultatului pentru distribuire.",
+  "SH_TITLE": "Distribuie rezultatul",
+  "SH_NICK": "Poreclă (opțional)",
+  "SH_SAVE": "Salvează imaginea",
+  "SH_COPY": "Copiază imaginea",
+  "SH_COPIED": "Imagine copiată.",
+  "SH_MYAGE": "Vârsta mea auditivă",
+  "SH_AGE": "%d–%d de ani",
+  "SH_AGEU": "Sub %d de ani",
+  "SH_AGEO": "%d de ani și peste",
+  "SH_SCAN": "Scanează și testează-ți auzul",
+  "SH_ASK": "Cât de sus poți auzi?",
+  "SH_NOTE": "Doar orientativ, nu este un diagnostic medical.",
+  "SH_FILTER": "Imagine PNG (*.png)|*.png|"
 }

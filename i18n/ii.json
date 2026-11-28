@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nꄌꉙ（多语言） Unicode ꊻꑟꏂꑣ（重新实现）꓿\n\nꑻꁠ（原版）: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nꏂꑳ（声音） (ꄒ / ꀋꄒ) ꆹ ꑻꁠꊴ ꆏ ꏢꇁ꓾ ꀠꐂ ꑻꊙꍓ（原作者） ꄸ꓿\nꋌꆹ ꀋꇨꃓ ꊻꑟꏂꑣ ꄸ꓾ ꑻꊙꍓ ꇨꑟ ꀋꃅ꓿",
   "S_TRANSLATION": "ꆈꌠꉙ ꃓꑳ（翻译）: Claude (Anthropic AI)꓿ ꊪꀪꉙ UI © MASUDA Yoshihiro꓿",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n（Web ꀠ: macOS / Windows / iOS ꇐꇁꏾ（浏览器） ꆏ ꃅ꓿）"
+  "W_WEBNOTE": "\n\n（Web ꀠ: macOS / Windows / iOS ꇐꇁꏾ（浏览器） ꆏ ꃅ꓿）",
+  "B_SHARE": "ꃓꑣ（分享）",
+  "T_SHARE": "ꏦꇨ（结果） ꄲꀽ（图片） ꃓꑣ（分享）꓿",
+  "SH_TITLE": "ꏦꇨ（结果） ꃓꑣ（分享）",
+  "SH_NICK": "ꂰ（名字） （ꊪꄖ（自动） ꑭꊠ（选择））",
+  "SH_SAVE": "ꄲꀽ（图片） ꀠꋆ（保存）",
+  "SH_COPY": "ꄲꀽ（图片） ꃚꍝ（复制）",
+  "SH_COPIED": "ꄲꀽ（图片） ꃚꍝ（复制） ꊂꍯ（完成）꓿",
+  "SH_MYAGE": "ꉢ（我） ꇬ ꈄ（岁）",
+  "SH_AGE": "%d–%d ꈄ（岁）",
+  "SH_AGEU": "%d ꈄ（岁） ꑳꑣ（以下）",
+  "SH_AGEO": "%d ꈄ（岁） ꑳꎭ（以上）",
+  "SH_SCAN": "ꌒꂷ（扫码） ꇬꏦꍣ（听力检查）",
+  "SH_ASK": "ꑌ ꇬꊙꇤꀺꇐ（最高可听频率） ?",
+  "SH_NOTE": "ꊸꈈ（仅供参考）꓿",
+  "SH_FILTER": "PNG ꄲꀽ（图片） (*.png)|*.png|"
 }

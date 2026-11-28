@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nVečjezična izvedba v Unicode.\n\nIzvirnik: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nZvočna učinka (pravilno / napačno) sta vzeta iz izvirnega programa; avtorske pravice zanju pripadajo izvirnemu avtorju.\nTo je neuradna nova izvedba, ki ni povezana z izvirnim avtorjem.",
   "S_TRANSLATION": "Slovenski prevod: Claude (UI podjetja Anthropic). Japonska besedila vmesnika © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑, Page Down = fn+↓, Home = fn+←",
-  "W_WEBNOTE": "\n\n(Spletna različica: deluje v brskalnikih v sistemih macOS, Windows in iOS)"
+  "W_WEBNOTE": "\n\n(Spletna različica: deluje v brskalnikih v sistemih macOS, Windows in iOS)",
+  "B_SHARE": "Deli",
+  "T_SHARE": "Ustvari sliko rezultata za deljenje.",
+  "SH_TITLE": "Deli rezultat",
+  "SH_NICK": "Vzdevek (neobvezno)",
+  "SH_SAVE": "Shrani sliko",
+  "SH_COPY": "Kopiraj sliko",
+  "SH_COPIED": "Slika je kopirana.",
+  "SH_MYAGE": "Moja starost sluha",
+  "SH_AGE": "%d–%d let",
+  "SH_AGEU": "Pod %d let",
+  "SH_AGEO": "%d let in več",
+  "SH_SCAN": "Skeniraj in preizkusi sluh",
+  "SH_ASK": "Kako visoko slišiš?",
+  "SH_NOTE": "Samo okvirno, ni zdravniška diagnoza.",
+  "SH_FILTER": "Slika PNG (*.png)|*.png|"
 }

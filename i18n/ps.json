@@ -72,5 +72,20 @@
   "H_ABOUT": "%ls  ver %ls (Unicode)\n\nیو څوژبنی Unicode بیا جوړونه.\n\nاصلي: 可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\nغږیز اغېزې (سم / غلط) له اصلي پروګرام څخه اخیستل شوې دي؛ د هغو د چاپ حق د اصلي لیکوال دی.\nدا یوه غیر رسمي بیا جوړونه ده او له اصلي لیکوال سره تړاو نه لري.",
   "S_TRANSLATION": "پښتو ژباړه: Claude (د Anthropic مصنوعي ځیرکتیا). د جاپاني UI متن © MASUDA Yoshihiro.",
   "W_MACKEYS": "\n\n[Mac] Page Up = fn+↑، Page Down = fn+↓، Home = fn+←",
-  "W_WEBNOTE": "\n\n(وېب نسخه: د macOS، Windows او iOS په براوزرونو کې چلېږي)"
+  "W_WEBNOTE": "\n\n(وېب نسخه: د macOS، Windows او iOS په براوزرونو کې چلېږي)",
+  "B_SHARE": "شریکول",
+  "T_SHARE": "د شریکولو لپاره د خپلې پایلې انځور جوړ کړئ.",
+  "SH_TITLE": "خپله پایله شریکه کړئ",
+  "SH_NICK": "مستعار نوم (اختیاري)",
+  "SH_SAVE": "انځور خوندي کړئ",
+  "SH_COPY": "انځور کاپي کړئ",
+  "SH_COPIED": "انځور کاپي شو.",
+  "SH_MYAGE": "زما د اورېدو عمر",
+  "SH_AGE": "%d-%d کلن",
+  "SH_AGEU": "له %d کلونو کم",
+  "SH_AGEO": "%d کلن او ډېر",
+  "SH_SCAN": "سکن کړئ او خپل اورېدل وازمویئ",
+  "SH_ASK": "تاسو څومره لوړ غږ اورېدلی شئ؟",
+  "SH_NOTE": "یوازې د لارښوونې لپاره، طبي تشخیص نه دی.",
+  "SH_FILTER": "PNG انځور (*.png)|*.png|"
 }
