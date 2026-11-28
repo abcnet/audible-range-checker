@@ -385,15 +385,26 @@ function audio() {
   return ctx;
 }
 const amp = v => (32000 / 32768) * v / 100;
-// A steady, inaudible "bed" of the current frequency at -80 dBFS plays non-stop
+// A steady, inaudible "bed" of the current frequency plays non-stop
 // once audio has started. Phone amplifiers (e.g. iPhone) go idle on digital silence and "thump" each time
 // a signal starts or stops, even with slow fades; the bed keeps them awake for the whole session.
 // It never changes during a check, so it reveals nothing about the number of tones.
-const BED_AMP = 1e-4;  // -80 dBFS: enough to keep an iPhone amplifier awake (-60 dBFS was audible)
+// Level: -80 dBFS at 16 kHz and above (keeps an iPhone amplifier awake and is inaudible there); lower
+// frequencies, where the ear is far more sensitive, get less by the difference in the hearing threshold
+// (ISO 389-7, dB SPL), down to -120 dBFS.
+const ATH = [[125, 22.1], [250, 11.4], [500, 4.4], [1000, 2.4], [2000, -1.3], [3000, -5.8], [4000, -5.4], [5000, -1.5], [6300, 4.3], [8000, 12.6], [9000, 13.9], [10000, 13.9], [11200, 13.0], [12500, 12.3], [14000, 18.4], [16000, 40.2], [18000, 73.2]];
+function bedAmp(f) {
+  let t = f <= ATH[0][0] ? ATH[0][1] : ATH[ATH.length - 1][1];
+  for (let i = 1; i < ATH.length; i++) {
+    const [f0, a0] = ATH[i - 1], [f1, a1] = ATH[i];
+    if (f > f0 && f <= f1) { t = a0 + (a1 - a0) * Math.log(f / f0) / Math.log(f1 / f0); break; }
+  }
+  return Math.pow(10, Math.max(-120, Math.min(-80, -80 + t - 40.2)) / 20);
+}
 let bed = null;
 function syncBed() {
   if (!ctx) return;
-  const f = freq, a = BED_AMP;
+  const f = freq, a = bedAmp(f);
   if (bed && bed.f === f) return;
   const sr = ctx.sampleRate, b = ctx.createBuffer(1, sr, sr), d = b.getChannelData(0);
   for (let i = 0; i < sr; i++) d[i] = Math.sin(2 * Math.PI * f * i / sr);  // integer Hz * 1 s -> seamless loop

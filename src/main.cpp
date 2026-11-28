@@ -187,8 +187,21 @@ static void AppendSilence(std::vector<short>& pcm, int samples) { pcm.resize(pcm
 // Mix a steady, inaudible "bed" of the same frequency at -80 dBFS under the whole clip (0.5 s fades at both ends).
 // Phone amplifiers (e.g. iPhone) idle on digital silence and "thump" each time a signal starts; the bed keeps
 // them awake. It is constant for the whole clip, so it reveals nothing about the number of tones.
+// Bed level: -80 dBFS at 16 kHz and above; lower frequencies, where the ear is far more sensitive, get less
+// by the difference in the hearing threshold (ISO 389-7, dB SPL), down to -120 dBFS (same as the web version).
+static double BedDb(double f) {
+    static const double ath[][2] = {{125, 22.1}, {250, 11.4}, {500, 4.4}, {1000, 2.4}, {2000, -1.3}, {3000, -5.8}, {4000, -5.4}, {5000, -1.5}, {6300, 4.3}, {8000, 12.6}, {9000, 13.9}, {10000, 13.9}, {11200, 13.0}, {12500, 12.3}, {14000, 18.4}, {16000, 40.2}, {18000, 73.2}};
+    const int n = sizeof(ath) / sizeof(ath[0]);
+    double t = f <= ath[0][0] ? ath[0][1] : ath[n - 1][1];
+    for (int i = 1; i < n; i++)
+        if (f > ath[i - 1][0] && f <= ath[i][0]) {
+            t = ath[i - 1][1] + (ath[i][1] - ath[i - 1][1]) * log(f / ath[i - 1][0]) / log(ath[i][0] / ath[i - 1][0]);
+            break;
+        }
+    return std::max(-120.0, std::min(-80.0, -80.0 + t - 40.2));
+}
 static void AddBed(std::vector<short>& pcm, double freq) {
-    const double a = 32768.0 * 1e-4;  // -80 dBFS (about 3 LSB); -60 dBFS was audible on an iPhone
+    const double a = 32768.0 * pow(10.0, BedDb(freq) / 20.0);  // at most -80 dBFS (about 3 LSB)
     const int n = (int)pcm.size(), ramp = SR / 2;
     for (int i = 0; i < n; i++) {
         double env = 1.0;
