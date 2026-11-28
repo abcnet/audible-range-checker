@@ -17,7 +17,7 @@ Il programma originale memorizzava i testi giapponesi in Shift-JIS, per cui most
 ## Funzionalità
 
 - **Verifica dell'udito:** un breve tono di 200 ms suona da 1 a 5 volte in posizioni casuali all'interno di una finestra fissa di 2,6 s, e tu indichi quante volte l'hai sentito. Poiché la durata è fissa, non rivela nulla.
-- **Cambio automatico della frequenza:** una risposta giusta alza la frequenza; una sbagliata torna indietro di un passo e lo riduce (1000 → 500 → 200 → 100 → 50 → 20 → 10 Hz). Vengono registrati la frequenza massima udibile e la percentuale di risposte giuste.
+- **Cambio automatico della frequenza:** una risposta giusta alza la frequenza; una sbagliata torna indietro di un passo e lo riduce (1000 → 500 → 250 → … → 10 Hz). Vengono registrati la frequenza massima udibile e la percentuale di risposte giuste.
 - **Frequenza manuale:** pulsanti e tasti per 8 kHz, 16 kHz, ±1 kHz, ±100 Hz e ±10 Hz.
 - **Toni senza clic:** ogni tono ha una dissolvenza in entrata e in uscita di 40 ms, per evitare clic udibili anche quando il tono stesso non lo è.
 - **Effetti sonori giusto / sbagliato:** presi senza modifiche dal programma originale.

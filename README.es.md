@@ -17,7 +17,7 @@ El programa original guardaba sus textos japoneses en Shift-JIS, por lo que most
 ## Funciones
 
 - **Prueba de audición:** un tono corto de 200 ms suena de 1 a 5 veces en posiciones aleatorias dentro de una ventana fija de 2,6 s, y respondes cuántas veces lo oíste. Como la duración es fija, no delata la respuesta.
-- **Cambiar la frecuencia automáticamente:** una respuesta correcta sube la frecuencia; una incorrecta retrocede un paso y lo reduce (1000 → 500 → 200 → 100 → 50 → 20 → 10 Hz). Se registran la frecuencia audible máxima y el porcentaje de aciertos.
+- **Cambiar la frecuencia automáticamente:** una respuesta correcta sube la frecuencia; una incorrecta retrocede un paso y lo reduce (1000 → 500 → 250 → … → 10 Hz). Se registran la frecuencia audible máxima y el porcentaje de aciertos.
 - **Frecuencia manual:** botones y teclas para 8 kHz, 16 kHz, ±1 kHz, ±100 Hz y ±10 Hz.
 - **Tonos sin chasquidos:** cada tono tiene una entrada y salida gradual de 40 ms para evitar chasquidos audibles aunque el tono en sí no lo sea.
 - **Efectos de sonido de acierto / error:** tomados sin cambios del programa original.

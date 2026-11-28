@@ -483,14 +483,16 @@ function applyLanguage() {
 }
 
 // ------------------------------------------------------------ test logic
-// Auto-change: after a wrong answer, go back to the last correct frequency and approach the failed one
-// with ever smaller steps (1000 -> 500 -> 200 -> 100 -> 50 -> 20 -> 10 Hz), never stepping onto or past it.
-const STEPS = [1000, 500, 200, 100, 50, 20, 10];
-let stepIdx = 0, good = -1, ceil = Infinity;  // step index, last correct freq, lowest failed freq above it
-function resetSteps() { stepIdx = 0; good = -1; ceil = Infinity; }
-function nextUp() {  // next frequency to try above `good`
-  while (stepIdx < STEPS.length - 1 && good + STEPS[stepIdx] >= ceil) stepIdx++;
-  return good + STEPS[stepIdx];
+// Auto-change: climb in 1000 Hz steps (before anything is heard, go down in 1000 Hz steps). Once a
+// frequency has failed above a correct one, bisect between the two (rounded to 10 Hz) until they are
+// 10 Hz apart; then the failed one is retested.
+let good = -1, ceil = Infinity;  // last correct frequency, lowest failed frequency above it
+function resetSteps() { good = -1; ceil = Infinity; }
+function nextFreq(f) {
+  if (good < 0) return f - 1000;
+  if (ceil === Infinity) return good + 1000;
+  const half = Math.round((ceil - good) / 20) * 10;
+  return half >= 10 && good + half < ceil ? good + half : ceil;
 }
 function setFreq(f) {
   if (waiting) return;
@@ -553,14 +555,10 @@ function answer(n) {
     if (f > maxHeard) maxHeard = f;
     setStatus("ST_CORRECT", [f], "ok");
     playEffect("correct");
-    if (autoChange) { good = f; if (f >= ceil) ceil = Infinity; freq = Math.min(FMAX, nextUp()); }
+    if (autoChange) { good = f; if (f >= ceil) ceil = Infinity; freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
   } else {
     setStatus("ST_WRONG", [f, answerCount], "ng");
-    if (autoChange) {
-      ceil = Math.min(ceil, f);
-      if (good >= 0 && good < f) { if (stepIdx < STEPS.length - 1) stepIdx++; freq = Math.min(FMAX, nextUp()); }  // back to last correct, smaller step
-      else freq = Math.max(FMIN, f - STEPS[stepIdx]);                                                          // nothing heard yet: keep going down
-    }
+    if (autoChange) { ceil = Math.min(ceil, f); freq = Math.max(FMIN, Math.min(FMAX, nextFreq(f))); }
     $("ansMsg").textContent = fmt(T("A_MSG"), answerCount);
     $("ansPattern").textContent = pattern.map(on => on ? "○" : "＿").join("");
     playEffect("wrong");

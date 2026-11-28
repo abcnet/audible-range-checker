@@ -53,15 +53,20 @@ static HFONT g_fUI, g_fBig, g_fMid;
 static HICON g_iconBig, g_iconSmall;
 
 static int g_freq = START_FREQ;
-// Auto-change: after a wrong answer, go back to the last correct frequency and approach the failed one
-// with ever smaller steps (1000 -> 500 -> 200 -> 100 -> 50 -> 20 -> 10 Hz), never stepping onto or past it.
-static const int STEPS[] = {1000, 500, 200, 100, 50, 20, 10};
-static const int NSTEPS = sizeof(STEPS) / sizeof(STEPS[0]);
-static int g_stepIdx = 0, g_good = -1, g_ceil = INT_MAX;  // step index, last correct freq, lowest failed freq above it
-static void ResetSteps() { g_stepIdx = 0; g_good = -1; g_ceil = INT_MAX; }
-static int NextUp() {  // next frequency to try above g_good
-    while (g_stepIdx < NSTEPS - 1 && g_good + STEPS[g_stepIdx] >= g_ceil) g_stepIdx++;
-    return g_good + STEPS[g_stepIdx];
+// Auto-change: climb in 1000 Hz steps (before anything is heard, go down in 1000 Hz steps). Once a
+// frequency has failed above a correct one, bisect between the two (rounded to 10 Hz) until they are
+// 10 Hz apart; then the failed one is retested.
+static int g_good = -1, g_ceil = INT_MAX;  // last correct frequency, lowest failed frequency above it
+static void ResetSteps() { g_good = -1; g_ceil = INT_MAX; }
+static int NextFreq(int f) {
+    int n;
+    if (g_good < 0) n = f - 1000;
+    else if (g_ceil == INT_MAX) n = g_good + 1000;
+    else {
+        int half = (int)lround((g_ceil - g_good) / 20.0) * 10;
+        n = (half >= 10 && g_good + half < g_ceil) ? g_good + half : g_ceil;
+    }
+    return std::max(FMIN, std::min(FMAX, n));
 }
 static int g_total = 0, g_correct = 0, g_maxHeard = -1;
 static int g_volume = 50;
@@ -769,7 +774,7 @@ static void Answer(int n) {
         if (g_auto) {
             g_good = f;
             if (f >= g_ceil) g_ceil = INT_MAX;
-            g_freq = std::min(FMAX, NextUp());
+            g_freq = NextFreq(f);
         }
         UpdateMain();
     } else {
@@ -779,12 +784,7 @@ static void Answer(int n) {
         ModalDialog(IDD_ANSWER, AnswerProc);
         if (g_auto) {
             g_ceil = std::min(g_ceil, f);
-            if (g_good >= 0 && g_good < f) {        // back to the last correct frequency, smaller step
-                if (g_stepIdx < NSTEPS - 1) g_stepIdx++;
-                g_freq = std::min(FMAX, NextUp());
-            } else {                                // nothing heard yet: keep going down
-                g_freq = std::max(FMIN, f - STEPS[g_stepIdx]);
-            }
+            g_freq = NextFreq(f);
         }
         UpdateMain();
     }

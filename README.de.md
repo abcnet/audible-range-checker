@@ -17,7 +17,7 @@ Das Originalprogramm speicherte seine japanischen Texte in Shift-JIS und zeigte 
 ## Funktionen
 
 - **Hörtest:** Ein kurzer Ton von 200 ms erklingt 1- bis 5-mal an zufälligen Stellen in einem festen Fenster von 2,6 s, und Sie geben an, wie oft Sie ihn gehört haben. Da die Länge fest ist, verrät sie nichts.
-- **Frequenz automatisch ändern:** Eine richtige Antwort erhöht die Frequenz, eine falsche geht einen Schritt zurück und verkleinert die Schrittweite (1000 → 500 → 200 → 100 → 50 → 20 → 10 Hz). Höchste hörbare Frequenz und Trefferquote werden festgehalten.
+- **Frequenz automatisch ändern:** Eine richtige Antwort erhöht die Frequenz, eine falsche geht einen Schritt zurück und verkleinert die Schrittweite (1000 → 500 → 250 → … → 10 Hz). Höchste hörbare Frequenz und Trefferquote werden festgehalten.
 - **Manuelle Frequenz:** Schaltflächen und Tasten für 8 kHz, 16 kHz, ±1 kHz, ±100 Hz und ±10 Hz.
 - **Klickfreie Töne:** Jeder Ton wird über 40 ms ein- und ausgeblendet, damit keine Knackgeräusche entstehen, die man auch dann hört, wenn der Ton selbst unhörbar ist.
 - **Soundeffekte für richtig / falsch:** unverändert aus dem Originalprogramm übernommen.
