@@ -69,9 +69,12 @@ html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height
 html:lang(mn-Mong) .menu .items:not(:has(#langItems)) button { padding-block: 6px; padding-inline: 26px 10px; }
 html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 70px)); margin: 0; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
-html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks, html:lang(mn-Mong) .form input { writing-mode: horizontal-tb; }
+html:lang(mn-Mong) .form input, html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; }
 html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .pattern { padding-inline: 10px; }
-html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks { width: 17em; }
+/* the volume slider runs vertically too: a horizontal one would take its whole length in width */
+html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks { inline-size: 16em; }
+html:lang(mn-Mong) .ticks { margin-inline-end: 2.6em; }
+html:lang(mn-Mong) .volrow input[type=number] { width: 3.4em; }
 html:lang(mn-Mong) dialog { max-width: calc(100vw - 32px); max-height: min(520px, calc(100vh - 32px)); overflow: auto; }
 html:lang(mn-Mong) pre.help { max-height: none; }
 /* phones are tall, so keep the side-by-side grids that the narrow-screen rules below would stack sideways */
@@ -88,7 +91,8 @@ html:lang(mn-Mong) .answers .btn.a:not(#dk) { text-orientation: upright; }
   html:lang(mn-Mong) .menubar { flex-wrap: nowrap; padding: 2px 4px; }
   html:lang(mn-Mong) .menu > summary { padding: 8px 3px; }
   html:lang(mn-Mong) .langsw select { max-width: 8.5em; }
-  html:lang(mn-Mong) main { padding: 6px 6px 8px; display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-content: start; }
+  /* fill the screen width: the columns share out the space left over */
+  html:lang(mn-Mong) main { width: 100%; padding: 6px 6px 8px; display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-content: stretch; }
   html:lang(mn-Mong) main > .row { grid-column: 1 / -1; }
   html:lang(mn-Mong) #status { margin: 0; }
   html:lang(mn-Mong) .bottom { align-self: start; }
@@ -105,12 +109,12 @@ html:lang(mn-Mong) .answers .btn.a:not(#dk) { text-orientation: upright; }
   html:lang(mn-Mong) .mid { font-size: 1.25rem; padding-block: 4px 0; }
   html:lang(mn-Mong) .small:empty, html:lang(mn-Mong) #maxval + .small { display: none; }
   /* dialogs: use the full screen height, so the text needs fewer columns */
-  html:lang(mn-Mong) dialog { max-height: calc(100vh - 24px); max-width: calc(100vw - 24px); padding: 12px; }
+  html:lang(mn-Mong) dialog { max-height: calc(100vh - 24px); max-width: calc(100vw - 24px); padding: 8px; }
+  html:lang(mn-Mong) dialog h2 { margin-block-end: 6px; }
+  html:lang(mn-Mong) dialog .actions { margin-block-start: 6px; }
   /* a horizontal slider or tone pattern would take its whole length in width, so they turn vertical too */
-  html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks, html:lang(mn-Mong) .pattern { writing-mode: vertical-lr; width: auto; }
-  html:lang(mn-Mong) .volrow { inline-size: 14em; }
-  html:lang(mn-Mong) .ticks { inline-size: 14em; margin-inline-end: 2.6em; }
-  html:lang(mn-Mong) .volrow input[type=number] { writing-mode: horizontal-tb; width: 3.4em; }
+  html:lang(mn-Mong) .pattern { writing-mode: vertical-lr; }
+  html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks { inline-size: 14em; }
   html:lang(mn-Mong) dialog p { margin-block: 6px; }
   html:lang(mn-Mong) .pattern { letter-spacing: .15em; padding: 4px 6px; }
 }
