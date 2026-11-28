@@ -52,7 +52,17 @@ static HWND g_hMain, g_hTip;
 static HFONT g_fUI, g_fBig, g_fMid;
 static HICON g_iconBig, g_iconSmall;
 
-static int g_freq = START_FREQ, g_step = 1000;
+static int g_freq = START_FREQ;
+// Auto-change: after a wrong answer, go back to the last correct frequency and approach the failed one
+// with ever smaller steps (1000 -> 500 -> 200 -> 100 -> 50 -> 20 -> 10 Hz), never stepping onto or past it.
+static const int STEPS[] = {1000, 500, 200, 100, 50, 20, 10};
+static const int NSTEPS = sizeof(STEPS) / sizeof(STEPS[0]);
+static int g_stepIdx = 0, g_good = -1, g_ceil = INT_MAX;  // step index, last correct freq, lowest failed freq above it
+static void ResetSteps() { g_stepIdx = 0; g_good = -1; g_ceil = INT_MAX; }
+static int NextUp() {  // next frequency to try above g_good
+    while (g_stepIdx < NSTEPS - 1 && g_good + STEPS[g_stepIdx] >= g_ceil) g_stepIdx++;
+    return g_good + STEPS[g_stepIdx];
+}
 static int g_total = 0, g_correct = 0, g_maxHeard = -1;
 static int g_volume = 50;
 static bool g_auto = true, g_cont = false, g_waiting = false;
@@ -695,7 +705,7 @@ static INT_PTR CALLBACK WaveProc(HWND h, UINT msg, WPARAM wp, LPARAM) {
 static void SetFreq(int f) {
     if (g_waiting) return;
     g_freq = std::max(FMIN, std::min(FMAX, f));
-    g_step = 1000;
+    ResetSteps();
     if (g_cont) {
         PlayContinuous();
         SetStatus(ST_CONT, g_freq);
@@ -756,7 +766,11 @@ static void Answer(int n) {
         if (f > g_maxHeard) g_maxHeard = f;
         SetStatus(ST_CORRECT, f);
         PlayEffect(IDW_CORRECT);
-        if (g_auto) g_freq = std::min(FMAX, f + g_step);
+        if (g_auto) {
+            g_good = f;
+            if (f >= g_ceil) g_ceil = INT_MAX;
+            g_freq = std::min(FMAX, NextUp());
+        }
         UpdateMain();
     } else {
         SetStatus(ST_WRONG, f, g_answerCount);
@@ -764,8 +778,13 @@ static void Answer(int n) {
         PlayEffect(IDW_WRONG);
         ModalDialog(IDD_ANSWER, AnswerProc);
         if (g_auto) {
-            g_freq = std::max(FMIN, f - g_step);
-            if (g_step > 10) g_step /= 10;
+            g_ceil = std::min(g_ceil, f);
+            if (g_good >= 0 && g_good < f) {        // back to the last correct frequency, smaller step
+                if (g_stepIdx < NSTEPS - 1) g_stepIdx++;
+                g_freq = std::min(FMAX, NextUp());
+            } else {                                // nothing heard yet: keep going down
+                g_freq = std::max(FMIN, f - STEPS[g_stepIdx]);
+            }
         }
         UpdateMain();
     }
@@ -778,7 +797,7 @@ static void ResetAll() {
     g_waiting = false;
     g_cont = false;
     g_freq = START_FREQ;
-    g_step = 1000;
+    ResetSteps();
     g_total = g_correct = 0;
     g_maxHeard = -1;
     UpdateMenuChecks();
@@ -876,7 +895,7 @@ static INT_PTR CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             break;
         case IDM_AUTO:
             g_auto = !g_auto;
-            g_step = 1000;
+            ResetSteps();
             UpdateMenuChecks();
             break;
         case IDM_CONT:

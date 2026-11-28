@@ -17,7 +17,7 @@ Le programme original stockait son texte japonais en Shift-JIS : il affichait do
 ## Fonctionnalités
 
 - **Test d'audition :** un son bref de 200 ms retentit 1 à 5 fois à des positions aléatoires dans une fenêtre fixe de 2,6 s, et vous indiquez combien de fois vous l'avez entendu. La durée étant fixe, elle ne trahit pas la réponse.
-- **Changement automatique de la fréquence :** une bonne réponse augmente la fréquence ; une mauvaise revient d'un pas et réduit le pas (1000 → 100 → 10 Hz). La fréquence audible maximale et le taux de réussite sont enregistrés.
+- **Changement automatique de la fréquence :** une bonne réponse augmente la fréquence ; une mauvaise revient d'un pas et réduit le pas (1000 → 500 → 200 → 100 → 50 → 20 → 10 Hz). La fréquence audible maximale et le taux de réussite sont enregistrés.
 - **Fréquence manuelle :** boutons et touches pour 8 kHz, 16 kHz, ±1 kHz, ±100 Hz et ±10 Hz.
 - **Sons sans clic :** chaque son a un fondu d'entrée et de sortie de 40 ms, pour éviter les clics audibles même quand le son lui-même ne l'est pas.
 - **Effets sonores bonne / mauvaise réponse :** repris tels quels du programme original.

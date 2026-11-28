@@ -332,7 +332,7 @@ const SLOTS = 13, SLOT_MS = 200, FMIN = 10, START_FREQ = 8000;
 // so the output is already running steadily before the first tone and after the last one.
 const LEAD_MS = 1000, TAIL_MS = 1000;
 let FMAX = 23990;
-let freq = START_FREQ, step = 1000, total = 0, correct = 0, maxHeard = -1;
+let freq = START_FREQ, total = 0, correct = 0, maxHeard = -1;
 let volume = Math.max(0, Math.min(100, store.get("volume", 50)));
 let autoChange = store.get("auto", true), cont = false, waiting = false;
 let answerCount = 0, pattern = [], patternBuf = null;
@@ -483,10 +483,19 @@ function applyLanguage() {
 }
 
 // ------------------------------------------------------------ test logic
+// Auto-change: after a wrong answer, go back to the last correct frequency and approach the failed one
+// with ever smaller steps (1000 -> 500 -> 200 -> 100 -> 50 -> 20 -> 10 Hz), never stepping onto or past it.
+const STEPS = [1000, 500, 200, 100, 50, 20, 10];
+let stepIdx = 0, good = -1, ceil = Infinity;  // step index, last correct freq, lowest failed freq above it
+function resetSteps() { stepIdx = 0; good = -1; ceil = Infinity; }
+function nextUp() {  // next frequency to try above `good`
+  while (stepIdx < STEPS.length - 1 && good + STEPS[stepIdx] >= ceil) stepIdx++;
+  return good + STEPS[stepIdx];
+}
 function setFreq(f) {
   if (waiting) return;
   freq = Math.max(FMIN, Math.min(FMAX, f));
-  step = 1000;
+  resetSteps();
   if (cont) { playContinuous(); setStatus("ST_CONT", [freq]); }
   update();
 }
@@ -544,10 +553,14 @@ function answer(n) {
     if (f > maxHeard) maxHeard = f;
     setStatus("ST_CORRECT", [f], "ok");
     playEffect("correct");
-    if (autoChange) freq = Math.min(FMAX, f + step);
+    if (autoChange) { good = f; if (f >= ceil) ceil = Infinity; freq = Math.min(FMAX, nextUp()); }
   } else {
     setStatus("ST_WRONG", [f, answerCount], "ng");
-    if (autoChange) { freq = Math.max(FMIN, f - step); if (step > 10) step /= 10; }
+    if (autoChange) {
+      ceil = Math.min(ceil, f);
+      if (good >= 0 && good < f) { if (stepIdx < STEPS.length - 1) stepIdx++; freq = Math.min(FMAX, nextUp()); }  // back to last correct, smaller step
+      else freq = Math.max(FMIN, f - STEPS[stepIdx]);                                                          // nothing heard yet: keep going down
+    }
     $("ansMsg").textContent = fmt(T("A_MSG"), answerCount);
     $("ansPattern").textContent = pattern.map(on => on ? "○" : "＿").join("");
     playEffect("wrong");
@@ -558,7 +571,7 @@ function answer(n) {
 
 function resetAll() {
   stopSound(); clearTimeout(playTimer); clearTimeout(noiseTimer);
-  waiting = false; cont = false; freq = START_FREQ; step = 1000; total = correct = 0; maxHeard = -1;
+  waiting = false; cont = false; freq = START_FREQ; resetSteps(); total = correct = 0; maxHeard = -1;
   setStatus("ST_READY");
   update();
 }
@@ -641,7 +654,7 @@ document.querySelectorAll(".menu .items button").forEach(b => b.addEventListener
       $("dlgWave").showModal();
       break;
     case "volume": openVolume(); break;
-    case "auto": autoChange = !autoChange; step = 1000; store.set("auto", autoChange); update(); break;
+    case "auto": autoChange = !autoChange; resetSteps(); store.set("auto", autoChange); update(); break;
     case "cont":
       if (waiting) return;
       cont = !cont; clearTimeout(noiseTimer);

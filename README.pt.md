@@ -17,7 +17,7 @@ O programa original guardava seus textos em japonês em Shift-JIS, por isso exib
 ## Recursos
 
 - **Teste de audição:** um tom curto de 200 ms soa de 1 a 5 vezes em posições aleatórias dentro de uma janela fixa de 2,6 s, e você responde quantas vezes o ouviu. Como a duração é fixa, ela não entrega a resposta.
-- **Mudar a frequência automaticamente:** uma resposta certa aumenta a frequência; uma errada volta um passo e diminui o passo (1000 → 100 → 10 Hz). A frequência audível máxima e a taxa de acertos são registradas.
+- **Mudar a frequência automaticamente:** uma resposta certa aumenta a frequência; uma errada volta um passo e diminui o passo (1000 → 500 → 200 → 100 → 50 → 20 → 10 Hz). A frequência audível máxima e a taxa de acertos são registradas.
 - **Frequência manual:** botões e teclas para 8 kHz, 16 kHz, ±1 kHz, ±100 Hz e ±10 Hz.
 - **Tons sem estalos:** cada tom tem entrada e saída suaves de 40 ms, evitando estalos audíveis mesmo quando o próprio tom não é.
 - **Efeitos sonoros de acerto / erro:** usados sem alterações do programa original.
