@@ -855,9 +855,26 @@ function openShare() {
 LANGS.filter(l => l.code !== "mn-Mong").forEach(l => $("shareLang").appendChild(new Option(l.name, l.code)));
 $("shareLang").addEventListener("change", e => { shareLang = e.target.value; renderShare(); });
 $("shareNick").addEventListener("input", () => { clearTimeout(renderShare.t); renderShare.t = setTimeout(renderShare, 150); });
+// The card as a PNG file right now (a share must start within the click, so no waiting for toBlob)
+function shareFileNow() {
+  if (renderShare.t) { clearTimeout(renderShare.t); renderShare.t = 0; renderShare(); }   // pending nickname edit
+  if (shareFile) return shareFile;
+  const bin = atob(shareCanvas.toDataURL("image/png").split(",")[1]);
+  const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+  return new File([bytes], "hearing-age.png", { type: "image/png" });
+}
+// iPhone / iPad: a web page cannot write to Photos and a download lands in Files, so "Save image" opens the
+// share sheet with just the image, where "Save Image" puts it in Photos. Elsewhere: download the PNG.
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 $("shareSave").addEventListener("click", () => {
+  const file = shareFileNow();
+  if (IS_IOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file] }).catch(() => {});
+    return;
+  }
   const a = document.createElement("a");
-  a.href = shareCanvas.toDataURL("image/png"); a.download = "hearing-age.png"; a.click();
+  a.href = URL.createObjectURL(file); a.download = "hearing-age.png"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
 $("shareCopy").addEventListener("click", () => {
   const blob = new Promise(r => shareCanvas.toBlob(r, "image/png"));
@@ -865,8 +882,8 @@ $("shareCopy").addEventListener("click", () => {
     .then(() => { $("shareMsg").textContent = T("SH_COPIED"); }, () => { $("shareMsg").textContent = ""; });
 });
 $("shareGo").addEventListener("click", () => {
-  const data = { files: shareFile ? [shareFile] : [], title: T("S_APPNAME"), text: SHARE_URL };
-  if (shareFile && navigator.canShare(data)) navigator.share(data).catch(() => {});
+  const data = { files: [shareFileNow()], title: T("S_APPNAME"), text: SHARE_URL };
+  if (navigator.canShare(data)) navigator.share(data).catch(() => {});
   else navigator.share({ title: T("S_APPNAME"), url: SHARE_URL }).catch(() => {});
 });
 $("shareClose").addEventListener("click", () => $("dlgShare").close());
