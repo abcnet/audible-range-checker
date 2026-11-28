@@ -1015,7 +1015,8 @@ static INT_PTR CALLBACK ShareProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         SetItem(h, IDCANCEL, W_CLOSE);
         RenderCard(L"");
         CenterOnOwnerOrScreen(h);
-        return TRUE;
+        SetFocus(GetDlgItem(h, IDC_SH_NICK));  // ready for a nickname
+        return FALSE;
     }
     case WM_DRAWITEM: {
         DRAWITEMSTRUCT* di = (DRAWITEMSTRUCT*)lp;

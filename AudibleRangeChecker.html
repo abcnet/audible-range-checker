@@ -367,7 +367,8 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
   </div>
   <div class="sharebody">
     <img id="shareImg" alt="">
-    <input type="text" id="shareNick" maxlength="24" autocomplete="off" data-ph="SH_NICK">
+    <!-- autofocus: ready for a nickname (otherwise the language list gets the focus and iOS opens its picker) -->
+    <input type="text" id="shareNick" maxlength="24" autocomplete="off" data-ph="SH_NICK" autofocus>
     <div class="small" id="shareMsg" aria-live="polite"></div>
   </div>
   <div class="actions">
