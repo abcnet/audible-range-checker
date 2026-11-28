@@ -52,7 +52,7 @@ Mac 键盘上：Page Up 为 fn+↑，Page Down 为 fn+↓，Home 为 fn+←。
 
 ## 版权与许可
 
-**原版软件：** 可聴周波数域チェッカ ver 1.010，Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>。本项目是**非官方**的重新实现，与原作者没有关联，也未获得原作者认可，不包含原版程序的任何代码。
+**原版软件：** 可聴周波数域チェッカ ver 1.010，Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>。本项目是**非官方**的重新实现，与原作者没有关联，也未获得原作者认可，不包含原版程序的任何代码。
 
 **音效：** `src/sounds/correct.wav` 和 `src/sounds/wrong.wav`（也内嵌在两个版本中）原样提取自原版程序，**版权归原作者 MASUDA Yoshihiro 所有**，**不**适用本项目的许可证，详见 [NOTICE](NOTICE)。如果您是原作者并希望移除，请提交 issue，我们会替换掉它们。
 

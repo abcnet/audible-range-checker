@@ -69,7 +69,7 @@
   "W_ERROPEN": "無法開啟檔案進行寫入。",
   "W_SAVED": "已儲存：\n%ls",
   "H_USAGE": "【使用方法】\n1. 先在「聲音 → 音量設定」中把音量調到適當大小（切勿過大）。\n2. 用「手動設定頻率」的按鈕或鍵盤選擇要檢測的頻率。\n3. 按「開始檢測」，程式會在約 2.6 秒內隨機發出 1～5 次短音（每次 200 ms）。\n4. 按下聽到的次數（1～5）；聽不出來時按「聽不出來！」。\n5. 答對過的最高頻率會顯示在「最高可聽頻率」中。\n\n開啟「自動變更頻率」時：答對則提高頻率；答錯則退回並縮小間距（1000 → 500 → 250 → … → 10 Hz）。\n\n【快速鍵】\nPage Up / Page Down：±1000 Hz\n↑ / ↓：±100 Hz\n→ / ←：±10 Hz\nEnter / 空白鍵 / +：開始檢測\n1～5：回答次數　　0 / -：聽不出來\nHome：從頭開始　　Esc：結束",
-  "H_ABOUT": "%ls  ver %ls (Unicode)\n\n多語言 Unicode 重製版。\n\n原版：可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/\n\n音效（答對 / 答錯）取自原版程式，著作權歸原作者所有。\n本程式為非官方的重新實作，與原作者無關。",
+  "H_ABOUT": "%ls  ver %ls (Unicode)\n\n多語言 Unicode 重製版。\n\n原版：可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttps://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php\n\n音效（答對 / 答錯）取自原版程式，著作權歸原作者所有。\n本程式為非官方的重新實作，與原作者無關。",
   "S_TRANSLATION": "中文文字由 Claude（Anthropic 的 AI）翻譯。日文介面文字著作權屬於原作者 MASUDA Yoshihiro。",
   "W_MACKEYS": "\n\n【Mac】Page Up = fn+↑，Page Down = fn+↓，Home = fn+←",
   "W_WEBNOTE": "\n\n（網頁版，可在 macOS / Windows / iOS 的瀏覽器中執行）",

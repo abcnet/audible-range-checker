@@ -129,7 +129,7 @@ T = dict(
             "[tobcilagurud]\n`Page Up / Page Down`: +/-1000 `Hz`\n↑ / ↓: +/-100 `Hz`\n→ / ←: +/-10 `Hz`\n"
             "`Enter / Space` / +: xalgalta eqileqU\n1-5: qarigulta    0 / -: medeqU Ugei\n`Home`: daqin eqileqU    `Esc`: garqu",
     H_ABOUT="%ls  `ver` %ls (`Unicode`)\n\nolan qele_tei `Unicode` daqin qeregjigUlUlte.\n\n"
-            "eqe qubilburi: `可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttp://masudayoshihiro.jp/`\n\n"
+            "eqe qubilburi: `可聴周波数域チェッカ ver 1.010\nCopyright (C) 2006 MASUDA Yoshihiro\nhttps://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php`\n\n"
             "dagun_u effekt_i (jOb / burugu) eqe program_aca abugsan bOged joqiyagci_yin erke ni eqe joqiyagci_dur qamiyarun-a.\n"
             "ene bol eqe joqiyagci_tai qolbog-a Ugei, alban busu daqin qeregjigUlUlte bolai.",
     S_TRANSLATION="monggol orcigulg-a_yi `Claude` (`Anthropic`_un qimel oyun uqagan) qigsen. yapon UsUg © `MASUDA Yoshihiro`.",

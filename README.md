@@ -132,7 +132,7 @@ This README is also translated into a few languages (`README.<code>.md`, shorten
 
 ## Copyright and license
 
-**Original software:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>. This project is an **unofficial** reimplementation. It is not affiliated with or endorsed by the original author, and it contains none of the original program code.
+**Original software:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>. This project is an **unofficial** reimplementation. It is not affiliated with or endorsed by the original author, and it contains none of the original program code.
 
 **Sound effects:** `src/sounds/correct.wav` and `src/sounds/wrong.wav`, also embedded in both builds, were extracted unchanged from the original program. **Their copyright belongs to the original author, MASUDA Yoshihiro.** They are **not** covered by this project's license; see [NOTICE](NOTICE). If you are the author and want them removed, please open an issue and they will be replaced.
 

@@ -52,7 +52,7 @@ La frequenza massima verificabile è appena sotto la metà della frequenza di ca
 
 ## Copyright e licenza
 
-**Software originale:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>. Questo progetto è una reimplementazione **non ufficiale**. Non è affiliato all'autore originale né da lui approvato, e non contiene alcun codice del programma originale.
+**Software originale:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>. Questo progetto è una reimplementazione **non ufficiale**. Non è affiliato all'autore originale né da lui approvato, e non contiene alcun codice del programma originale.
 
 **Effetti sonori:** `src/sounds/correct.wav` e `src/sounds/wrong.wav`, incorporati anche in entrambe le versioni, sono stati estratti senza modifiche dal programma originale. **Il loro copyright appartiene all'autore originale, MASUDA Yoshihiro.** **Non** sono coperti dalla licenza di questo progetto; vedi [NOTICE](NOTICE). Se sei l'autore e desideri che vengano rimossi, apri una issue e saranno sostituiti.
 

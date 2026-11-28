@@ -52,7 +52,7 @@ Mac のキーボードでは、Page Up は fn+↑、Page Down は fn+↓、Home 
 
 ## 著作権とライセンス
 
-**オリジナル版：** 可聴周波数域チェッカ ver 1.010、Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>。このプロジェクトは**非公式**の再実装で、原作者とは関係がなく、原作者の承認も受けていません。オリジナル版のプログラムコードは一切含みません。
+**オリジナル版：** 可聴周波数域チェッカ ver 1.010、Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>。このプロジェクトは**非公式**の再実装で、原作者とは関係がなく、原作者の承認も受けていません。オリジナル版のプログラムコードは一切含みません。
 
 **効果音：** `src/sounds/correct.wav` と `src/sounds/wrong.wav`（両方の版にも埋め込まれています）はオリジナル版からそのまま取り出したもので、**著作権は原作者の MASUDA Yoshihiro 氏に帰属します。** このプロジェクトのライセンスの対象**外**です。詳しくは [NOTICE](NOTICE) をご覧ください。原作者の方で削除をご希望の場合は、issue でお知らせいただければ差し替えます。
 

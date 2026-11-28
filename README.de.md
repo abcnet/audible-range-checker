@@ -52,7 +52,7 @@ Die höchste prüfbare Frequenz liegt knapp unter der halben Abtastrate des Audi
 
 ## Urheberrecht und Lizenz
 
-**Originalsoftware:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>. Dieses Projekt ist eine **inoffizielle** Neuimplementierung. Es steht in keiner Verbindung zum ursprünglichen Autor, wird nicht von ihm unterstützt und enthält keinen Code des Originalprogramms.
+**Originalsoftware:** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>. Dieses Projekt ist eine **inoffizielle** Neuimplementierung. Es steht in keiner Verbindung zum ursprünglichen Autor, wird nicht von ihm unterstützt und enthält keinen Code des Originalprogramms.
 
 **Soundeffekte:** `src/sounds/correct.wav` und `src/sounds/wrong.wav`, die auch in beide Versionen eingebettet sind, wurden unverändert aus dem Originalprogramm entnommen. **Das Urheberrecht daran liegt beim ursprünglichen Autor, MASUDA Yoshihiro.** Sie fallen **nicht** unter die Lizenz dieses Projekts; siehe [NOTICE](NOTICE). Wenn Sie der Autor sind und die Entfernung wünschen, eröffnen Sie bitte ein Issue; sie werden dann ersetzt.
 

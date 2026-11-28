@@ -52,7 +52,7 @@ La fréquence maximale testable est juste en dessous de la moitié de la fréque
 
 ## Droits d'auteur et licence
 
-**Logiciel original :** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <http://masudayoshihiro.jp/>. Ce projet est une réimplémentation **non officielle**. Il n'est ni affilié à l'auteur original ni approuvé par lui, et ne contient aucun code du programme original.
+**Logiciel original :** 可聴周波数域チェッカ ver 1.010, Copyright (C) 2006 MASUDA Yoshihiro — <https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php>. Ce projet est une réimplémentation **non officielle**. Il n'est ni affilié à l'auteur original ni approuvé par lui, et ne contient aucun code du programme original.
 
 **Effets sonores :** `src/sounds/correct.wav` et `src/sounds/wrong.wav`, également intégrés aux deux versions, ont été extraits tels quels du programme original. **Leurs droits d'auteur appartiennent à l'auteur original, MASUDA Yoshihiro.** Ils ne sont **pas** couverts par la licence de ce projet ; voir [NOTICE](NOTICE). Si vous êtes l'auteur et souhaitez leur retrait, ouvrez une issue et ils seront remplacés.
 

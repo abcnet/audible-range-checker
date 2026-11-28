@@ -66,7 +66,7 @@ def check(code, en):
             errs.append(f"{k}: {v.count('|')} '|' separators, en has {e.count('|')}")
         if k in LIMITS and width(v) > LIMITS[k]:
             warns.append(f"{k}: width {width(v)} > {LIMITS[k]}: {v!r}")
-    for must in ("可聴周波数域チェッカ ver 1.010", "Copyright (C) 2006 MASUDA Yoshihiro", "http://masudayoshihiro.jp/"):
+    for must in ("可聴周波数域チェッカ ver 1.010", "Copyright (C) 2006 MASUDA Yoshihiro", "https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php"):
         if must not in d.get("H_ABOUT", ""):
             errs.append(f"H_ABOUT must contain {must!r} verbatim")
     for must in ("Claude", "Anthropic", "MASUDA Yoshihiro"):

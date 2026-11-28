@@ -159,7 +159,7 @@ R = {
     "\n"
     "<yuo bba>: 可聴周波数域チェッカ ver 1.010\n"
     "Copyright (C) 2006 MASUDA Yoshihiro\n"
-    "http://masudayoshihiro.jp/\n"
+    "https://web.archive.org/web/2007/http://masudayoshihiro.jp/software/mamimi.php\n"
     "\n"
     "<shy yi> (<de> / <ap de>) <li> <yuo bba cie> <ne> <ji la> , <ba qie> <yuo zuo zhe> <ddi> .\n"
     "<cy li> <ap guo fa> <cuo xi shy xie> <ddi> , <yuo zuo zhe> <guo xi> <ap mu> ."
