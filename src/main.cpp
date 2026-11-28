@@ -364,6 +364,7 @@ static void UpdateMain() {
     for (int id : freqBtns) EnableWindow(GetDlgItem(g_hMain, id), !g_waiting);
     for (int id : ansBtns) EnableWindow(GetDlgItem(g_hMain, id), g_waiting);
     EnableWindow(GetDlgItem(g_hMain, IDC_START), !g_waiting);
+    EnableWindow(GetDlgItem(g_hMain, IDC_REPLAY), g_waiting);
     HWND f = GetFocus();
     if (!f || !IsWindowEnabled(f))
         SendMessageW(g_hMain, WM_NEXTDLGCTL, (WPARAM)GetDlgItem(g_hMain, g_waiting ? IDC_A1 : IDC_START), TRUE);
@@ -443,6 +444,7 @@ static void ApplyLanguage() {
     SetItem(g_hMain, IDC_G_MANUAL, G_MANUAL);
     SetItem(g_hMain, IDC_G_CHECK, G_CHECK);
     SetItem(g_hMain, IDC_START, B_START);
+    SetItem(g_hMain, IDC_REPLAY, A_REPLAY);
     SetItem(g_hMain, IDC_G_COUNT, G_COUNT);
     SetItem(g_hMain, IDC_DK, B_DK);
     SetItem(g_hMain, IDC_G_MAX, G_MAX);
@@ -734,6 +736,14 @@ static void StartCheck() {
     UpdateMain();
 }
 
+// Play the current check's clip again (same pattern) while the answer is still pending.
+static void ReplayCheck() {
+    if (!g_waiting || g_patternPcm.empty()) return;
+    PlayPcm(g_patternPcm, false);
+    SetStatus(ST_PLAYING, g_freq);
+    SetTimer(g_hMain, TIMER_PLAY, LEAD_MS + SLOTS * SLOT_MS + 100, NULL);
+}
+
 static void Answer(int n) {
     if (!g_waiting) return;
     StopSound();
@@ -788,6 +798,7 @@ static bool HandleKey(WPARAM vk) {
     case VK_ADD: case VK_OEM_PLUS: case VK_RETURN: case VK_SPACE: StartCheck(); return true;
     case '0': case VK_NUMPAD0: case VK_SUBTRACT: case VK_OEM_MINUS: Answer(0); return true;
     case VK_HOME:  ResetAll(); return true;
+    case 'R':      ReplayCheck(); return true;
     case VK_ESCAPE: PostMessageW(g_hMain, WM_CLOSE, 0, 0); return true;
     }
     if (vk >= '1' && vk <= '5') { Answer((int)(vk - '0')); return true; }
@@ -848,6 +859,7 @@ static INT_PTR CALLBACK MainProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
         case IDC_UP10:  SetFreq(g_freq + 10); break;
         case IDC_DN10:  SetFreq(g_freq - 10); break;
         case IDC_START: StartCheck(); break;
+        case IDC_REPLAY: ReplayCheck(); break;
         case IDC_A1: case IDC_A2: case IDC_A3: case IDC_A4: case IDC_A5: Answer(id - IDC_A1 + 1); break;
         case IDC_DK:    Answer(0); break;
         case IDC_RESET: ResetAll(); break;

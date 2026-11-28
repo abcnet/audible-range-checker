@@ -21,6 +21,7 @@ The original program stored its Japanese text in Shift-JIS, so it showed garbled
 - **Auto-change frequency:** a correct answer raises the frequency. A wrong answer steps back and makes the step smaller (1000 → 100 → 10 Hz). Highest audible frequency and accuracy are tracked.
 - **Manual frequency:** buttons and keys for 8 kHz, 16 kHz, ±1 kHz, ±100 Hz and ±10 Hz.
 - **Correct / wrong sound effects:** taken unchanged from the original program (see [Copyright](#copyright-and-license)).
+- **Replay:** while the answer is still pending, *Replay* (or the R key) plays the same check again.
 - **Pattern display:** after a wrong answer it shows the pattern that was played (○ tone, ＿ silence), with a replay button.
 - **Speaker volume:** a calibration dialog with a sample tone, plus a continuous-tone mode and a "silent data" mode for checking for hiss or noise.
 - **Save a tone as a WAVE file:** 48 kHz, mono, 16-bit, 2 s, with optional fade in / out.
@@ -65,7 +66,7 @@ Traditional (vertical) Mongolian script is not supported yet: Win32 controls can
 ## Usage
 
 1. Adjust the volume first (*Sound → Volume*). **Start low.** High-frequency tones at high volume can damage your hearing and your speakers.
-   **Use headphones**: the built-in speakers of phones, tablets and laptops distort high frequencies, which can make you "hear" tones that you actually cannot (results above about 15 kHz are unreliable on them).
+   **Use headphones** (on phones and tablets, the web version reminds you before the first check): the built-in speakers of phones, tablets and laptops distort high frequencies, which can make you "hear" tones that you actually cannot (results above about 15 kHz are unreliable on them).
 2. Choose a frequency, then press **Start check** (or Enter / Space / +).
 3. Press the number of tones you heard (1–5), or **Don't know!** (0 / -).
 
@@ -75,6 +76,7 @@ Traditional (vertical) Mongolian script is not supported yet: Win32 controls can
 | ↑ / ↓ | ±100 Hz |
 | → / ← | ±10 Hz |
 | Enter / Space / + | Start check |
+| R | Replay the current check |
 | 1–5 | Answer |
 | 0 / - | Don't know |
 | Home | Start over |

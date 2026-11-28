@@ -38,6 +38,7 @@
 #define IDC_RATEVAL     1024
 #define IDC_RATECNT     1025
 #define IDC_STATUS      1026
+#define IDC_REPLAY      1030
 #define IDC_RESET       1027
 #define IDC_EXIT        1028
 

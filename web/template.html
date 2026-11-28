@@ -86,6 +86,10 @@ legend { padding: 0 4px; color: var(--muted); font-size: .93rem; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn.primary { border-color: var(--accent); }
 .wide { width: 100%; padding: 10px; font-size: 1.05rem; }
+.startrow { display: flex; gap: 8px; }
+.startrow #replay { width: auto; flex: 0 0 auto; min-width: 7em; }
+.phones { font-size: 1.05rem; line-height: 1.5; max-width: 26em; }
+.phones::before { content: "🎧"; display: block; font-size: 2.4rem; text-align: center; margin-bottom: 6px; }
 .answers { display: grid; grid-template-columns: repeat(5, 1fr) 2.4fr; gap: 6px; }
 .answers .btn { padding: 10px 4px; }
 #status { min-height: 1.4em; margin: 4px 2px 10px; }
@@ -164,7 +168,10 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
   </div>
 
   <fieldset class="row" style="display:block"><legend data-s="G_CHECK"></legend>
-    <button class="btn primary wide" id="start" data-s="B_START" data-tip="start"></button>
+    <div class="startrow">
+      <button class="btn primary wide" id="start" data-s="B_START" data-tip="start"></button>
+      <button class="btn wide" id="replay" data-s="A_REPLAY"></button>
+    </div>
     <fieldset style="margin-top:10px"><legend data-s="G_COUNT"></legend>
       <div class="answers">
         <button class="btn a" data-a="1" data-tip="ans:1">1</button>
@@ -232,6 +239,13 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
       <button class="btn" id="wCreate" data-s="W_CREATE"></button>
     </span>
     <button class="btn primary" id="wClose" data-s="W_CLOSE"></button>
+  </div>
+</dialog>
+
+<dialog id="dlgPhones">
+  <p class="phones" data-s="V_HEADPHONES"></p>
+  <div class="actions" style="justify-content:flex-end">
+    <button class="btn primary" id="phonesOk" data-s="S_OKBTN"></button>
   </div>
 </dialog>
 
@@ -436,6 +450,7 @@ function update() {
   document.querySelectorAll(".btn.f").forEach(b => b.disabled = waiting);
   document.querySelectorAll(".btn.a").forEach(b => b.disabled = !waiting);
   $("start").disabled = waiting;
+  $("replay").disabled = !waiting;
   $("mAuto").setAttribute("aria-checked", autoChange);
   $("mCont").setAttribute("aria-checked", cont);
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === langSetting));
@@ -476,8 +491,13 @@ function setFreq(f) {
   update();
 }
 
+// Phones and tablets: before the first check, warn that the built-in speaker is unreliable at high frequencies.
+const IS_MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let phonesWarned = false;
 function startCheck() {
   if (waiting) return;
+  if (IS_MOBILE && !phonesWarned) { phonesWarned = true; $("dlgPhones").showModal(); return; }
   const c = audio();
   clearTimeout(noiseTimer);
   cont = false;
@@ -505,6 +525,15 @@ function startCheck() {
   $("start").blur();
 }
 
+// Play the current check's clip again (same pattern) while the answer is still pending.
+function replayCheck() {
+  if (!waiting || !patternBuf) return;
+  playBuffer(patternBuf);
+  clearTimeout(playTimer);
+  playTimer = setTimeout(() => { if (waiting) setStatus("ST_ASK"); }, LEAD_MS + SLOTS * SLOT_MS + 100);
+  setStatus("ST_PLAYING", [freq]);
+  $("replay").blur();
+}
 function answer(n) {
   if (!waiting) return;
   stopSound(); clearTimeout(playTimer);
@@ -594,6 +623,8 @@ document.querySelectorAll(".btn.f").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll(".btn.a").forEach(b => b.onclick = () => answer(+b.dataset.a));
 $("start").onclick = startCheck;
+$("replay").onclick = replayCheck;
+$("phonesOk").onclick = () => { $("dlgPhones").close(); startCheck(); };
 $("langSel").addEventListener("change", e => { langSetting = e.target.value; store.set("langCode", langSetting); applyLanguage(); e.target.blur(); });
 $("reset").onclick = resetAll;
 
@@ -639,6 +670,7 @@ document.addEventListener("keydown", e => {
     ArrowRight: () => setFreq(freq + 10), ArrowLeft: () => setFreq(freq - 10),
     "+": startCheck, "=": startCheck, Enter: startCheck, " ": startCheck,
     "0": () => answer(0), "-": () => answer(0),
+    r: replayCheck, R: replayCheck,
     Home: resetAll, Escape: () => { stopSound(); if (cont) { cont = false; setStatus("ST_READY"); update(); } },
   }[k] || (/^[1-5]$/.test(k) ? () => answer(+k) : null);
   if (act) { e.preventDefault(); act(); }
