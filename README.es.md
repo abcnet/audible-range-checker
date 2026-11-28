@@ -24,7 +24,7 @@ El programa original guardaba sus textos japoneses en Shift-JIS, por lo que most
 - **Tras una respuesta incorrecta** se muestra el patrón reproducido (○ tono, ＿ silencio), con un botón para repetirlo.
 - **Volumen:** un diálogo de ajuste con sonido de prueba, un modo de tono continuo y un modo de «datos silenciosos» para detectar siseo o ruido.
 - **Guardar un tono como archivo WAVE:** 48 kHz, mono, 16 bits, 2 s, con fundido opcional.
-- **79 idiomas:** se eligen automáticamente según el idioma del sistema o del navegador, o a mano en el menú *Idioma*.
+- **85 idiomas** (84 en la versión para Windows): se eligen automáticamente según el idioma del sistema o del navegador, o a mano en el menú *Idioma*.
 
 ## Uso
 

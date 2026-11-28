@@ -11,12 +11,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from gen_strings import FALLBACK, LANGS  # noqa: E402  (same language order and fallbacks as the exe)
+from gen_strings import FALLBACK, WEB_LANGS  # noqa: E402  (the exe's languages and fallbacks, plus web-only ones)
 
 
 def main():
     data = {}
-    for code in LANGS:
+    for code in WEB_LANGS:
         path = os.path.join(ROOT, "i18n", code + ".json")
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:

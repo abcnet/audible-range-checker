@@ -15,7 +15,7 @@ LANGS = [
     "de", "fr", "es", "ca", "pt", "pt-PT", "it", "nl", "sv", "nb", "da", "fi",
     "et", "lv", "lt", "pl", "cs", "sk", "hr", "sl", "hu", "ro", "el", "ru", "uk", "bg", "tr", "az", "kmr", "ka", "hy",
     # Africa
-    "sw", "ha", "yo", "ig", "am", "om", "so",
+    "sw", "ha", "yo", "ig", "am", "om", "so", "rw", "mg", "sn", "zu", "xh",
     # Asia
     "mn", "bo", "ii", "ug", "kk", "kk-Arab", "ky", "ky-Arab", "uz", "vi", "th", "km", "my", "id", "ms", "fil",
     "hi", "mr", "ne", "pa", "gu", "bn", "as", "or", "ta", "te", "kn", "ml", "si",
@@ -39,10 +39,11 @@ FALLBACK = {
     **dict.fromkeys(["sc", "scn", "vec", "nap", "fur", "lij", "lmo", "pms"], "it"),
     **dict.fromkeys(["gl", "eu", "ast", "an", "lad", "gn", "qu", "quz", "ay"], "es"),
     "kea": "pt-PT",
-    **dict.fromkeys(["br", "oc", "co", "wa", "ht", "mg", "rn", "ln", "kg", "lua", "wo", "bm", "ff", "sg", "kab", "mfe"], "fr"),
+    **dict.fromkeys(["br", "oc", "co", "wa", "ht", "ln", "kg", "lua", "wo", "bm", "ff", "sg", "kab", "mfe"], "fr"),
     **dict.fromkeys(["ary", "arz", "arq", "ars", "apc", "acm", "ajp", "aeb", "afb", "ayl", "apd",
                      "ber", "zgh", "tzm", "shi", "rif"], "ar"),
-    "yi": "he", "swc": "sw",
+    "yi": "he", "swc": "sw", "rn": "rw",
+    **dict.fromkeys(["nd", "nr", "ss"], "zu"),   # Ndebele, Swati: Nguni languages close to Zulu
     **dict.fromkeys(["lrc", "glk", "mzn", "bqi"], "fa"), "haz": "fa-AF",
     **dict.fromkeys(["pnb", "skr", "hno", "bal", "brh", "sd", "ks"], "ur"),
     **dict.fromkeys(["bho", "mai", "awa", "mag", "hne", "raj", "mwr", "bgc", "doi", "kok", "sa", "brx", "sat"], "hi"),
@@ -54,6 +55,10 @@ FALLBACK = {
     **dict.fromkeys(["ceb", "ilo", "hil", "war", "pam", "bik", "pag"], "fil"),
     "za": "zh-Hans",
 }
+# Web-only languages, inserted into the web version's menu after the given language. The exe's Win32
+# controls can't lay out vertical traditional Mongolian, so the exe keeps mapping mn-Mong / mn-CN to zh-Hans.
+WEB_ONLY = {"mn-Mong": "mn"}
+WEB_LANGS = [x for c in LANGS for x in [c] + [w for w, after in WEB_ONLY.items() if after == c]]
 assert all(v in LANGS for v in FALLBACK.values()), "FALLBACK target missing from LANGS"
 assert not set(FALLBACK) & set(LANGS), "FALLBACK source is itself in LANGS"
 

@@ -25,43 +25,45 @@ The original program stored its Japanese text in Shift-JIS, so it showed garbled
 - **Pattern display:** after a wrong answer it shows the pattern that was played (○ tone, ＿ silence), with a replay button.
 - **Speaker volume:** a calibration dialog with a sample tone, plus a continuous-tone mode and a "silent data" mode for checking for hiss or noise.
 - **Save a tone as a WAVE file:** 48 kHz, mono, 16-bit, 2 s, with optional fade in / out.
-- **79 languages:** switched automatically from the system or browser language, or by hand from the *Language* menu (the web version also has a 🌐 selector). The 10 right-to-left languages (ئۇيغۇرچە, قازاق ٴتىلى (توتە جازۋ), قىرعىزچا (اراب جازۇۇسۇ), العربية, עברית, فارسی, دری, پښتو, کوردیی ناوەندی, اردو) use a fully mirrored layout.
+- **85 languages** (84 in the Windows version; traditional Mongolian is web-only): switched automatically from the system or browser language, or by hand from the *Language* menu (the web version also has a 🌐 selector). The 10 right-to-left languages (ئۇيغۇرچە, قازاق ٴتىلى (توتە جازۋ), قىرعىزچا (اراب جازۇۇسۇ), العربية, עברית, فارسی, دری, پښتو, کوردیی ناوەندی, اردو) use a fully mirrored layout.
 
 | Code | Language | Code | Language | Code | Language |
 |---|---|---|---|---|---|
-| `en` | English | `el` | Ελληνικά | `km` | ខ្មែរ |
-| `zh-Hans` | 简体中文 | `ru` | Русский | `my` | မြန်မာ |
-| `zh-Hant` | 繁體中文 | `uk` | Українська | `id` | Bahasa Indonesia |
-| `ja` | 日本語 | `bg` | Български | `ms` | Bahasa Melayu |
-| `ko` | 한국어 | `tr` | Türkçe | `fil` | Filipino |
-| `de` | Deutsch | `az` | Azərbaycanca | `hi` | हिन्दी |
-| `fr` | Français | `kmr` | Kurmancî | `mr` | मराठी |
-| `es` | Español | `ka` | ქართული | `ne` | नेपाली |
-| `ca` | Català | `hy` | Հայերեն | `pa` | ਪੰਜਾਬੀ |
-| `pt` | Português (Brasil) | `sw` | Kiswahili | `gu` | ગુજરાતી |
-| `pt-PT` | Português (Portugal) | `ha` | Hausa | `bn` | বাংলা |
-| `it` | Italiano | `yo` | Yorùbá | `as` | অসমীয়া |
-| `nl` | Nederlands | `ig` | Igbo | `or` | ଓଡ଼ିଆ |
-| `sv` | Svenska | `am` | አማርኛ | `ta` | தமிழ் |
-| `nb` | Norsk bokmål | `om` | Afaan Oromoo | `te` | తెలుగు |
-| `da` | Dansk | `so` | Soomaali | `kn` | ಕನ್ನಡ |
-| `fi` | Suomi | `mn` | Монгол | `ml` | മലയാളം |
-| `et` | Eesti | `bo` | བོད་ཡིག | `si` | සිංහල |
-| `lv` | Latviešu | `ii` | ꆈꌠꉙ ⚠️ experimental | `ar` | العربية (RTL) |
-| `lt` | Lietuvių | `ug` | ئۇيغۇرچە (RTL) | `he` | עברית (RTL) |
-| `pl` | Polski | `kk` | Қазақ тілі (кирилл) | `fa` | فارسی (RTL) |
-| `cs` | Čeština | `kk-Arab` | قازاق ٴتىلى (توتە جازۋ) (RTL) | `fa-AF` | دری (RTL) |
-| `sk` | Slovenčina | `ky` | Кыргызча (кирилл) | `ps` | پښتو (RTL) |
-| `hr` | Hrvatski | `ky-Arab` | قىرعىزچا (اراب جازۇۇسۇ) (RTL) | `ckb` | کوردیی ناوەندی (RTL) |
-| `sl` | Slovenščina | `uz` | Oʻzbekcha | `ur` | اردو (RTL) |
-| `hu` | Magyar | `vi` | Tiếng Việt |  |  |
-| `ro` | Română | `th` | ไทย |  |  |
+| `en` | English | `uk` | Українська | `vi` | Tiếng Việt |
+| `zh-Hans` | 简体中文 | `bg` | Български | `th` | ไทย |
+| `zh-Hant` | 繁體中文 | `tr` | Türkçe | `km` | ខ្មែរ |
+| `ja` | 日本語 | `az` | Azərbaycanca | `my` | မြန်မာ |
+| `ko` | 한국어 | `kmr` | Kurmancî | `id` | Bahasa Indonesia |
+| `de` | Deutsch | `ka` | ქართული | `ms` | Bahasa Melayu |
+| `fr` | Français | `hy` | Հայերեն | `fil` | Filipino |
+| `es` | Español | `sw` | Kiswahili | `hi` | हिन्दी |
+| `ca` | Català | `ha` | Hausa | `mr` | मराठी |
+| `pt` | Português (Brasil) | `yo` | Yorùbá | `ne` | नेपाली |
+| `pt-PT` | Português (Portugal) | `ig` | Igbo | `pa` | ਪੰਜਾਬੀ |
+| `it` | Italiano | `am` | አማርኛ | `gu` | ગુજરાતી |
+| `nl` | Nederlands | `om` | Afaan Oromoo | `bn` | বাংলা |
+| `sv` | Svenska | `so` | Soomaali | `as` | অসমীয়া |
+| `nb` | Norsk bokmål | `rw` | Ikinyarwanda | `or` | ଓଡ଼ିଆ |
+| `da` | Dansk | `mg` | Malagasy | `ta` | தமிழ் |
+| `fi` | Suomi | `sn` | chiShona | `te` | తెలుగు |
+| `et` | Eesti | `zu` | isiZulu | `kn` | ಕನ್ನಡ |
+| `lv` | Latviešu | `xh` | isiXhosa | `ml` | മലയാളം |
+| `lt` | Lietuvių | `mn` | Монгол | `si` | සිංහල |
+| `pl` | Polski | `mn-Mong` | ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ ⚠️ experimental, web only | `ar` | العربية (RTL) |
+| `cs` | Čeština | `bo` | བོད་ཡིག | `he` | עברית (RTL) |
+| `sk` | Slovenčina | `ii` | ꆈꌠꉙ ⚠️ experimental | `fa` | فارسی (RTL) |
+| `hr` | Hrvatski | `ug` | ئۇيغۇرچە (RTL) | `fa-AF` | دری (RTL) |
+| `sl` | Slovenščina | `kk` | Қазақ тілі (кирилл) | `ps` | پښتو (RTL) |
+| `hu` | Magyar | `kk-Arab` | قازاق ٴتىلى (توتە جازۋ) (RTL) | `ckb` | کوردیی ناوەندی (RTL) |
+| `ro` | Română | `ky` | Кыргызча (кирилл) | `ur` | اردو (RTL) |
+| `el` | Ελληνικά | `ky-Arab` | قىرعىزچا (اراب جازۇۇسۇ) (RTL) |  |  |
+| `ru` | Русский | `uz` | Oʻzbekcha |  |  |
 
-**Fallback languages:** when the system / browser language isn't translated, the program picks a supported language most of its readers can read instead of English, e.g. Tajik / Turkmen / Belarusian → Русский, Serbian / Bosnian / Montenegrin → Hrvatski, Macedonian → Български, Galician / Basque → Español, Javanese / Sundanese → Bahasa Indonesia, Cebuano → Filipino, Lao → ไทย, Haitian Creole / Malagasy → Français, Cantonese → 繁體中文, Zhuang and Mongolian in China → 简体中文, Shahmukhi Punjabi → اردو, Iranian Azerbaijani → فارسی. The full list is `FALLBACK` in `tools/gen_strings.py`; a language that is actually translated always wins.
+**Fallback languages:** when the system / browser language isn't translated, the program picks a supported language most of its readers can read instead of English, e.g. Tajik / Turkmen / Belarusian → Русский, Serbian / Bosnian / Montenegrin → Hrvatski, Macedonian → Български, Galician / Basque → Español, Javanese / Sundanese → Bahasa Indonesia, Cebuano → Filipino, Lao → ไทย, Haitian Creole → Français, Kirundi → Ikinyarwanda, Ndebele / Swati → isiZulu, Cantonese → 繁體中文, Zhuang → 简体中文, Mongolian in China → ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ (web) / 简体中文 (Windows), Shahmukhi Punjabi → اردو, Iranian Azerbaijani → فارسی. The full list is `FALLBACK` in `tools/gen_strings.py`; a language that is actually translated always wins.
 
 ⚠️ **Yi (`ii`) is experimental:** it was machine-written without a dictionary, so uncertain terms (mostly phonetic Chinese loans) are followed by their Chinese meaning in parentheses, e.g. ꀺꇐ（频率）. A native Nuosu speaker can correct the pinyin in `tools/gen_ii.py` and regenerate `i18n/ii.json`.
 
-Traditional (vertical) Mongolian script is not supported yet: Win32 controls cannot lay out vertical text, so it would need a custom-drawn UI.
+⚠️ **Traditional Mongolian (`mn-Mong`) is experimental and web-only:** the page switches to vertical text (columns left to right, so a narrow screen scrolls sideways). Win32 controls cannot lay out vertical text, so the Windows version shows 简体中文 to Mongolian users in China instead. The text was machine-transliterated from Latin and has not been reviewed: corrections go in `tools/gen_mn_mong.py`, which regenerates `i18n/mn-Mong.json`. macOS and iOS ship no Mongolian font, so when this language is shown (or the language list is opened) the page loads Noto Sans Mongolian from Google Fonts; offline it falls back to a local font such as Windows' Mongolian Baiti.
 
 ## Usage
 

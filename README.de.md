@@ -24,7 +24,7 @@ Das Originalprogramm speicherte seine japanischen Texte in Shift-JIS und zeigte 
 - **Nach einer falschen Antwort** wird das gespielte Muster angezeigt (○ Ton, ＿ Stille) und kann wiederholt werden.
 - **Lautstärke:** ein Einstelldialog mit Probeton, dazu ein Dauerton-Modus und ein Modus „stille Daten“ zum Prüfen auf Rauschen.
 - **Ton als WAVE-Datei speichern:** 48 kHz, mono, 16 Bit, 2 s, wahlweise mit Ein-/Ausblenden.
-- **79 Sprachen:** automatisch nach System- oder Browsersprache gewählt oder manuell im Menü *Sprache*.
+- **85 Sprachen** (84 in der Windows-Version): automatisch nach System- oder Browsersprache gewählt oder manuell im Menü *Sprache*.
 
 ## Bedienung
 

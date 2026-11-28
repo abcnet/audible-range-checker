@@ -46,6 +46,32 @@ html:lang(bo) body { font-family: "Kailasa", "Microsoft Himalaya", "Noto Serif T
 html:lang(bo) { font-size: 19px; }
 html:lang(ii) body { font-family: "Microsoft Yi Baiti", "Noto Sans Yi", "SimSun-ExtB", sans-serif; }
 html:lang(ii) { font-size: 17px; }   /* Tibetan fonts draw small glyphs */
+/* Traditional Mongolian (web only): written top to bottom, columns run left to right. The menu bar stays a
+   horizontal bar of vertical labels; main and the dialogs turn vertical, so the page scrolls sideways when narrow.
+   Numbers, the tone pattern and the form controls stay horizontal. Noto Sans Mongolian is loaded on demand
+   (loadMongolianFont), since macOS / iOS ship no Mongolian font; Windows has Mongolian Baiti. */
+:lang(mn-Mong) { font-family: "Noto Sans Mongolian", "Mongolian Baiti", "Menksoft Qagan", sans-serif; }
+html:lang(mn-Mong) { font-size: 17px; }
+html:lang(mn-Mong) .menu > summary, html:lang(mn-Mong) .menu .items:not(:has(#langItems)),
+html:lang(mn-Mong) main, html:lang(mn-Mong) dialog { writing-mode: vertical-lr; }
+html:lang(mn-Mong) .menubar { align-items: flex-start; }
+html:lang(mn-Mong) .menu > summary { padding: 10px 4px; }
+html:lang(mn-Mong) .menu .items:not(:has(#langItems)) { min-width: 0; min-height: 200px; max-height: 70vh; top: calc(100% + 2px); }
+html:lang(mn-Mong) .menu .items:not(:has(#langItems)) button { padding-block: 6px; padding-inline: 26px 10px; }
+html:lang(mn-Mong) main { max-width: none; max-height: max(480px, calc(100vh - 70px)); margin: 0; }
+html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .small, html:lang(mn-Mong) .pattern,
+html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks, html:lang(mn-Mong) .form input { writing-mode: horizontal-tb; }
+html:lang(mn-Mong) .big, html:lang(mn-Mong) .mid, html:lang(mn-Mong) .pattern { padding-inline: 10px; }
+html:lang(mn-Mong) .volrow, html:lang(mn-Mong) .ticks { width: 17em; }
+html:lang(mn-Mong) dialog { max-width: calc(100vw - 32px); max-height: min(520px, calc(100vh - 32px)); overflow: auto; }
+html:lang(mn-Mong) pre.help { max-height: none; }
+/* phones are tall, so keep the side-by-side grids that the narrow-screen rules below would stack sideways */
+html:lang(mn-Mong) .row.top { grid-template-columns: 1fr 1.3fr; }
+html:lang(mn-Mong) .row.res { grid-template-columns: 1fr 1fr; }
+html:lang(mn-Mong) .answers { grid-template-columns: repeat(5, 1fr) 2.4fr; }
+html:lang(mn-Mong) .answers #dk { grid-column: auto; }
+html:lang(mn-Mong) .phones { max-width: none; max-height: 26em; }
+html:lang(mn-Mong) .phones::before { display: inline-block; writing-mode: horizontal-tb; margin: 0 6px 0 0; }
 button, input, select { font: inherit; color: inherit; }
 
 /* menu bar */
@@ -64,7 +90,7 @@ button, input, select { font: inherit; color: inherit; }
 #langItems { display: grid; grid-template-columns: repeat(3, minmax(9.5em, 1fr)); }
 .menu .items:has(#langItems) { min-width: 0; width: max-content; max-width: calc(100vw - 16px); max-height: 75vh; overflow-y: auto; }
 @media (max-width: 560px) { #langItems { grid-template-columns: repeat(2, minmax(8em, 1fr)); } }
-.menu .items hr { border: 0; border-top: 1px solid var(--line); margin: 4px 6px; }
+.menu .items hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 4px; margin-inline: 6px; }
 .langsw { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; padding: 0 4px; }
 .langsw select { background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
 
@@ -78,21 +104,21 @@ legend { padding: 0 4px; color: var(--muted); font-size: .93rem; }
 .big, .mid, .pattern { direction: ltr; unicode-bidi: isolate; }
 .big { font: 700 2.2rem/1.2 Arial, Helvetica, sans-serif; text-align: center; padding: 10px 0 4px; font-variant-numeric: tabular-nums; }
 .mid { font: 700 1.55rem/1.2 Arial, Helvetica, sans-serif; text-align: center; padding: 6px 0 0; font-variant-numeric: tabular-nums; }
-.small { text-align: center; color: var(--muted); min-height: 1.3em; font-size: .9rem; }
+.small { text-align: center; color: var(--muted); min-block-size: 1.3em; font-size: .9rem; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; }
 .btn { background: var(--btn); border: 1px solid var(--line); border-radius: 7px; padding: 7px 6px; cursor: pointer; white-space: nowrap; }
 .btn:hover:not(:disabled) { background: var(--btn-hover); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn.primary { border-color: var(--accent); }
-.wide { width: 100%; padding: 10px; font-size: 1.05rem; }
+.wide { inline-size: 100%; padding: 10px; font-size: 1.05rem; }
 .startrow { display: flex; gap: 8px; }
-.startrow #replay { width: auto; flex: 0 0 auto; min-width: 7em; }
+.startrow #replay { inline-size: auto; flex: 0 0 auto; min-inline-size: 7em; }
 .phones { font-size: 1.05rem; line-height: 1.5; max-width: 26em; }
 .phones::before { content: "🎧"; display: block; font-size: 2.4rem; text-align: center; margin-bottom: 6px; }
 .answers { display: grid; grid-template-columns: repeat(5, 1fr) 2.4fr; gap: 6px; }
 .answers .btn { padding: 10px 4px; }
-#status { min-height: 1.4em; margin: 4px 2px 10px; }
+#status { min-block-size: 1.4em; margin-block: 4px 10px; margin-inline: 2px; }
 #status.ok { color: var(--ok); } #status.ng { color: var(--warn); }
 .bottom { display: flex; justify-content: flex-end; gap: 8px; }
 
@@ -100,8 +126,8 @@ legend { padding: 0 4px; color: var(--muted); font-size: .93rem; }
 dialog { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--panel); color: var(--text);
   max-width: min(480px, calc(100vw - 32px)); box-shadow: 0 16px 48px rgba(0,0,0,.3); }
 dialog::backdrop { background: rgba(0,0,0,.35); }
-dialog h2 { font-size: 1.05rem; margin: 0 0 12px; }
-dialog .actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+dialog h2 { font-size: 1.05rem; margin-block: 0 12px; margin-inline: 0; }
+dialog .actions { display: flex; justify-content: space-between; gap: 8px; margin-block-start: 14px; flex-wrap: wrap; }
 .warn { color: var(--warn); }
 .tip { color: var(--muted); font-size: .92rem; border-inline-start: 3px solid var(--accent); padding-inline-start: 8px; }
 .volrow { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; }
@@ -111,8 +137,8 @@ dialog .actions { display: flex; justify-content: space-between; gap: 8px; margi
 .pattern { border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; text-align: center; letter-spacing: .45em;
   font-size: 1.15rem; background: var(--bg); white-space: nowrap; overflow: hidden; }
 @media (max-width: 440px) { .pattern { font-size: 1rem; letter-spacing: .3em; } }
-.answer-msg { border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; margin-bottom: 12px; }
-.legend { text-align: end; color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.answer-msg { border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; margin-block-end: 12px; }
+.legend { text-align: end; color: var(--muted); font-size: .88rem; margin-block-start: 8px; }
 .form { display: grid; grid-template-columns: auto 1fr; gap: 10px 10px; align-items: center; }
 .form input[type=text] { width: 8em; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; overflow: auto; }
@@ -172,7 +198,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
       <button class="btn primary wide" id="start" data-s="B_START" data-tip="start"></button>
       <button class="btn wide" id="replay" data-s="A_REPLAY"></button>
     </div>
-    <fieldset style="margin-top:10px"><legend data-s="G_COUNT"></legend>
+    <fieldset style="margin-block-start:10px"><legend data-s="G_COUNT"></legend>
       <div class="answers">
         <button class="btn a" data-a="1" data-tip="ans:1">1</button>
         <button class="btn a" data-a="2" data-tip="ans:2">2</button>
@@ -197,7 +223,7 @@ pre.help { white-space: pre-wrap; font: inherit; margin: 0; max-height: 60vh; ov
 
 <dialog id="dlgVolume">
   <h2 data-s="V_GRP"></h2>
-  <p data-s="V_INFO" style="margin:0 0 6px"></p>
+  <p data-s="V_INFO" style="margin-block:0 6px"></p>
   <div data-s="V_CUR"></div>
   <div class="volrow">
     <input type="range" id="volRange" min="0" max="100" step="1">
@@ -288,7 +314,7 @@ function matchLocale(tag) {
   if (p0 === "pa" && (arab || /-pk/.test(t))) return "ur";        // Shahmukhi Punjabi
   if (p0 === "az" && (arab || /-ir/.test(t))) return "fa";        // Iranian Azerbaijani
   if (p0 === "uz" && (arab || /-af/.test(t))) return "fa-AF";     // Afghan Uzbek
-  if (p0 === "mn" && /mong|-cn/.test(t)) return "zh-Hans";        // Inner Mongolia
+  if (p0 === "mn" && /mong|-cn/.test(t)) return "mn-Mong";        // Inner Mongolia: traditional script (the exe uses zh-Hans)
   if ((p0 === "sd" || p0 === "ks") && /deva/.test(t)) return "hi";
   if (t.startsWith("kk") && /arab|-cn/.test(t)) return "kk-Arab";
   if (t.startsWith("ky") && /arab|-cn/.test(t)) return "ky-Arab";
@@ -319,6 +345,9 @@ for (const l of LANGS) {
   document.getElementById("langItems").appendChild(b);
   document.getElementById("langSel").appendChild(new Option(l.name, l.code));
 }
+// the language list shows the traditional Mongolian name, so fetch its font when the list is opened
+document.getElementById("langItems").closest(".menu").addEventListener("toggle", e => { if (e.target.open) loadMongolianFont(); });
+document.getElementById("langSel").addEventListener("focus", loadMongolianFont);
 const plain = s => s.replace(/\s*\(&.\)/, "").replace(/&(.)/, "$1");
 function fmt(s, ...a) {
   let i = 0;
@@ -471,8 +500,18 @@ function tipText(spec) {
   return "";
 }
 
+// Noto Sans Mongolian from Google Fonts, fetched only when traditional Mongolian is shown (macOS / iOS have no
+// Mongolian font). Offline, the page falls back to a local font such as Windows' Mongolian Baiti.
+function loadMongolianFont() {
+  if (document.getElementById("fontMong")) return;
+  const l = document.createElement("link");
+  l.id = "fontMong"; l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&display=swap";
+  document.head.appendChild(l);
+}
 function applyLanguage() {
   lang = resolveLang(langSetting);
+  if (lang === "mn-Mong") loadMongolianFont();
   document.documentElement.lang = lang;
   document.documentElement.dir = langInfo().rtl ? "rtl" : "ltr";
   document.title = T("S_APPNAME");
