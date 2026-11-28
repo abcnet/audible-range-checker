@@ -10,7 +10,7 @@
 
 **▶ 線上使用網頁版：<https://abcnet.github.io/audible-range-checker/>**，也可以下載 `AudibleRangeChecker.html` 在本機開啟。
 
-![Windows 版](docs/screenshot-windows.png)
+![Windows 版](docs/screenshot-windows-zh-Hant.png)
 
 原版程式的日文文字以 Shift-JIS 儲存，在非日文字碼頁的系統上（包括開啟了「Beta：使用 Unicode UTF-8」的 Windows）會顯示亂碼。本版本全面使用 Unicode，在任何系統地區設定下都能正常顯示。
 

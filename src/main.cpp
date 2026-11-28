@@ -375,23 +375,35 @@ static void SetStatus(int id, int a = 0, int b = 0) {
     RenderStatus();
 }
 
+// Numbers and units ("8000 Hz", "+10Hz", "---.- %") are wrapped in LEFT-TO-RIGHT MARKs, so a right-to-left
+// layout doesn't reorder them into "Hz 8000" / "10Hz+"; the marks are invisible and harmless in LTR.
+#define LRM L"‎"
+static void SetLtrText(int id, const wchar_t* s) {
+    wchar_t b[64];
+    StringCchPrintfW(b, 64, LRM L"%s" LRM, s);
+    SetDlgItemTextW(g_hMain, id, b);
+}
 static void UpdateMain() {
     wchar_t b[64];
     StringCchPrintfW(b, 64, L"%d Hz", g_freq);
-    SetDlgItemTextW(g_hMain, IDC_FREQ, b);
+    SetLtrText(IDC_FREQ, b);
     if (g_maxHeard < 0) StringCchCopyW(b, 64, L"----- Hz");
     else StringCchPrintfW(b, 64, L"%d Hz", g_maxHeard);
-    SetDlgItemTextW(g_hMain, IDC_MAXVAL, b);
+    SetLtrText(IDC_MAXVAL, b);
     if (g_total == 0) StringCchCopyW(b, 64, L"---.- %");
     else StringCchPrintfW(b, 64, L"%.1f %%", 100.0 * g_correct / g_total);
-    SetDlgItemTextW(g_hMain, IDC_RATEVAL, b);
+    SetLtrText(IDC_RATEVAL, b);
     if (g_total == 0) b[0] = 0;
     else StringCchPrintfW(b, 64, L"%d / %d", g_correct, g_total);
-    SetDlgItemTextW(g_hMain, IDC_RATECNT, b);
+    SetLtrText(IDC_RATECNT, b);
 
     static const int freqBtns[] = {IDC_8K, IDC_16K, IDC_UP1K, IDC_DN1K, IDC_UP100, IDC_DN100, IDC_UP10, IDC_DN10};
     static const int ansBtns[] = {IDC_A1, IDC_A2, IDC_A3, IDC_A4, IDC_A5, IDC_DK};
-    for (int id : freqBtns) EnableWindow(GetDlgItem(g_hMain, id), !g_waiting);
+    for (int id : freqBtns) {
+        EnableWindow(GetDlgItem(g_hMain, id), !g_waiting);
+        GetDlgItemTextW(g_hMain, id, b, 64);
+        if (b[0] != 0x200E) SetLtrText(id, b);   // "+10Hz" etc. from app.rc
+    }
     for (int id : ansBtns) EnableWindow(GetDlgItem(g_hMain, id), g_waiting);
     EnableWindow(GetDlgItem(g_hMain, IDC_START), !g_waiting);
     EnableWindow(GetDlgItem(g_hMain, IDC_REPLAY), g_waiting);

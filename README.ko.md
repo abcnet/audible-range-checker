@@ -10,7 +10,7 @@
 
 **▶ 웹 버전을 온라인으로 사용하기: <https://abcnet.github.io/audible-range-checker/>** (`AudibleRangeChecker.html`을 내려받아 로컬에서 열 수도 있습니다)
 
-![Windows 버전](docs/screenshot-windows.png)
+![Windows 버전](docs/screenshot-windows-ko.png)
 
 원본 프로그램은 일본어 문자열을 Shift-JIS로 저장했기 때문에, 일본어가 아닌 코드 페이지를 쓰는 시스템("Beta: 세계 언어 지원을 위해 Unicode UTF-8 사용"을 켠 Windows 포함)에서는 글자가 깨졌습니다. 이 버전은 모두 유니코드라서 어떤 시스템 로캘에서도 똑같이 동작합니다.
 

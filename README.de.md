@@ -10,7 +10,7 @@ Finden Sie die höchste Frequenz, die Sie noch hören. Dieses Programm ist eine 
 
 **▶ Webversion online nutzen: <https://abcnet.github.io/audible-range-checker/>** – oder `AudibleRangeChecker.html` herunterladen und lokal öffnen.
 
-![Windows-Version](docs/screenshot-windows.png)
+![Windows-Version](docs/screenshot-windows-de.png)
 
 Das Originalprogramm speicherte seine japanischen Texte in Shift-JIS und zeigte daher auf jedem System ohne japanische Codepage unleserliche Zeichen (Mojibake), auch unter Windows mit der Option „Beta: Unicode UTF-8 verwenden“. Diese Version verwendet durchgehend Unicode und funktioniert unabhängig vom Gebietsschema gleich.
 

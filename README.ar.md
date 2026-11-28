@@ -12,7 +12,7 @@
 
 **▶ استخدم إصدار الويب عبر الإنترنت: <https://abcnet.github.io/audible-range-checker/>**، أو نزّل `AudibleRangeChecker.html` وافتحه محليًا.
 
-![إصدار Windows](docs/screenshot-windows.png)
+![إصدار Windows](docs/screenshot-windows-ar.png)
 
 كان البرنامج الأصلي يخزّن نصوصه اليابانية بترميز Shift-JIS، فكانت تظهر رموزًا غير مقروءة على أي نظام لا تكون صفحة الترميز فيه يابانية، بما في ذلك Windows مع تفعيل خيار «إصدار تجريبي: استخدام Unicode UTF-8». يستخدم هذا الإصدار Unicode بالكامل ويعمل بالطريقة نفسها مع أي إعدادات إقليمية.
 
